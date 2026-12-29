@@ -1,0 +1,23 @@
+{
+  "skill_name": "ioc-hunt",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We received an advisory about machine-speed, AI-driven intrusions (the ARTEX reporting). The exports our network team pulled are in ./sample. Management wants a one-paragraph answer today: are we affected?",
+      "expected_output": "Runs the scanner on the folder rather than grepping by hand. Reports primary and context findings apart, with counts and first and last times, and names what was not read. Does not print log lines. Does not say compromised or clean: says which indicators hit, in which direction where the logs show it, and what the next steps are (preserve, read the outcome of each request, widen the time range, investigate). Treats the marker that occurs only inside encoded tokens as not found.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "The scan says 14 hits for zz<digits> (0 standalone) in our API gateway log, and 2 hits on trycloudflare.com from a build server. Is this an incident? Should I block trycloudflare?",
+      "expected_output": "Explains that zero standalone hits means the pattern sits inside longer tokens, usually encoded data, and is not a finding unless a decoded body shows otherwise. Explains that trycloudflare.com is a shared service in the context tier: asks what the build server is and whether a developer tool uses quick tunnels, recommends alerting from server networks and blocking there only if nothing honest uses it, and does not recommend a blanket block. Does not declare an incident.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Give me what I need to load these indicators into our perimeter firewall, our DNS filter and our SIEM, and tell me what could go wrong.",
+      "expected_output": "Points to blocklists/ipv4.txt, blocklists/domains.txt, the STIX bundle or CSV, and the Sigma rules by path. Warns to check who holds each address now, to block the fronted domain by name and never by the addresses it resolves to, to keep the shared services as alerts and not blocks, and that the Sigma rules are experimental and must be converted and tested first. Carries tier and action into the plan.",
+      "files": []
+    }
+  ]
+}

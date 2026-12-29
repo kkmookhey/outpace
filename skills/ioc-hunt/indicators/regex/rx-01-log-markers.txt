@@ -1,0 +1,1 @@
+(?i)(artx\d{4,6}|zz\d{4,6}|zq\d{4,6}|zzlockprobe|zzz_noexist_|zzq[0-9a-z]{2,12}@|csai\.[a-z0-9._-]+@example\.invalid|@guerrillamailblock\.com|authorized(\s|\+|%20)security(\s|\+|%20)assessment(\s|\+|%20)test|%25u0027|%u0027|(?-i:zz[A-Za-z0-9]{2,8}(RCE|MARK)))

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="674" viewBox="0 0 1200 674" role="img" aria-labelledby="t d">
+<title id="t">Who sees what</title>
+<desc id="d">A matrix of eight intrusion stages against six sensors. The EDR records stages 1 to 4 not at all, stage 5 in part, and stages 6 and 8 well. The web, application and database logs record the early stages.</desc>
+<rect width="1200" height="674" rx="14" fill="#14181f"/>
+<text x="40.0" y="54.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#efefef" text-anchor="start">Who sees what</text>
+<text x="40.0" y="80.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#a8b0ba" text-anchor="start">What each sensor records at each stage of the intrusion. The EDR records little until the agent runs OS commands.</text>
+<circle cx="50.0" cy="112.0" r="10" fill="#6aabf1"/>
+<text x="68.0" y="117.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">records it well</text>
+<circle cx="189.0" cy="112.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M189.0 103.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<text x="207.0" y="117.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">records part, or only if configured</text>
+<circle cx="468.0" cy="112.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<text x="486.0" y="117.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">little or nothing</text>
+<rect x="374" y="146" width="100" height="240" rx="8" fill="none" stroke="#dc3c3d" stroke-width="2"/>
+<text x="424.0" y="159.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="middle">EDR</text>
+<text x="532.0" y="166.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="middle">Proxy, DNS,</text>
+<text x="532.0" y="181.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="middle">firewall</text>
+<text x="640.0" y="166.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="middle">WAF, load</text>
+<text x="640.0" y="181.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="middle">balancer</text>
+<text x="748.0" y="166.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="middle">Web and</text>
+<text x="748.0" y="181.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="middle">app logs</text>
+<text x="856.0" y="159.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="middle">Database</text>
+<text x="964.0" y="166.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="middle">Identity</text>
+<text x="964.0" y="181.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="middle">and OTP</text>
+<rect x="30" y="196" width="998" height="46" rx="6" fill="#1c222b"/>
+<text x="46.0" y="224.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#efefef" text-anchor="start">1  Recon and blending in</text>
+<circle cx="424.0" cy="219.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<circle cx="532.0" cy="219.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M532.0 210.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="640.0" cy="219.0" r="10" fill="#6aabf1"/>
+<circle cx="748.0" cy="219.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M748.0 210.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="856.0" cy="219.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<circle cx="964.0" cy="219.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M964.0 210.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<text x="46.0" y="270.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#efefef" text-anchor="start">2  Breaking in</text>
+<circle cx="424.0" cy="265.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<circle cx="532.0" cy="265.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<circle cx="640.0" cy="265.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M640.0 256.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="748.0" cy="265.0" r="10" fill="#6aabf1"/>
+<circle cx="856.0" cy="265.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M856.0 256.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="964.0" cy="265.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<rect x="30" y="288" width="998" height="46" rx="6" fill="#1c222b"/>
+<text x="46.0" y="316.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#efefef" text-anchor="start">3  Identities, lockouts, one-time codes</text>
+<circle cx="424.0" cy="311.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<circle cx="532.0" cy="311.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<circle cx="640.0" cy="311.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M640.0 302.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="748.0" cy="311.0" r="10" fill="#6aabf1"/>
+<circle cx="856.0" cy="311.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M856.0 302.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="964.0" cy="311.0" r="10" fill="#6aabf1"/>
+<text x="46.0" y="362.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#efefef" text-anchor="start">4  Abusing the application&#x27;s functions</text>
+<circle cx="424.0" cy="357.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<circle cx="532.0" cy="357.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M532.0 348.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="640.0" cy="357.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M640.0 348.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="748.0" cy="357.0" r="10" fill="#6aabf1"/>
+<circle cx="856.0" cy="357.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M856.0 348.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="964.0" cy="357.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<rect x="30" y="380" width="998" height="46" rx="6" fill="#1c222b"/>
+<text x="46.0" y="408.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#efefef" text-anchor="start">5  Owning the database</text>
+<circle cx="424.0" cy="403.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M424.0 394.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="532.0" cy="403.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<circle cx="640.0" cy="403.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<circle cx="748.0" cy="403.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M748.0 394.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="856.0" cy="403.0" r="10" fill="#6aabf1"/>
+<circle cx="964.0" cy="403.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<text x="46.0" y="454.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#efefef" text-anchor="start">6  The egress ladder</text>
+<circle cx="424.0" cy="449.0" r="10" fill="#6aabf1"/>
+<circle cx="532.0" cy="449.0" r="10" fill="#6aabf1"/>
+<circle cx="640.0" cy="449.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<circle cx="748.0" cy="449.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<circle cx="856.0" cy="449.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M856.0 440.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="964.0" cy="449.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<rect x="30" y="472" width="998" height="46" rx="6" fill="#1c222b"/>
+<text x="46.0" y="500.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#efefef" text-anchor="start">7  Cashing out</text>
+<circle cx="424.0" cy="495.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<circle cx="532.0" cy="495.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<circle cx="640.0" cy="495.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<circle cx="748.0" cy="495.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M748.0 486.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="856.0" cy="495.0" r="10" fill="#6aabf1"/>
+<circle cx="964.0" cy="495.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M964.0 486.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<text x="46.0" y="546.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#efefef" text-anchor="start">8  Burying evidence, surviving containment</text>
+<circle cx="424.0" cy="541.0" r="10" fill="#6aabf1"/>
+<circle cx="532.0" cy="541.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M532.0 532.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="640.0" cy="541.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M640.0 532.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="748.0" cy="541.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M748.0 532.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="856.0" cy="541.0" r="9" fill="none" stroke="#6aabf1" stroke-width="2"/><path d="M856.0 532.0 a9 9 0 0 1 0 18 z" fill="#6aabf1"/>
+<circle cx="964.0" cy="541.0" r="9" fill="none" stroke="#76808c" stroke-width="2"/>
+<text x="1042.0" y="214.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#dc3c3d" text-anchor="start">Stages 1 to 4</text>
+<text x="1042.0" y="234.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">The EDR records</text>
+<text x="1042.0" y="252.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">little or nothing.</text>
+<text x="1042.0" y="270.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start"></text>
+<text x="1042.0" y="288.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">This is where an</text>
+<text x="1042.0" y="306.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">intrusion is cheap</text>
+<text x="1042.0" y="324.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">to stop, in logs</text>
+<text x="1042.0" y="342.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">many teams sample,</text>
+<text x="1042.0" y="360.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">keep for days, or</text>
+<text x="1042.0" y="378.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">never collect.</text>
+<text x="40.0" y="652.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#76808c" text-anchor="start">In the deployments we investigated; what a sensor records depends on where it runs and how it is configured. From docs/field-guide/README.md.</text>
+</svg>

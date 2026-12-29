@@ -1,0 +1,26 @@
+title: 'File Created With A Machine-Speed Intrusion File Name On Windows'
+id: 1da25433-9ba0-5eba-acdd-f23cf84de6a5
+status: experimental
+description: 'A file created with a name these intrusions use for web shells and tooling. One web shell means look for a second, blandly named one in a sibling directory. From the outpace indicator feed, version 1.0.0. Structure-checked only: test it in your own SIEM before use.'
+references:
+  - 'https://github.com/kkmookhey/outpace'
+author: 'outpace'
+date: 2026-12-29
+tags:
+  - attack.t1505.003
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    TargetFilename:
+      - '*\artx*.aspx'
+      - '*\zz*.jsp'
+      - '*\zroot.aspx'
+      - '*\zmd.aspx'
+      - '*\wsprov.dat'
+      - '*\zqldr.exe'
+  condition: selection
+falsepositives:
+  - 'An unrelated file that happens to share the name: confirm by path and content'
+level: high

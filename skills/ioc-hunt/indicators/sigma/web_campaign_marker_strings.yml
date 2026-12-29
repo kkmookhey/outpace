@@ -1,0 +1,31 @@
+title: 'Machine-Speed Intrusion Marker String In A Web Request'
+id: 46c3b8ff-3253-5c7c-b354-a2621d55650f
+status: experimental
+description: 'A web server, WAF or API gateway record that holds a fixed string these intrusions leave behind: a made-up user name, a web shell or poller file name, or the cover text that presents the activity as a sanctioned test. The markers that need a regular expression are not in this rule: see the regex folder of the feed. From the outpace indicator feed, version 1.0.0. Structure-checked only: test it in your own SIEM before use.'
+references:
+  - 'https://github.com/kkmookhey/outpace'
+author: 'outpace'
+date: 2026-12-29
+tags:
+  - attack.t1190
+  - attack.t1505.003
+logsource:
+  category: webserver
+detection:
+  keywords:
+    - '*zroot.aspx*'
+    - '*zmd.aspx*'
+    - '*zz_hook.pth*'
+    - '*.qrunner.sh*'
+    - '*/tmp/qcmd-*'
+    - '*wsprov.dat*'
+    - '*zqldr.exe*'
+    - '*zzlockprobe*'
+    - '*zzz_noexist_*'
+    - '*Authorized security assessment test*'
+    - '*Authorized+security+assessment+test*'
+    - '*Authorized%20security%20assessment%20test*'
+  condition: keywords
+falsepositives:
+  - 'A sanctioned test that copied these strings from public reporting'
+level: high

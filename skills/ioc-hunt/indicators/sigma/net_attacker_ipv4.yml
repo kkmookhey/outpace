@@ -1,0 +1,56 @@
+title: 'Connection To Or From A Machine-Speed Intrusion Address'
+id: ea6930ba-b287-50b1-b272-ae3acf74a6cb
+status: experimental
+description: 'A firewall, proxy or flow record whose source or destination is an address used as a relay, delivery server, command and control server, payload stager or scanner in machine-speed intrusions. Addresses are reassigned: check who holds one now before acting on a match. From the outpace indicator feed, version 1.0.0. Structure-checked only: test it in your own SIEM before use.'
+references:
+  - 'https://github.com/kkmookhey/outpace'
+author: 'outpace'
+date: 2026-12-29
+tags:
+  - attack.t1071.001
+  - attack.t1190
+logsource:
+  category: firewall
+detection:
+  selection_dst:
+    dst_ip:
+      - '2.59.152.24'
+      - '47.237.108.176'
+      - '47.84.141.130'
+      - '137.220.145.70'
+      - '202.61.160.156'
+      - '149.33.30.27'
+      - '147.124.217.250'
+      - '27.102.101.80'
+      - '108.160.184.17'
+      - '199.19.95.66'
+      - '45.190.160.209'
+      - '38.137.41.209'
+      - '38.183.55.97'
+      - '103.168.215.101'
+      - '103.189.182.37'
+      - '103.212.156.90'
+      - '43.248.236.13'
+  selection_src:
+    src_ip:
+      - '2.59.152.24'
+      - '47.237.108.176'
+      - '47.84.141.130'
+      - '137.220.145.70'
+      - '202.61.160.156'
+      - '149.33.30.27'
+      - '147.124.217.250'
+      - '27.102.101.80'
+      - '108.160.184.17'
+      - '199.19.95.66'
+      - '45.190.160.209'
+      - '38.137.41.209'
+      - '38.183.55.97'
+      - '103.168.215.101'
+      - '103.189.182.37'
+      - '103.212.156.90'
+      - '43.248.236.13'
+  condition: 1 of selection_*
+falsepositives:
+  - 'The address has been reassigned to an unrelated owner since the feed was published'
+level: high

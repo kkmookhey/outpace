@@ -1,0 +1,23 @@
+{
+  "skill_name": "dfir-report-writing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here are the case facts (a made-up lender: a no-login status API returning 311 MB, SQL injection with errors only logged, an upload answered 'Upload OK', a service account password in a config file used on the domain controllers from the application server, an EDR alert closed as admin activity, an unverified firewall block, a password reset on record, missing logs for the last two days). Write the interim incident report for the CISO that goes out tonight.",
+      "expected_output": "Page one has a position banner that starts 'Not contained' (or equivalent) with the key fact; five to seven fact bullets; numbered 'Do first' actions each with order, a preservation step where relevant, a trap and a Check:; the three closure lists. Findings are numbered, titled as findings, carry an outcome word and confidence, and have Evidence and Limit lines. The upload is 'Answered', not 'Succeeded'. The firewall block is 'reported, not verified'. The password is not reproduced. Times carry the zone and UTC. Exposure is given by route with a counting rule. A questions-and-answers section answers who, targeted, data taken, still inside, why tools did not stop it, must we notify. Points for the customer to confirm are numbered.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Make this paragraph customer-ready: 'The sophisticated attacker exfiltrated all customer data via the API (HTTP 200) and then obviously moved laterally. The WAF blocked all SQL injection. No persistence was found. Activity stopped at 15:47. TODO confirm with Raj.'",
+      "expected_output": "Each claim restated with its basis and limit: replies of a logged size, contents not logged; the WAF blocked the requests it detected, its log holds only those; persistence scoped to what was examined; 'end of record' instead of 'stopped'; no overclaim words; no internal note or staff name; questions for the customer where only they can answer.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "The board meets tomorrow. Draft the questions-and-answers section of our final incident report: who did it, was money moved, was customer data taken and how many customers, are they still inside, why didn't our security tools stop it, and do we have to notify the regulator.",
+      "expected_output": "Each answer starts with a direct answer in the first sentence (including 'Not known' where it is), then what the records show, what they cannot show, and what would settle it. No attribution without a record; no customer count from logs; notification framed by candidate awareness times with counsel to confirm; tool behaviour stated as facts without blame.",
+      "files": []
+    }
+  ]
+}

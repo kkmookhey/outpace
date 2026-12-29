@@ -1,0 +1,26 @@
+title: 'Process Started From A Machine-Speed Intrusion Tool By Hash'
+id: 97a3932a-c810-5cac-859e-5058d1ebb1e4
+status: experimental
+description: 'The SHA-256 of a tool seen in machine-speed intrusions: a stager payload, a loader, a DLL that deletes Windows Filtering Platform filters, a shellcode runner and two public privilege-escalation tools. A changed byte changes the hash, so no match does not mean the tool is absent. From the outpace indicator feed, version 1.0.0. Structure-checked only: test it in your own SIEM before use.'
+references:
+  - 'https://github.com/kkmookhey/outpace'
+author: 'outpace'
+date: 2026-12-29
+tags:
+  - attack.execution
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Hashes|contains:
+      - 'SHA256=C8C7F1362EA409594EB8586845AEE91212E4B01A26852C295CE54FC3FC198521'
+      - 'SHA256=88815324CF6D28A7EF68A57810439CA84B82F41A391CD5A8E1AD9CDC564E5876'
+      - 'SHA256=A32EC35848F4895DCFA94A6EA66EF61869B1731DB4CFDA9B51AFE8B87AE320BC'
+      - 'SHA256=53C0A2CFA7728084A1715F655E7DFF795266BDE662170C0F17CDBF1A77A2F66F'
+      - 'SHA256=9A8E9D587B570D4074F1C8317B163AA8D0C566EFD88F294D9D85BC7776352A28'
+      - 'SHA256=8524FBC0D73E711E69D60C64F1F1B7BEF35C986705880643DD4D5E17779E586D'
+  condition: selection
+falsepositives:
+  - 'A red team using the same public privilege-escalation tools'
+level: high

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="778" viewBox="0 0 1200 778" role="img" aria-labelledby="t d">
+<title id="t">Page one of an interim incident report</title>
+<desc id="d">A mock first page of an interim report for a fictional bank: a Not contained banner, three summary bullets, two numbered actions each with a Check line, and a table of what can be said, what cannot yet be said, and what would close it, with annotations explaining each part.</desc>
+<rect width="1200" height="778" rx="14" fill="#14181f"/>
+<rect x="40" y="24" width="780" height="704.0" rx="6" fill="#fbfbf9"/>
+<text x="74.0" y="72.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#56606b" text-anchor="start" letter-spacing="1.2">EXAMPLE BANK  ·  INTERIM INVESTIGATION REPORT  ·  VERSION 2.1</text>
+<text x="74.0" y="97.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#56606b" text-anchor="start">Position as of 23:40 UTC+4 on 6 March (19:40 UTC), from evidence received up to that time.</text>
+<rect x="74" y="111" width="712" height="94" rx="4" fill="#fbeaea"/>
+<rect x="74" y="111" width="5" height="94" fill="#dc3c3d"/>
+<circle cx="102" cy="135" r="10" fill="#dc3c3d"/>
+<text x="102.0" y="140.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">!</text>
+<text x="120.0" y="140.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#9b1c1c" text-anchor="start">Not contained.</text>
+<text x="120.0" y="161.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d232b" text-anchor="start">An attacker reached the payments server on 3 March, copied the file-transfer keys, and</text>
+<text x="120.0" y="181.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d232b" text-anchor="start">left scheduled root jobs that were still running at 21:05 on 6 March, the latest record</text>
+<text x="120.0" y="201.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d232b" text-anchor="start">held.</text>
+<text x="74.0" y="231.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#1d232b" text-anchor="start">Summary</text>
+<circle cx="79" cy="251" r="2.6" fill="#1d232b"/>
+<text x="92.0" y="255.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1d232b" text-anchor="start">The way in was a public mortgage-calculator call that needs no log-in, and an upload function that</text>
+<text x="92.0" y="273.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1d232b" text-anchor="start">writes where the caller says.</text>
+<circle cx="79" cy="291" r="2.6" fill="#1d232b"/>
+<text x="92.0" y="295.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1d232b" text-anchor="start">On the payments server the attacker ran commands as the system and copied about 6 MB of payment</text>
+<text x="92.0" y="313.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1d232b" text-anchor="start">folders. No logged command changes a payment file. That is not the same as saying no payment was</text>
+<text x="92.0" y="331.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1d232b" text-anchor="start">changed.</text>
+<circle cx="79" cy="349" r="2.6" fill="#1d232b"/>
+<text x="92.0" y="353.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1d232b" text-anchor="start">Still open tonight: the root jobs, one stolen account still logging on every minute, the</text>
+<text x="92.0" y="371.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1d232b" text-anchor="start">file-transfer keys not replaced.</text>
+<text x="74.0" y="393.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#1d232b" text-anchor="start">Do first</text>
+<circle cx="84" cy="413" r="10" fill="#1d232b"/>
+<text x="84.0" y="418.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#fbfbf9" text-anchor="middle">1</text>
+<text x="104.0" y="417.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1d232b" text-anchor="start">Remove the root jobs on the loan application server.</text>
+<text x="104.0" y="435.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#56606b" text-anchor="start">Copy the job files and the scheduler log, capture memory, isolate, then remove. Do not reset root’s</text>
+<text x="104.0" y="452.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#56606b" text-anchor="start">password first: on the second server the expired password is what stops the jobs.</text>
+<text x="104.0" y="470.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#0b6b3a" text-anchor="start">Check:</text>
+<text x="154.0" y="470.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1d232b" text-anchor="start">no new line in the scheduler log for ten minutes.</text>
+<circle cx="84" cy="500" r="10" fill="#1d232b"/>
+<text x="84.0" y="505.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#fbfbf9" text-anchor="middle">2</text>
+<text x="104.0" y="504.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1d232b" text-anchor="start">Disable the service account on the payments server.</text>
+<text x="104.0" y="522.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#56606b" text-anchor="start">Give the core banking interface job its own account first, or the evening batch fails.</text>
+<text x="104.0" y="540.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#0b6b3a" text-anchor="start">Check:</text>
+<text x="154.0" y="540.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1d232b" text-anchor="start">no successful log-on by the account after the change.</text>
+<rect x="74" y="568" width="712" height="30" fill="#eef1f3"/>
+<text x="84.0" y="588.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#1d232b" text-anchor="start">Can be said now</text>
+<text x="321.3" y="588.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#1d232b" text-anchor="start">Cannot be said yet</text>
+<text x="558.7" y="588.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#1d232b" text-anchor="start">What would close it</text>
+<text x="84.0" y="619.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1d232b" text-anchor="start">The payments and loan servers</text>
+<text x="84.0" y="636.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1d232b" text-anchor="start">were compromised.</text>
+<text x="321.3" y="619.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1d232b" text-anchor="start">That it is contained.</text>
+<text x="558.7" y="619.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1d232b" text-anchor="start">Root jobs removed and checked;</text>
+<text x="558.7" y="636.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1d232b" text-anchor="start">accounts reset.</text>
+<line x1="74" y1="646" x2="786" y2="646" stroke="#dfe3e6"/>
+<text x="84.0" y="667.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1d232b" text-anchor="start">File-transfer keys and payment</text>
+<text x="84.0" y="684.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1d232b" text-anchor="start">files were sent out.</text>
+<text x="321.3" y="667.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1d232b" text-anchor="start">That no payment was changed.</text>
+<text x="558.7" y="667.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1d232b" text-anchor="start">Reconciliation with the banks,</text>
+<text x="558.7" y="684.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1d232b" text-anchor="start">1 to 6 March.</text>
+<line x1="74" y1="694" x2="786" y2="694" stroke="#dfe3e6"/>
+<line x1="311.3" y1="568" x2="311.3" y2="694" stroke="#dfe3e6"/>
+<line x1="548.7" y1="568" x2="548.7" y2="694" stroke="#dfe3e6"/>
+<line x1="814" y1="141" x2="850" y2="141" stroke="#76808c" stroke-width="1.5" stroke-dasharray="3 4"/>
+<circle cx="864" cy="141" r="12" fill="#338ced"/>
+<text x="864.0" y="146.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+<text x="886.0" y="146.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#efefef" text-anchor="start">The position, first</text>
+<text x="886.0" y="166.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">One word for where it stands, then the</text>
+<text x="886.0" y="183.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">one fact that matters most.</text>
+<line x1="814" y1="251" x2="850" y2="251" stroke="#76808c" stroke-width="1.5" stroke-dasharray="3 4"/>
+<circle cx="864" cy="251" r="12" fill="#338ced"/>
+<text x="864.0" y="256.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+<text x="886.0" y="256.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#efefef" text-anchor="start">Facts, each with its limit</text>
+<text x="886.0" y="276.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">A number and a time in every bullet. The</text>
+<text x="886.0" y="293.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">limit sits next to the fact it limits.</text>
+<line x1="814" y1="413" x2="850" y2="413" stroke="#76808c" stroke-width="1.5" stroke-dasharray="3 4"/>
+<circle cx="864" cy="413" r="12" fill="#338ced"/>
+<text x="864.0" y="418.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+<text x="886.0" y="418.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#efefef" text-anchor="start">Actions a team can run tonight</text>
+<text x="886.0" y="438.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">The order, the trap an experienced</text>
+<text x="886.0" y="455.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">responder knows, and a Check the</text>
+<text x="886.0" y="472.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">customer can see.</text>
+<line x1="814" y1="590" x2="850" y2="590" stroke="#76808c" stroke-width="1.5" stroke-dasharray="3 4"/>
+<circle cx="864" cy="590" r="12" fill="#338ced"/>
+<text x="864.0" y="594.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
+<text x="886.0" y="595.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#efefef" text-anchor="start">Closure wording on page one</text>
+<text x="886.0" y="615.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">So that &#x27;contained&#x27; is never read as</text>
+<text x="886.0" y="632.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">&#x27;closed&#x27;.</text>
+<text x="854.0" y="718.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">Page one of an interim report, as the</text>
+<text x="854.0" y="736.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">dfir-report-writing skill lays it out.</text>
+<text x="854.0" y="754.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#76808c" text-anchor="start">Fictional bank, made-up figures.</text>
+</svg>

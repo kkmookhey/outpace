@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="t d">
+<title id="t">Four days at machine speed</title>
+<desc id="d">A timeline of a composite AI-orchestrated intrusion over four days: probing, a one-time-code flood from hour 3, injection from hour 17, a diverted supplier payment at hour 38, a database login made administrator at hour 77, operating-system commands within ten minutes, the first EDR incident at hour 83 and isolation at hour 95. No high-severity endpoint incident was raised for the first 83 hours.</desc>
+<rect width="1200" height="700" rx="14" fill="#14181f"/>
+<text x="40.0" y="54.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#efefef" text-anchor="start">Four days at machine speed</text>
+<text x="40.0" y="80.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#a8b0ba" text-anchor="start">Three Network Intelligence investigations put on one clock at a fictional bank. Hours from the attacker&#x27;s first request.</text>
+<line x1="200.0" y1="112" x2="200.0" y2="470" stroke="#2b323c" stroke-width="1"/>
+<text x="200.0" y="104.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#76808c" text-anchor="middle">0 h</text>
+<text x="320.0" y="104.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#a8b0ba" text-anchor="middle">Day 1</text>
+<line x1="440.0" y1="112" x2="440.0" y2="470" stroke="#2b323c" stroke-width="1"/>
+<text x="440.0" y="104.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#76808c" text-anchor="middle">24 h</text>
+<text x="560.0" y="104.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#a8b0ba" text-anchor="middle">Day 2</text>
+<line x1="680.0" y1="112" x2="680.0" y2="470" stroke="#2b323c" stroke-width="1"/>
+<text x="680.0" y="104.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#76808c" text-anchor="middle">48 h</text>
+<text x="800.0" y="104.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#a8b0ba" text-anchor="middle">Day 3</text>
+<line x1="920.0" y1="112" x2="920.0" y2="470" stroke="#2b323c" stroke-width="1"/>
+<text x="920.0" y="104.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#76808c" text-anchor="middle">72 h</text>
+<text x="1040.0" y="104.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#a8b0ba" text-anchor="middle">Day 4</text>
+<line x1="1160.0" y1="112" x2="1160.0" y2="470" stroke="#2b323c" stroke-width="1"/>
+<text x="1160.0" y="104.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#76808c" text-anchor="middle">96 h</text>
+<circle cx="46" cy="142" r="5" fill="#338ced"/>
+<text x="58.0" y="147.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#efefef" text-anchor="start">Edge</text>
+<rect x="200.0" y="136" width="960.0" height="10" rx="4" fill="#338ced"/>
+<text x="200.0" y="132.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#a8b0ba" text-anchor="start">Probing from in-country residential addresses, then hundreds more worldwide</text>
+<circle cx="46" cy="200" r="5" fill="#e76624"/>
+<text x="58.0" y="205.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#efefef" text-anchor="start">Identity</text>
+<rect x="212.0" y="194" width="948.0" height="10" rx="4" fill="#e76624"/>
+<text x="212.0" y="190.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#a8b0ba" text-anchor="start">Back-office log-in attempts, thousands</text>
+<rect x="232.0" y="220" width="643.0" height="10" rx="4" fill="#e76624"/>
+<text x="232.0" y="216.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#a8b0ba" text-anchor="start">One-time-code flood: tens of thousands of codes</text>
+<circle cx="46" cy="258" r="5" fill="#00a888"/>
+<text x="58.0" y="263.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#efefef" text-anchor="start">Application</text>
+<rect x="367.5" y="252" width="485.0" height="10" rx="4" fill="#00a888"/>
+<text x="367.5" y="248.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#a8b0ba" text-anchor="start">Injection through a public lookup the gateway neither blocks nor logs</text>
+<rect x="407.0" y="278" width="503.0" height="10" rx="4" fill="#00a888"/>
+<text x="407.0" y="274.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#a8b0ba" text-anchor="start">Complaint form makes the bank e-mail disposable mailboxes</text>
+<circle cx="46" cy="316" r="5" fill="#d28e05"/>
+<text x="58.0" y="321.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#efefef" text-anchor="start">Money</text>
+<rect x="565.0" y="310" width="20.0" height="10" rx="4" fill="#d28e05"/>
+<text x="565.0" y="306.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#a8b0ba" text-anchor="start">Static credential walks accounts, largest first</text>
+<circle cx="46" cy="374" r="5" fill="#e24d8b"/>
+<text x="58.0" y="379.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#efefef" text-anchor="start">Database</text>
+<rect x="533.0" y="368" width="530.0" height="10" rx="4" fill="#e24d8b"/>
+<text x="533.0" y="364.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#a8b0ba" text-anchor="start">Injection runs on the internal messaging database</text>
+<rect x="971.0" y="394" width="122.0" height="10" rx="4" fill="#e24d8b"/>
+<path d="M583.3 330 l6 6 l-6 6 l-6 -6 z" fill="#efefef" stroke="#14181f" stroke-width="2"/>
+<text x="593.3" y="340.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#efefef" text-anchor="start">Supplier payment diverted: account swapped, paid, restored within minutes</text>
+<circle cx="46" cy="432" r="5" fill="none" stroke="#efefef" stroke-width="2"/>
+<text x="58.0" y="437.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#efefef" text-anchor="start">Response</text>
+<line x1="1030.0" y1="414" x2="1030.0" y2="429" stroke="#efefef" stroke-width="2"/>
+<text x="1024.0" y="425.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#efefef" text-anchor="end">First EDR high-severity incident (83 h)</text>
+<line x1="1077.5" y1="414" x2="1077.5" y2="445" stroke="#efefef" stroke-width="2"/>
+<text x="1071.5" y="441.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#efefef" text-anchor="end">Staging bypass rule removed</text>
+<line x1="1155.0" y1="414" x2="1155.0" y2="461" stroke="#efefef" stroke-width="2"/>
+<text x="1149.0" y="457.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#efefef" text-anchor="end">Servers isolated (95 h)</text>
+<path d="M970.0 388 l6 6 l-6 6 l-6 -6 z" fill="#e24d8b" stroke="#14181f" stroke-width="2"/>
+<text x="960.0" y="398.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#efefef" text-anchor="end">Nightly job makes the login an administrator; OS commands within 10 minutes</text>
+<text x="40.0" y="511.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#efefef" text-anchor="start">Endpoint incidents</text>
+<rect x="200" y="492" width="828.0" height="28" rx="4" fill="#1c222b"/>
+<rect x="200" y="492" width="828.0" height="28" rx="4" fill="none" stroke="#2b323c" stroke-dasharray="4 4"/>
+<text x="214.0" y="511.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#a8b0ba" text-anchor="start">None of high severity for 83 hours. Until then the activity was in web, application and database logs.</text>
+<rect x="1030.0" y="492" width="130.0" height="28" rx="4" fill="#efefef"/>
+<text x="1095.0" y="511.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#14181f" text-anchor="middle">First</text>
+<rect x="40.0" y="544" width="175.0" height="86" rx="8" fill="#1c222b"/>
+<text x="56.0" y="580.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#efefef" text-anchor="start">3 h</text>
+<text x="56.0" y="602.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#a8b0ba" text-anchor="start">first request to the</text>
+<text x="56.0" y="617.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#a8b0ba" text-anchor="start">one-time-code flood</text>
+<rect x="229.0" y="544" width="175.0" height="86" rx="8" fill="#1c222b"/>
+<text x="245.0" y="580.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#efefef" text-anchor="start">17 h</text>
+<text x="245.0" y="602.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#a8b0ba" text-anchor="start">to the first injected</text>
+<text x="245.0" y="617.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#a8b0ba" text-anchor="start">statement that ran</text>
+<rect x="418.0" y="544" width="175.0" height="86" rx="8" fill="#1c222b"/>
+<text x="434.0" y="580.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#efefef" text-anchor="start">&lt; 10 min</text>
+<text x="434.0" y="602.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#a8b0ba" text-anchor="start">administrator login to</text>
+<text x="434.0" y="617.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#a8b0ba" text-anchor="start">first OS command</text>
+<rect x="607.0" y="544" width="175.0" height="86" rx="8" fill="#1c222b"/>
+<text x="623.0" y="580.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#efefef" text-anchor="start">6 h</text>
+<text x="623.0" y="602.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#a8b0ba" text-anchor="start">first OS command to</text>
+<text x="623.0" y="617.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#a8b0ba" text-anchor="start">the first EDR incident</text>
+<rect x="796.0" y="544" width="175.0" height="86" rx="8" fill="#1c222b"/>
+<text x="812.0" y="580.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#efefef" text-anchor="start">83 h</text>
+<text x="812.0" y="602.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#a8b0ba" text-anchor="start">first request to the</text>
+<text x="812.0" y="617.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#a8b0ba" text-anchor="start">first EDR incident</text>
+<rect x="985.0" y="544" width="175.0" height="86" rx="8" fill="#1c222b"/>
+<text x="1001.0" y="580.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#efefef" text-anchor="start">4 days</text>
+<text x="1001.0" y="602.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#a8b0ba" text-anchor="start">first request to</text>
+<text x="1001.0" y="617.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#a8b0ba" text-anchor="start">servers isolated</text>
+<text x="40.0" y="688.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#76808c" text-anchor="start">Times are rounded; the money and the links between investigations are illustrative. docs/sample-report.md tags each event with its source.</text>
+</svg>

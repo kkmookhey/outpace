@@ -1,0 +1,13 @@
+{
+  "name": "outpace",
+  "owner": {
+    "name": "kkmookhey"
+  },
+  "plugins": [
+    {
+      "name": "outpace",
+      "source": "./",
+      "description": "Check your logs for indicators of machine-speed (AI-orchestrated) intrusions, and investigate an incident with a tested method and log readers."
+    }
+  ]
+}
