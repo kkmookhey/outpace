@@ -24,8 +24,9 @@ keys too. The operator takes them and uses them from its own addresses, within t
 - An LLM service key suddenly running large volumes of model calls (resource hijacking): the provider's usage or
   billing alert can be the first sign.
 - In our investigation one key was used before any recorded access to the tenant it belonged to. Its source is still
-  unknown. A key used before its supposed source was reached cannot have come from that source: look for another route
-  before writing that it did.
+  unknown. A key used before the first recorded access to its supposed source either came from somewhere else, or that
+  source was reached earlier than its records show. Incomplete logs cannot prove the earlier access did not happen:
+  look for both before writing either.
 
 ## Hunt
 

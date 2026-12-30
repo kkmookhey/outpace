@@ -129,17 +129,17 @@ The same questions on each cloud. Defaults and names change: check each on the c
 | | Google Cloud | AWS | Azure |
 |---|---|---|---|
 | Control plane, on by default | Admin activity audit logs | CloudTrail management events; event history keeps 90 days | Activity Log, kept 90 days |
-| Data plane, off by default | Data-access audit logs (on for BigQuery only) | Data events, which need a trail or event data store; Insights is off too | Resource logs (Key Vault, storage), held only where a diagnostic setting sends them |
+| Data plane, off by default | Data-access audit logs (on for BigQuery only) | Object-level data events (S3 reads, Lambda invocations), which need a trail or event data store; Insights is off too. Secrets Manager calls, `GetSecretValue` included, are recorded: read `eventCategory` | Resource logs (Key Vault, storage), held only where a diagnostic setting sends them |
 | Longer retention | A log sink or a longer bucket retention | A trail to S3, or an event data store | A diagnostic setting to a workspace, storage or an event hub |
 | Workload identity | Service account | IAM role (instance profile, task role) | Managed identity; its sign-ins are in Entra's managed identity sign-in log |
 | Secret store | Secret Manager | Secrets Manager, Parameter Store | Key Vault |
-| Impersonation | Token creator, act-as | AssumeRole trust policies, PassRole | Role assignments, app credentials in Entra |
+| Impersonation | Token creator, act-as, granted in IAM policy bindings: read each `SetIamPolicy` request | AssumeRole trust policies; `iam:PassRole` is a permission with no event of its own: read the call that attached the role | Role assignments, app credentials in Entra |
 
 | Check | Why it matters |
 |---|---|
 | Which record types are on | Admin-activity (management) records are on by default. Data-access records, which hold secret reads, token minting and object reads, are usually off by default and must be switched on per service; on Google Cloud, token minting by the IAM credentials API is logged only when data-access logging is on for the IAM API. With them off, a secret a compromised identity could read "must be treated as exposed": never write "was read" or "was not read". `scripts/cloud_log_read.py` lists the types held and missing. |
-| The metadata server | A token fetched from an instance's metadata server leaves no audit record. The first sign is the token's use. |
-| Caller address and delegation | Read the caller address and the delegation chain on every record. The same service account calling from its VM and from an outside address are two different facts, and the second is a stolen token until shown otherwise. |
+| The metadata server | A token fetched from an instance's metadata server leaves no record in the cloud's audit log. The first sign is the token's use. |
+| Caller address and delegation | Read the caller address and the delegation chain on every record. The same service account calling from its VM and from another address are two different facts. A VM with an external address, or behind NAT, can call from a public address of its own: match each address to the workload's own addresses, and treat what is left as an unexplained use to investigate, with its alternative explanations. A public address alone does not show a stolen token. |
 | Who can read them | Viewing data-access records can need a stronger role than the ordinary log viewer. "No records" from an account that cannot see them means nothing. |
 | Third-party tools | Cloud security tools that ingest the audit log often see management events only: no read-only events, no object-level events, no model invocations, and a limited look-back. Ask the cloud for the native log. |
 | Temporary and long-lived keys | On AWS, long-lived access keys start AKIA and temporary ones ASIA. A session-token or assume-role call is the pivot between them: follow the chain to the long-lived identity behind a temporary key. |
@@ -175,7 +175,7 @@ The same questions on each cloud. Defaults and names change: check each on the c
 | A sign-in is not every use | The log shows a token being issued. A stolen refresh token or session cookie used later shows in the logs of the service it is used against, if anywhere. |
 | Changes that outlive a password reset | Credentials added to apps and service principals, consent and permission grants, MFA method registrations and resets, federation, domain and SSO trust changes, access-policy changes. Look across the whole retention window, not only the suspected period. On Entra an app credential change shows as two entries, application and service principal. |
 | Risk detections | Identity Protection risk events are kept 7, 30 or 90 days by tier. Treat them as leads to check in the sign-in log, not as findings. |
-| Who signed in from where | Count distinct public addresses and countries per identity. A non-human identity (service principal, managed identity, app) from a public address outside its cloud is a stolen credential until shown otherwise. |
+| Who signed in from where | Count distinct public addresses and countries per identity. A non-human identity (service principal, app) signing in from a public address that is not its workload's own is unexplained until matched; investigate it, with its alternative explanations. Managed identity sign-ins carry no IP address: Microsoft leaves it out because the request starts inside Azure, so read the target resource's logs and the Activity Log for where it acted from. |
 
 ## SaaS, security and AI service audit logs
 

@@ -32,16 +32,22 @@ What these logs cannot show, and the profile says so where it applies:
 - Entra writes four kinds of sign-in to separate logs. A missing kind means it was not exported, not that none happened.
 - A sign-in record shows a token being issued, not every use of it. A stolen token or session cookie used later appears
   in the logs of the service it is used against, and sometimes nowhere.
+- Managed identity sign-ins carry no IP address: Microsoft leaves it out because the request starts inside Azure. Where
+  a managed identity acted from is a question for the target resource's own logs and the Activity Log, not this one.
+- A public address on a non-human identity's sign-in is not by itself a stolen credential: match it to the workload's
+  own external, NAT or egress address first.
 
-Time: UTC. Exit code 0: every file and line read. 1: a file or line could not be read, or no record was recognized.
-2: usage.
+Time: a stamp with a zone or offset is converted to UTC; one with none is shown as written and counted.
+Exit code 0: every file and line read and every record recognized. 1: a file, folder or line could not be read, or no
+record was recognized. 3: everything was read but some records were of a kind this reader does not know, or carried no
+time zone (partial: read the NOT READ section). 2: usage. Read the coverage, not only the exit code.
 """
 import sys, os, re, json, argparse, tempfile, contextlib, io
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from logio import walk, Cover, hid
 from mask import mask, csv_writer
-from cloud_log_read import records_of, caller_class, utc, get
+from cloud_log_read import records_of, caller_class, utc, get, ZONELESS
 
 SIGNIN_CATS = {'signinlogs': 'interactive user', 'noninteractiveusersigninlogs': 'non-interactive user',
                'serviceprincipalsigninlogs': 'service principal', 'managedidentitysigninlogs': 'managed identity'}
@@ -158,8 +164,10 @@ def main(argv):
         return self_test()
     if not a.paths:
         ap.print_usage(); return 2
-    files = walk(a.paths)
-    bad, unknown = [], 0
+    skipped = []
+    files = walk(a.paths, skipped)
+    bad, unknown = [(path, why, 1) for path, why in skipped], 0
+    ZONELESS[0] = 0
     kinds, firsts, types = Counter(), {}, defaultdict(Counter)
     cov = Cover()
     label, pkind = {}, {}
@@ -222,6 +230,8 @@ def main(argv):
     print('\nCOVERAGE (UTC)')
     for line in cov.lines(what='records'):
         print(line)
+    if ZONELESS[0]:
+        print('  %d records carry no time zone in their stamp: shown as written, not converted; their zone is unknown' % ZONELESS[0])
     print('\nRETENTION: what is older than the first record held is gone unless it was exported')
     for k in ('entra-signin', 'entra-audit', 'okta', 'gws'):
         if kinds[k]:
@@ -251,6 +261,10 @@ def main(argv):
         nh = [p for p, s in rows if pkind[p] in NON_HUMAN and s['pub']]
         many = [p for p, s in rows if pkind[p] == 'user' and len(s['ok_countries']) > 3]
         print('  non-human identities that signed in from a public address: %d%s' % (len(nh), (' (' + ', '.join((p if a.names else label[p]) for p in nh[:10]) + ')') if nh else ''))
+        if nh:
+            print('    unexplained until matched to the workload\'s own external, NAT or egress address; not by itself a stolen credential')
+        if types['entra-signin']['managed identity']:
+            print('  managed identity sign-ins carry no IP address: read the target resource\'s logs and the Activity Log for where they acted from')
         print('  users who signed in successfully from more than three countries: %d%s' % (len(many), (' (' + ', '.join((p if a.names else label[p]) for p in many[:10]) + ')') if many else ''))
     if fam:
         print('\nAUDIT EVENTS AN INTRUDER USES (records, by source)')
@@ -265,7 +279,9 @@ def main(argv):
             print('  %s: %s (%d)' % (os.path.basename(path), why, n))
         if unknown:
             print('  %d records of a kind this reader does not know (cloud audit logs go to cloud_log_read.py)' % unknown)
-    return 1 if bad or not total else 0
+    if bad or not total:
+        return 1
+    return 3 if unknown or ZONELESS[0] else 0
 
 
 def self_test():
@@ -313,6 +329,13 @@ def self_test():
             runs.append((rc, buf.getvalue()))
         with open(table, encoding='utf-8') as fh:
             csv_text = fh.read()
+        part = os.path.join(d, 'partial'); os.mkdir(part)
+        with open(os.path.join(part, 'mixed.jsonl'), 'w') as fh:
+            fh.write(json.dumps(dict(okta_log[0], published='2026-03-03T10:00:00')) + '\n' + json.dumps({'other': 'tool'}) + '\n')
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            part_rc = main([part])
+        part_out = buf.getvalue()
     (rc, out), _, (_, named) = runs
     checks = [
         ('Entra (diagnostic and Graph), Okta and Workspace records are recognized',
@@ -327,6 +350,10 @@ def self_test():
         ('retention limits are stated with the first record held', 'Entra keeps sign-in logs 7 days' in out and 'Okta keeps the System Log 90 days' in out),
         ('no name or address is printed by default', not any(s in out for s in (alice, bob, sp, '203.0.113', '198.51.100'))),
         ('names appear with --names', alice in named and sp in named),
+        ('a public address on a non-human sign-in is not called theft', 'not by itself a stolen credential' in out),
+        ('managed identity sign-ins are said to carry no address', 'managed identity sign-ins carry no IP address' in out),
+        ('an unknown record and a stamp with no zone give the partial exit code 3',
+         part_rc == 3 and '1 records carry no time zone' in part_out),
         ('a line that is not JSON is reported and sets exit code 1', 'lines that are not JSON (1)' in out and rc == 1),
         ('the table holds labels and address classes, not names or addresses',
          alice not in csv_text and '203.0.113' not in csv_text and csv_text.count('\n') == 14),

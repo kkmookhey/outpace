@@ -1,7 +1,7 @@
 title: 'File Created With A Machine-Speed Intrusion File Name On Linux'
 id: 0ef620cc-dade-531e-8304-542a8a3691e6
 status: experimental
-description: 'A file created with a name these intrusions use for a Python start-up hook, a command poller, its command files or a web shell. Rebuild the host or container from a trusted image: cleaning in place leaves siblings behind. From the outpace indicator feed, version 1.1.0. Structure-checked only: test it in your own SIEM before use.'
+description: 'A file created with a name these intrusions use for a Python start-up hook, a command poller, its command files or a web shell. Rebuild the host or container from a trusted image: cleaning in place leaves siblings behind. From the outpace indicator feed, version 1.1.1. Structure-checked only: test it in your own SIEM before use.'
 references:
   - 'https://github.com/kkmookhey/outpace'
 author: 'outpace'

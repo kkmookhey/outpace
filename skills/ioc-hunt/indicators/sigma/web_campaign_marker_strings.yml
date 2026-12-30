@@ -1,7 +1,7 @@
 title: 'Machine-Speed Intrusion Marker String In A Web Request'
 id: 46c3b8ff-3253-5c7c-b354-a2621d55650f
 status: experimental
-description: 'A web server, WAF or API gateway record that holds a fixed string these intrusions leave behind: a made-up user name, a web shell or poller file name, or the cover text that presents the activity as a sanctioned test. The markers that need a regular expression are not in this rule: see the regex folder of the feed. From the outpace indicator feed, version 1.1.0. Structure-checked only: test it in your own SIEM before use.'
+description: 'A web server, WAF or API gateway record that holds a fixed string these intrusions leave behind: a made-up user name, a web shell or poller file name, or the cover text that presents the activity as a sanctioned test. The markers that need a regular expression are not in this rule: see the regex folder of the feed. From the outpace indicator feed, version 1.1.1. Structure-checked only: test it in your own SIEM before use.'
 references:
   - 'https://github.com/kkmookhey/outpace'
 author: 'outpace'

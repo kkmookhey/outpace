@@ -34,10 +34,8 @@ Check each cell on the customer's own setup.
 
 ## The tempo
 
-- On the two tenants worked hardest, several hundred commands each, with a median gap of 11 to 13 seconds between
-  them, sustained for six to seven hours.
-- Half a dozen other tenants were first touched inside one 90-second window and last touched inside one 40-second
-  window.
+- On the tenants worked hardest, hundreds of commands each, roughly one every ten to twenty seconds, kept up for hours.
+- Several other tenants were first touched within the same couple of minutes, and last touched within another.
 - One user agent on every request.
 
 That is scripted fan-out with a person or a program choosing each next command. It does not show an AI agent: rate and

@@ -29,7 +29,7 @@ the customer's tenant.
 
 | Sensor | What it records | What it misses |
 |---|---|---|
-| Identity provider sign-in logs | Each token issued: who, which app, from which address, the result, and on Entra which of the four kinds it was. | Every later use of that token. A stolen session cookie or refresh token used against a service shows up in that service's logs, if anywhere. |
+| Identity provider sign-in logs | Each token issued: who, which app, from which address (not for Entra managed identities), the result, and on Entra which of the four kinds it was. | Every later use of that token. A stolen session cookie or refresh token used against a service shows up in that service's logs, if anywhere. |
 | Identity provider audit log | Changes to users, apps, roles, trust and policies, with who made them. | Changes older than its retention. Changes made inside an app the provider only signs users into. |
 | Cloud audit log | What the identity then does in the cloud ([C2](c2-shell-to-cloud-identity.md)). | The sign-in. |
 | Mail, file and collaboration audit logs | What a consented app or a signed-in user read or sent, where the service logs reads. | Reads the service does not log, or logs only on a higher licence. |
@@ -38,7 +38,9 @@ the customer's tenant.
 
 ## The tell
 
-- A service principal, managed identity or app signing in from an address outside the cloud it runs in.
+- A service principal or app signing in from an address that is not one of its workload's own. Managed identity
+  sign-ins carry no IP address (Microsoft leaves it out because the request starts inside Azure): for those, read the
+  target resource's logs and the Activity Log.
 - A credential added to an app or service principal outside a change, especially to one that already holds broad
   permissions. On Entra the change shows as two audit entries, one for the application and one for its service
   principal.
@@ -51,7 +53,8 @@ the customer's tenant.
 
 ## Hunt
 
-1. Non-human identities (service principals, managed identities, apps) with sign-ins from public addresses.
+1. Non-human identities (service principals, apps) with sign-ins from public addresses that are not their workload's
+   own external, NAT or egress addresses.
    `scripts/idp_log_read.py` in the `dfir-investigation` skill counts them for Entra, Okta and Google Workspace
    exports, and counts the audit events below.
 2. Every credential added to an app or service principal in the period, with who added it and what the app can reach.
@@ -83,6 +86,6 @@ None in this release.
 
 Send the identity provider's logs to a store you control, kept for at least a year, and check that all four Entra
 sign-in kinds are in it. Require admin approval for app consent. Alert on credentials added to apps, on federation and
-SSO trust changes, and on any non-human identity signing in from outside its cloud. During an incident, revoke
-sessions and refresh tokens as well as resetting passwords, and remove credentials the operator added to apps: a
-password reset alone leaves both in place.
+SSO trust changes, and on any non-human identity signing in from an address that is not its own. During an incident,
+revoke sessions and refresh tokens as well as resetting passwords, and remove credentials the operator added to apps:
+a password reset alone leaves both in place.

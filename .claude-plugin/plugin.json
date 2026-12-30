@@ -1,7 +1,7 @@
 {
   "name": "outpace",
   "description": "Check your logs for indicators of machine-speed (AI-orchestrated) intrusions, investigate an incident with a tested method and log readers, and write the report a CISO can act on.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": {
     "name": "kkmookhey"
   },

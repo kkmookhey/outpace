@@ -6,7 +6,8 @@
     from logio import open_text, walk, parse_time, Cover, WebStats, hid
 
     open_text(path)    (file object, None), or (None, reason). Reads UTF-8, UTF-16 with or without a byte-order mark, .gz
-    walk(targets)      every file under the files and folders given, sorted, hidden files left out
+    walk(targets)      every file under the files and folders given, sorted; hidden names and links inside folders are
+                       left out and reported, as are folders that could not be listed
     parse_time(text)   (datetime as logged, offset from UTC in minutes or None, form), or None when it is not a time
     Cover()            add(datetime) per row; then first, last, per_day(), empty_hours() and lines() for a report
     WebStats()         the counts every web access log profile needs; add() takes values and never prints them
@@ -20,7 +21,7 @@ returns; pass dayfirst=True once another value in the same column (13/4/2026) or
 
 Run the file itself for a self-test:  python3 -I logio.py --self-test
 """
-import os, re, gzip, hashlib, datetime, collections, ipaddress
+import os, sys, re, gzip, hashlib, datetime, collections, ipaddress
 
 MONTHS = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split())}
 _ISO = re.compile(r'^(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d)(?::(\d\d))?(?:[.,](\d+))?\s*(Z|UTC|GMT|[+-]\d\d:?\d\d)?$')
@@ -58,16 +59,47 @@ def open_text(path, newline=None):
         return None, type(e).__name__
 
 
-def walk(targets):
-    """Every file under the files and folders given, sorted; names that start with a dot are left out."""
-    out = []
+def walk(targets, skipped=None):
+    """Every file under the files and folders given, sorted.
+
+    Inside a folder, names that start with a dot are left out, and links (to files or folders) are not followed. What is
+    left out, and folders that could not be listed, go to skipped as (path, reason); with no list given they are printed
+    to standard error, so a reader's output never claims a folder it did not fully read. Paths named directly are read
+    as given."""
+    out, left = [], []
     for t in targets:
         if os.path.isdir(t):
-            for root, dirs, files in os.walk(t):
-                dirs[:] = sorted(d for d in dirs if not d.startswith('.'))
-                out += [os.path.join(root, f) for f in sorted(files) if not f.startswith('.')]
+            def unlisted(err, t=t):
+                left.append((err.filename or t, 'folder could not be listed: %s' % (err.strerror or err.__class__.__name__)))
+            for root, dirs, files in os.walk(t, onerror=unlisted):
+                keep = []
+                for d in sorted(dirs):
+                    full = os.path.join(root, d)
+                    if d.startswith('.'):
+                        left.append((full, 'hidden folder, left out'))
+                    elif os.path.islink(full):
+                        left.append((full, 'linked folder, not followed'))
+                    else:
+                        keep.append(d)
+                dirs[:] = keep
+                for f in sorted(files):
+                    full = os.path.join(root, f)
+                    if f.startswith('.'):
+                        left.append((full, 'hidden file, left out'))
+                    elif os.path.islink(full):
+                        left.append((full, 'linked file, not followed'))
+                    else:
+                        out.append(full)
         else:
             out.append(t)
+    if skipped is not None:
+        skipped.extend(left)
+    elif left:
+        sys.stderr.write('walk: %d paths not read\n' % len(left))
+        for path, why in left[:20]:
+            sys.stderr.write('  %s: %s\n' % (path, why))
+        if len(left) > 20:
+            sys.stderr.write('  ... %d more\n' % (len(left) - 20))
     return out
 
 

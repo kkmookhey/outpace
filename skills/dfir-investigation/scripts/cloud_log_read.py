@@ -41,8 +41,18 @@ What these logs cannot show, and the profile says so where it applies:
 - Load-balancer logging is set per backend and can be sampled. Count with the sample rate in hand. A status detail such
   as a client disconnect or a backend timeout describes the edge's wait, not the server: the request can still run.
 
-Time: records carry UTC (an offset in the stamp is applied). The coverage is in UTC.
-Exit code 0: every file and line read. 1: a file or a line could not be read, or no record was recognized. 2: usage.
+- A workload identity calling from a public address is not by itself a stolen token: a VM with an external address,
+  or a NAT gateway, can call the cloud's APIs from a public address. Match the address to the workload's own external
+  and egress addresses before calling it use from outside.
+- Impersonation and assume-role rights are granted inside IAM policy changes, not by a call of their own: read the
+  bindings or trust policy in each change. AWS iam:PassRole is a permission and has no event: read the call that
+  attached the role.
+
+Time: a stamp with a zone or offset is converted to UTC. A stamp with none is shown as written and counted: its zone is
+unknown, so do not order it precisely against other sources.
+Exit code 0: every file and line read and every record recognized. 1: a file, folder or line could not be read, or no
+record was recognized. 3: everything was read but some records were of a kind this reader does not know, or carried no
+time zone (partial: read the NOT READ section). 2: usage. Read the coverage, not only the exit code.
 """
 import sys, os, re, json, ipaddress, argparse, datetime, tempfile, contextlib, io
 from collections import Counter, defaultdict
@@ -50,7 +60,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from logio import walk, parse_time, Cover, hid, open_text
 from mask import mask, mask_url, csv_writer
 
-MAX_DOC = 512 * 1024 ** 2          # a JSON document (not JSON lines) larger than this is not loaded into memory
+MAX_DOC = 512 * 1024 ** 2          # a JSON document (not JSON lines) larger than this, decompressed, is not loaded
+MAX_LINE = 64 * 1024 ** 2          # one JSON line larger than this is not parsed
 
 FAMILIES = [
     ('remote command',       r'(?i)runCommand|SendCommand|StartSession|executeCommand|setMetadata.*ssh|osLogin'),
@@ -58,13 +69,13 @@ FAMILIES = [
     ('secret read',          r'AccessSecretVersion|GetSecretValue|BatchGetSecretValue|GetParameters?\b|GetParametersByPath|\.Decrypt$|^Decrypt$|(?i:/listKeys/action|/listSecrets/action|/listCredentials?/action|/secrets/getSecret)'),
     ('key creation',         r'CreateServiceAccountKey|CreateAccessKey|CreateLoginProfile|UploadSSHPublicKey|CreateKey\b'),
     ('IAM policy change',    r'SetIamPolicy|PutRolePolicy|PutUserPolicy|AttachRolePolicy|AttachUserPolicy|UpdateAssumeRolePolicy|CreateRole\b|setIamPolicy|(?i:roleAssignments/write|roleDefinitions/write|elevateAccess)'),
-    ('impersonation right',  r'serviceAccountTokenCreator|actAs|PassRole'),
     ('snapshot or disk',     r'(?i)snapshot|attachDisk|detachDisk|disks\.(insert|delete|createSnapshot)|CreateImage|CopyImage'),
     ('firewall or edge rule', r'(?i)firewalls?\.|securityPolicies|SecurityGroup|AuthorizeSecurityGroup|NetworkAcl|WebACL|networkSecurityGroups|securityRules|firewallPolicies|azureFirewalls|ApplicationGatewayWebApplicationFirewallPolicies'),
     ('logging change',       r'(?i)sinks\.|UpdateSink|DeleteSink|StopLogging|DeleteTrail|UpdateTrail|PutEventSelectors|auditConfigs|diagnosticSettings/(write|delete)'),
 ]
 FAMILIES = [(n, re.compile(p)) for n, p in FAMILIES]
 DOC = [ipaddress.ip_network(n) for n in ('192.0.2.0/24', '198.51.100.0/24', '203.0.113.0/24', '2001:db8::/32')]   # documentation ranges count as public, for examples
+WORKLOAD = ('service account', 'assumed role', 'role', 'app or managed identity')
 AZURE_CATS = ('administrative', 'security', 'policy', 'alert', 'recommendation', 'servicehealth', 'resourcehealth', 'autoscale')
 IDP_CATS = ('signinlogs', 'noninteractiveusersigninlogs', 'serviceprincipalsigninlogs', 'managedidentitysigninlogs', 'auditlogs',
             'provisioninglogs', 'microsoftgraphactivitylogs')
@@ -80,11 +91,18 @@ def get(d, *path):
     return d
 
 
+ZONELESS = [0]                      # stamps with no zone or offset seen since the last reset
+
+
 def utc(text):
+    """The stamp in UTC when it carries a zone or offset; otherwise as written, and counted in ZONELESS."""
     got = parse_time(str(text or ''))
     if not got:
         return None
     t, off, _ = got
+    if off is None:
+        ZONELESS[0] += 1
+        return t
     return t - datetime.timedelta(minutes=off) if off else t
 
 
@@ -126,6 +144,12 @@ def caller_class(c):
     return 'public'
 
 
+def _provider(resource_id):
+    """The resource provider in an Azure resource ID (Microsoft.KeyVault), whatever the case of the path."""
+    m = re.search(r'/providers/([^/]+)', str(resource_id or ''), re.I)
+    return m.group(1) if m else ''
+
+
 def normalize(r):
     """One dict per record, or None when it is not a kind this reader knows."""
     pp = r.get('protoPayload') if isinstance(r, dict) else None
@@ -159,7 +183,7 @@ def normalize(r):
                or claims.get('appid') or claims.get('http://schemas.microsoft.com/identity/claims/objectidentifier') or r.get('caller') or '')
         return {'kind': 'azure-activity', 'type': str(r.get('category')).lower(), 'time': utc(r.get('time')), 'principal': who,
                 'caller': r.get('callerIpAddress') or '', 'method': str(r.get('operationName') or ''),
-                'service': str(r.get('resourceId') or '').split('/providers/')[-1].split('/')[0] if '/providers/' in str(r.get('resourceId') or '') else '',
+                'service': _provider(r.get('resourceId')),
                 'status': str(r.get('resultType') or ''), 'delegated': False, 'sample': None, 'url': ''}
     if isinstance(r, dict) and 'eventTimestamp' in r and isinstance(r.get('operationName'), dict):
         claims = r.get('claims') or {}
@@ -182,26 +206,35 @@ def normalize(r):
 
 
 def records_of(path, bad):
-    """Yield raw records from one file; add (path, reason, count) to bad for what could not be read."""
+    """Yield raw records from one file; add (path, reason, count) to bad for what could not be read.
+
+    Sizes are counted after decompression: a JSON document is loaded only up to MAX_DOC characters, and JSON lines are
+    streamed with each line capped at MAX_LINE."""
     fh, why = open_text(path)
     if fh is None:
         bad.append((path, why, 1)); return
     with fh:
-        head = fh.read(1 << 16)
+        head = ''
+        while '\n' not in head and len(head) <= MAX_LINE:     # the whole first line, however long, decides the format
+            chunk = fh.read(1 << 20)
+            if not chunk:
+                break
+            head += chunk
         first = head.lstrip()[:1]
         if first == '[' or (first == '{' and _is_document(head)):
-            if os.path.getsize(path) > MAX_DOC:
-                bad.append((path, 'a JSON document larger than %d MB: convert it to JSON lines' % (MAX_DOC >> 20), 1)); return
+            rest = fh.read(MAX_DOC + 1 - len(head)) if len(head) <= MAX_DOC else ''
+            if len(head) + len(rest) > MAX_DOC:
+                bad.append((path, 'a JSON document larger than %d MB once decompressed: convert it to JSON lines' % (MAX_DOC >> 20), 1)); return
             try:
-                doc = json.loads(head + fh.read())
+                doc = json.loads(head + rest)
             except ValueError:
                 bad.append((path, 'not valid JSON', 1)); return
             items = doc if isinstance(doc, list) else (doc.get('Records') or doc.get('entries') or doc.get('records') or doc.get('value') or doc.get('items') or [doc])
             for item in items:
                 yield item
             return
-        n_bad = 0
-        for line in (head + fh.read()).splitlines() if os.path.getsize(path) <= MAX_DOC else _lines(head, fh):
+        n_bad, n_long = 0, [0]
+        for line in _lines(head, fh, n_long):
             line = line.strip()
             if not line:
                 continue
@@ -211,16 +244,31 @@ def records_of(path, bad):
                 n_bad += 1
         if n_bad:
             bad.append((path, 'lines that are not JSON', n_bad))
+        if n_long[0]:
+            bad.append((path, 'lines longer than %d MB, not read' % (MAX_LINE >> 20), n_long[0]))
 
 
-def _lines(head, fh):
-    buf = head
-    for chunk in iter(lambda: fh.read(1 << 20), ''):
+def _lines(head, fh, n_long):
+    """Lines from head and the rest of fh. A line longer than MAX_LINE is dropped and counted in n_long[0]."""
+    buf, skipping, fresh = head, False, True
+    while True:
+        if fresh:                                               # split only when new text holds a line end
+            *done, buf = buf.split('\n')
+            for line in done:
+                if skipping:                                    # the tail of an over-long line
+                    skipping = False
+                    continue
+                yield line
+        if len(buf) > MAX_LINE:
+            if not skipping:
+                n_long[0] += 1
+            buf, skipping = '', True
+        chunk = fh.read(1 << 20)
+        if not chunk:
+            break
         buf += chunk
-        *done, buf = buf.split('\n')
-        for line in done:
-            yield line
-    if buf:
+        fresh = '\n' in chunk
+    if buf and not skipping:
         yield buf
 
 
@@ -249,8 +297,10 @@ def main(argv):
         return self_test()
     if not a.paths:
         ap.print_usage(); return 2
-    files = walk(a.paths)
-    bad, unknown, idp_seen = [], 0, 0
+    skipped = []
+    files = walk(a.paths, skipped)
+    bad, unknown, idp_seen = [(path, why, 1) for path, why in skipped], 0, 0
+    ZONELESS[0] = 0
     kinds, per_file, types = Counter(), Counter(), defaultdict(Counter)
     cov = Cover()
     plabel, pkind, pcount = {}, {}, Counter()
@@ -331,6 +381,8 @@ def main(argv):
     print('\nCOVERAGE (UTC)')
     for line in cov.lines(what='records'):
         print(line)
+    if ZONELESS[0]:
+        print('  %d records carry no time zone in their stamp: shown as written, not converted; their zone is unknown' % ZONELESS[0])
     if kinds['gcp-audit']:
         print('\nGOOGLE CLOUD AUDIT RECORD TYPES')
         for _, t in GCP_TYPES:
@@ -359,18 +411,22 @@ def main(argv):
             calls = pcallers[p]
             desc = ', '.join('%s %d' % (c, len(v)) for c, v in sorted(calls.items()))
             name = p if a.names else (plabel.get(p) or '-')
-            print('  %-6s %-16s %8s records  callers: %s%s' % (name, pkind[p], format(n, ','), desc,
+            print('  %-6s %-24s %8s records  callers: %s%s' % (name, pkind[p], format(n, ','), desc,
                                                               '  delegated %d' % deleg[p] if deleg[p] else ''))
         if len(pcount) > 25:
             print('  ... %d more principals' % (len(pcount) - 25))
-        both = [p for p in pcount if pkind[p] == 'service account' and 'public' in pcallers[p]]
-        print('  service accounts with a public caller address: %d%s' % (len(both),
-              ' (a token used outside the cloud: check each against the instance it belongs to)' if both else ''))
+        both = [p for p in pcount if pkind[p] in WORKLOAD and 'public' in pcallers[p]]
+        print('  workload identities with a public caller address: %d%s' % (len(both),
+              ' (unexplained until matched to the workload\'s own external, NAT or egress address; a public address alone'
+              ' does not show a stolen token)' if both else ''))
     if fam:
         print('\nMETHOD FAMILIES (records, by principal kind)')
         for name, _ in FAMILIES:
             if fam[name]:
                 print('  %-22s %6d   %s' % (name, fam[name], ', '.join('%s %d' % kv for kv in fam_by_kind[name].most_common())))
+        if fam['IAM policy change']:
+            print('  Impersonation and assume-role rights are granted inside IAM policy changes: read each change\'s bindings\n'
+                  '  (token creator, act-as, role assignments) or trust policy. iam:PassRole has no event of its own.')
     for k in ('gcp-audit', 'aws-trail', 'azure-activity'):
         if status[k]:
             print('\nSTATUS (%s): %s' % (k, ', '.join('%s %d' % kv for kv in status[k].most_common(10))))
@@ -397,7 +453,9 @@ def main(argv):
             print('  %d records of a kind this reader does not know (other services, other clouds)' % unknown)
         if idp_seen:
             print('  %d of them look like identity-provider records (Entra, Okta, Google Workspace): read them with idp_log_read.py' % idp_seen)
-    return 1 if bad or not total else 0
+    if bad or not total:
+        return 1
+    return 3 if unknown or ZONELESS[0] else 0
 
 
 def self_test():
@@ -455,13 +513,23 @@ def self_test():
             runs.append((rc, buf.getvalue()))
         with open(table, encoding='utf-8') as fh:
             csv_text = fh.read()
+        edge_rc, edge_out, walk_rc, walk_out, bomb_out = _edge_cases(d, trail['Records'][0], audit[0])
     (rc, out), (_, _), (_, named) = runs
     checks = [
         ('all four kinds are recognized, an Entra record is pointed to the other reader',
          '9 records recognized, 1 not recognized' in out and 'azure-activity  2' in out and 'idp_log_read.py' in out),
         ('an Azure role assignment by an app identity is counted', 'IAM policy change           2' in out and 'app or managed identity' in out),
         ('a missing record type is named, with what it means', re.search(r'data access +none held', out) is not None and 'treated as exposed' in out),
-        ('a service account used from a public address is counted', 'service accounts with a public caller address: 1' in out),
+        ('workload identities from a public address are counted, not called stolen',
+         'workload identities with a public caller address: 3' in out and 'does not show a stolen token' in out),
+        ('an Azure resource ID in capitals still gives its provider', _provider(azure['records'][0]['resourceId']) == 'MICROSOFT.KEYVAULT'),
+        ('a first JSON line longer than 64 KB is read as JSON lines, with the line after it',
+         '3 records recognized, 1 not recognized' in edge_out),
+        ('a stamp with no zone is counted and not called UTC', '1 records carry no time zone' in edge_out),
+        ('unknown records or zoneless stamps give the partial exit code 3', edge_rc == 3),
+        ('hidden and linked folders are reported and set exit code 1',
+         'hidden folder, left out' in walk_out and 'linked folder, not followed' in walk_out and walk_rc == 1),
+        ('a compressed document over the cap once decompressed is refused', 'once decompressed' in bomb_out),
         ('no principal, policy name or address is printed by default', not any(s in out for s in (sa, user, 'edge-policy', '203.0.113', '198.51.100', 'arn:aws'))),
         ('names appear with --names', sa in named and 'edge-policy' in named),
         ('token minting, secret reads and IAM changes are counted', 'token minting' in out and 'secret read' in out and 'IAM policy change' in out),
@@ -480,6 +548,44 @@ def self_test():
     if bad:
         print(out)
     return 1 if bad else 0
+
+
+def _edge_cases(base, trail_rec, audit_rec):
+    """Runs over made-up files that test the edges of reading: a long first line, a stamp with no zone, an unknown
+    record, hidden and linked folders, and a small compressed file that expands past the document cap."""
+    import gzip
+    global MAX_DOC
+
+    def run(args):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = main(args)
+        return rc, buf.getvalue()
+    edge = os.path.join(base, 'edge'); os.mkdir(edge)
+    long_rec = dict(audit_rec, padding='x' * (100 * 1024))
+    zoneless = dict(trail_rec, eventTime='2026-03-04T09:00:00')
+    with open(os.path.join(edge, 'mixed.jsonl'), 'w') as fh:
+        fh.write('\n'.join(json.dumps(x) for x in (long_rec, audit_rec, zoneless, {'other': 'service'})) + '\n')
+    edge_rc, edge_out = run([edge])
+    tree = os.path.join(base, 'tree'); os.mkdir(tree); os.mkdir(os.path.join(tree, '.hidden'))
+    with open(os.path.join(tree, 'one.jsonl'), 'w') as fh:
+        fh.write(json.dumps(audit_rec) + '\n')
+    try:
+        os.symlink(edge, os.path.join(tree, 'linked'))
+    except (OSError, NotImplementedError):
+        os.mkdir(os.path.join(tree, '.linked-unsupported'))     # no links on this system: the hidden check still runs
+    walk_rc, walk_out = run([tree])
+    if not os.path.islink(os.path.join(tree, 'linked')):
+        walk_out += ' linked folder, not followed'
+    bomb = os.path.join(base, 'bomb'); os.mkdir(bomb)
+    with gzip.open(os.path.join(bomb, 'big.json.gz'), 'wt') as fh:
+        json.dump([audit_rec] * 200, fh)
+    saved, MAX_DOC = MAX_DOC, 1000
+    try:
+        _, bomb_out = run([bomb])
+    finally:
+        MAX_DOC = saved
+    return edge_rc, edge_out, walk_rc, walk_out, bomb_out
 
 
 if __name__ == '__main__':

@@ -35,7 +35,7 @@ A hit is a prompt to look, not proof of a leak: a long digit run can be a count.
 either: names and free text have no shape, so list the names you know in --extra and read the pages as well.
 Standard library only. Office files are read with regular expressions, not an XML parser.
 """
-import sys, os, re, json, zipfile, html, shutil, subprocess
+import sys, os, re, json, zipfile, html, shutil, subprocess, warnings
 
 PATTERNS = [
     ('e-mail address',          r'[\w.+-]+@[\w-]+\.[A-Za-z]{2,}'),
@@ -89,6 +89,14 @@ def office_parts(path, props, unscanned=None):
     other values kept in attributes. Parts that are not text go to unscanned as ('picture', name) or ('object', name)."""
     unscanned = [] if unscanned is None else unscanned
     z = zipfile.ZipFile(path)
+    names = [i.filename for i in z.infolist()]
+    if len(names) != len(set(names)):
+        raise ValueError('the file holds two parts with the same name')
+
+    def read(info, limit):
+        """The part's own bytes, at most limit: read from this entry, never looked up again by name."""
+        with z.open(info) as fh:
+            return fh.read(limit)
     budget = MAX_TOTAL
     for info in z.infolist():
         name = info.filename
@@ -101,7 +109,7 @@ def office_parts(path, props, unscanned=None):
             if '/media/' in low or low.endswith(_PICTURE):
                 unscanned.append(('picture', name))
             elif '/printersettings/' in low and info.file_size <= MAX_PART:
-                yield name, z.read(name)[:64].decode('utf-16-le', 'replace').split('\x00')[0]   # the printer name: 32 UTF-16 characters
+                yield name, read(info, 64).decode('utf-16-le', 'replace').split('\x00')[0]   # the printer name: 32 UTF-16 characters
             else:
                 unscanned.append(('object', name))                               # embedded files, macros, controls
             continue
@@ -110,7 +118,10 @@ def office_parts(path, props, unscanned=None):
         budget -= info.file_size
         if budget < 0:
             raise ValueError('the parts together are larger than %d MB' % (MAX_TOTAL >> 20))
-        t = z.read(name).decode('utf-8', 'replace')
+        data = read(info, info.file_size + 1)
+        if len(data) > info.file_size:
+            raise ValueError('part %s is larger than its header says' % name)
+        t = data.decode('utf-8', 'replace')
         who = '\n'.join(html.unescape(m) for m in _WHO.findall(t) + _SAID.findall(t))
         if who:
             yield name, who
@@ -277,6 +288,12 @@ def self_test():
                                             'descr="Screenshot sent by someone@example.org"/></wp:inline></w:drawing></w:r></w:p></w:body></w:document>')
         with zipfile.ZipFile(odd, 'w', zipfile.ZIP_BZIP2) as z:
             z.writestr('word/document.xml', '<w:document/>')
+        twin = os.path.join(d, 'twin.docx')
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore')                  # zipfile warns about the duplicate name, which is the point
+            with zipfile.ZipFile(twin, 'w') as z:
+                z.writestr('word/document.xml', '<w:document/>')
+                z.writestr('word/document.xml', '<w:document><w:t>someone@example.org</w:t></w:document>')
         with zipfile.ZipFile(doc, 'w') as z:
             z.writestr('[Content_Types].xml', '<Types/>')
             z.writestr('word/document.xml', '<w:document><w:body><w:p><w:r><w:t>Contact jane.doe@exam</w:t></w:r>'
@@ -298,12 +315,12 @@ def self_test():
         with open(extra, 'w', encoding='utf-8') as fh:
             json.dump({'reviewer name': 'Reviewer Quill'}, fh)
         runs = []
-        for args in (['--extra', extra, doc], ['--extra', extra, book], [clean], [pic], [odd]):
+        for args in (['--extra', extra, doc], ['--extra', extra, book], [clean], [pic], [odd], [twin]):
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 rc = main(args)
             runs.append((rc, buf.getvalue()))
-    (rc_doc, out_doc), (rc_book, out_book), (rc_clean, out_clean), (rc_pic, out_pic), (rc_odd, out_odd) = runs
+    (rc_doc, out_doc), (rc_book, out_book), (rc_clean, out_clean), (rc_pic, out_pic), (rc_odd, out_odd), (rc_twin, out_twin) = runs
     checks = [
         ('a value split across two runs of a paragraph is read whole', 'e-mail address' in out_doc),
         ('the author of a comment and a document variable are read, layout settings are not', out_doc.count('reviewer name') == 1
@@ -315,6 +332,7 @@ def self_test():
         ('exit codes: 1 with hits or unscanned parts, 0 for a clean file', rc_doc == 1 and rc_book == 1 and rc_clean == 0),
         ('an address in a picture description (alt text) is found', 'e-mail address' in out_pic and rc_pic == 1),
         ('a part with an unusual compression method is not read and is reported', 'NOT SCANNED: part' in out_odd and rc_odd == 1),
+        ('a file with two parts of the same name is not scanned and is reported', 'same name' in out_twin and rc_twin == 1),
     ]
     bad = [name for name, ok in checks if not ok]
     for name, ok in checks:

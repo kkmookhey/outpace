@@ -1,4 +1,4 @@
-# outpace 1.1.0, updated 2026-12-29, TLP:CLEAR
+# outpace 1.1.1, updated 2026-12-29, TLP:CLEAR
 # SHA-256 hashes of attacker tooling. A changed byte changes the hash: no match does not mean the tool is absent.
 # https://github.com/kkmookhey/outpace
 c8c7f1362ea409594eb8586845aee91212e4b01a26852c295ce54fc3fc198521

@@ -1,4 +1,4 @@
-# outpace 1.1.0, updated 2026-12-29, TLP:CLEAR
+# outpace 1.1.1, updated 2026-12-29, TLP:CLEAR
 # Attacker domains. Block each name and every name under it, in DNS or by SNI.
 # Do not block the addresses of a content delivery network that fronts one of them.
 # https://github.com/kkmookhey/outpace

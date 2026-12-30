@@ -1,7 +1,7 @@
 title: 'DNS Query From A Server For A Shared Callback, Tunnel Or Storage Service'
 id: b2c240c3-2096-5115-858e-d198363acfb7
 status: experimental
-description: 'A DNS query for a shared service that machine-speed intrusions use for out-of-band execution checks, tunnels, payload retrieval and bot callbacks. These services are not attacker-owned and have honest users: scope this rule to server and data networks, alert on it, and do not blanket-block. From the outpace indicator feed, version 1.1.0. Structure-checked only: test it in your own SIEM before use.'
+description: 'A DNS query for a shared service that machine-speed intrusions use for out-of-band execution checks, tunnels, payload retrieval and bot callbacks. These services are not attacker-owned and have honest users: scope this rule to server and data networks, alert on it, and do not blanket-block. From the outpace indicator feed, version 1.1.1. Structure-checked only: test it in your own SIEM before use.'
 references:
   - 'https://github.com/kkmookhey/outpace'
 author: 'outpace'

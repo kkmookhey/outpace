@@ -51,6 +51,8 @@ repository is not permission to access a customer environment or to act in one.
 - **A security tool's view is a lead, not the record.** A posture or detection tool (Wiz, Prisma Cloud, Defender for
   Cloud, GuardDuty, Security Command Center) shows today's configuration and its own alerts. Cite the native log
   records, and say what the log could not show: no alert on a source that was off is not evidence of no event.
+- **A clean exit is not complete coverage.** Read each reader's coverage and NOT READ sections: folders left out,
+  records of unknown kinds and stamps with no time zone are listed there.
 - **Before the first record held, the answer is "not available".** Identity-provider logs are kept for days or weeks;
   name the first date held.
 - Keep a ledger: each source with its coverage, each query with its window and result count, each claim with its

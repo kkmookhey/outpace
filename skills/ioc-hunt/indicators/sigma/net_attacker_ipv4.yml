@@ -1,7 +1,7 @@
 title: 'Connection To Or From A Machine-Speed Intrusion Address'
 id: ea6930ba-b287-50b1-b272-ae3acf74a6cb
 status: experimental
-description: 'A firewall, proxy or flow record whose source or destination is an address used as a relay, delivery server, command and control server, payload stager or scanner in machine-speed intrusions. Addresses are reassigned: check who holds one now before acting on a match. From the outpace indicator feed, version 1.1.0. Structure-checked only: test it in your own SIEM before use.'
+description: 'A firewall, proxy or flow record whose source or destination is an address used as a relay, delivery server, command and control server, payload stager or scanner in machine-speed intrusions. Addresses are reassigned: check who holds one now before acting on a match. From the outpace indicator feed, version 1.1.1. Structure-checked only: test it in your own SIEM before use.'
 references:
   - 'https://github.com/kkmookhey/outpace'
 author: 'outpace'

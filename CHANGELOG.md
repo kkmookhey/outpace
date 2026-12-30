@@ -2,6 +2,24 @@
 
 Versions are MAJOR.MINOR.PATCH. Each entry says what changed in the indicators and in the tools.
 
+## 1.1.1 (2026-12-30)
+
+Fixes from an outside review of 1.1.0 and an automated security review. No change to the indicators.
+
+- Readers: folders left out (hidden, linked, or not listable) are reported instead of skipped silently, and links
+  inside folders are not followed. `cloud_log_read.py` and `idp_log_read.py` cap sizes after decompression, read a
+  first JSON line of any length before deciding the format, cap each JSON line, count stamps that carry no time zone
+  instead of calling them UTC, read Azure resource IDs in any case, and exit with 3 when coverage is partial.
+- A public caller address on a workload identity is reported as unexplained until matched to the workload's own
+  addresses, not as a stolen token. Entra managed identity sign-ins carry no IP address, and the guide says so.
+- AWS wording: Secrets Manager calls are recorded by CloudTrail; `iam:PassRole` is a permission with no event of its own;
+  impersonation rights are read from policy bindings. The reader's method family for them, which could not match, is
+  removed.
+- C3 and the skill speak of the first recorded access, not the first access.
+- C1 and C2 give the case's tempo in wider ranges.
+- `privacy_scan.py` refuses an office file with two parts of the same name and reads each checked part directly.
+- `check_release.py` skips folders and a worktree's `.git` pointer.
+
 ## 1.1.0 (2026-12-29)
 
 Lessons from a cloud control-plane case, made provider-neutral, and a new page on the identity provider. No change to

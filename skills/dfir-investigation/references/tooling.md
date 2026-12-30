@@ -53,6 +53,8 @@ All need only the Python standard library. If the environment has working Word a
 
 A reader is a starting point, not an oracle. Compare its row count with an independent count (a line count, the vendor's own tool) before using its numbers, act on its `NOT READ` and "not parsed" lines, and extend it when a log has a field or form it does not know. Right counts do not prove right values: check a few values against a second source too. When a case needs a new reader, write it to the same pattern (profile of counts by default, a self-test, every unread file listed) and add it to this table.
 
+Inside a folder, the readers leave out names that start with a dot and do not follow links; they list what they left out, and folders they could not open, rather than skip them silently (`cloud_log_read.py` and `idp_log_read.py` under NOT READ, with exit code 1; the others on standard error). `cloud_log_read.py` and `idp_log_read.py` exit with 3 when everything was read but some records were of a kind they do not know or carried no time zone. An exit code of 0 is not complete coverage: read the coverage and NOT READ sections before relying on a count.
+
 **Outputs and checks.**
 
 | Script | Use |

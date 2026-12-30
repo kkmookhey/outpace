@@ -411,6 +411,8 @@ def check_privacy(dicts, deny_path):
         dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
         for f in sorted(files):
             rel = os.path.relpath(os.path.join(root, f), ROOT)
+            if rel == '.git':                       # a worktree's pointer to its repository: Git metadata, not content
+                continue
             with open(os.path.join(root, f), 'rb') as fh:
                 data = fh.read()
             count += 1
@@ -450,8 +452,10 @@ def check_self_tests():
         folder = os.path.join(ROOT, 'skills', name, 'scripts')
         for f in sorted(os.listdir(folder)) if os.path.isdir(folder) else ():
             path = os.path.join(folder, f)
+            if not f.endswith('.py') or not os.path.isfile(path):
+                continue
             with open(path, encoding='utf-8') as fh:
-                if not f.endswith('.py') or '--self-test' not in fh.read():
+                if '--self-test' not in fh.read():
                     continue
             n += 1
             run = subprocess.run([sys.executable, '-I', '-B', path, '--self-test'], capture_output=True, text=True, timeout=600)
