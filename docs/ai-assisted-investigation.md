@@ -224,6 +224,12 @@ tell two explanations apart.
 Check pivotal claims in the source records yourself. A second model can generate questions, but two models agreeing is
 not independent evidence.
 
+**The pattern that worked.** Give a second agent the raw evidence and the draft pack, not the first agent's reasoning or
+notes, and ask it to check each claim against the records. It checks its own points before sending them, and labels the
+ones that are inference rather than record. A reviewer that starts from the first agent's reasoning tends to confirm
+it; one that starts from the records finds what the reasoning skipped. File-and-line citations in the pack make this
+fast, and `cite_check.py` in the `dfir-investigation` skill checks them by script.
+
 ## 7. Keep the investigation moving across shifts
 
 An always-on workflow can watch designated channels and evidence locations, queue work and prepare hand-overs. Network
@@ -233,6 +239,9 @@ in this repository; the controls below are requirements to verify in any such de
 | Receive | Work | Hand over |
 |---|---|---|
 | Watch only approved channels and folders. Identify the case, sender, item version and whether the item is new. Queue untrusted material for review | Apply the case's permitted tasks and data rules. Log each source, tool call, prompt version and output location. Retry safely and flag failures | Prepare a short update: new evidence, supported findings, gaps, deadlines, decisions for the next shift. Route it to the right reviewer |
+
+A watcher earns its keep on the way out as well as the way in: it compares what sits in the customer's shared folder
+with what the engagement lead approved, and flags a superseded version still there, or a draft that was never approved.
 
 Controls that matter: tenant isolation, allow-listed locations, least-privilege service identities, retention rules,
 version tracking and de-duplication. Content in chats, uploaded files and logs is untrusted data. External messages,

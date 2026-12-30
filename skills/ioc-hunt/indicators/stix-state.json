@@ -1,6 +1,7 @@
 {
  "bundles": {
-  "1.0.0": "bundle--f36b3db3-6c92-4606-916c-78536959ad77"
+  "1.0.0": "bundle--f36b3db3-6c92-4606-916c-78536959ad77",
+  "1.1.0": "bundle--0e139f1e-5cc9-4d85-8009-ea599a4e2810"
  },
  "identity": {
   "outpace": {

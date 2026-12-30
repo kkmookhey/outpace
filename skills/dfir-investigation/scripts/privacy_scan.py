@@ -54,12 +54,14 @@ PATTERNS = [
 ]
 OFFICE = ('.docx', '.docm', '.xlsx', '.xlsm', '.pptx', '.pptm')
 MAX_PART = 512 * 1024 ** 2          # largest part of an office file that is read into memory
+MAX_TOTAL = 1024 ** 3               # all parts of one office file together
 _TAG = re.compile(r'<[^>]+>')
 _PEND = re.compile(r'</w:p>|<w:br[^>]*/>|</si>|</a:p>|<a:br[^>]*/>|</comment>|</c:v>')
 _NO_TEXT = ('styles.xml', 'settings.xml', 'numbering.xml', 'fonttable.xml', 'websettings.xml', 'calcchain.xml',
             'styleswitheffects.xml', 'tablestyles.xml', 'presprops.xml', 'viewprops.xml', '[content_types].xml')
 _PICTURE = ('.png', '.jpg', '.jpeg', '.gif', '.bmp', '.tif', '.tiff', '.emf', '.wmf', '.svg')
 _WHO = re.compile(r'\b(?:\w+:)?(?:author|initials|displayName|userId)="([^"]*)"')
+_SAID = re.compile(r'\b(?:\w+:)?(?:descr|title|tooltip|prompt|promptTitle|error|errorTitle|alt)="([^"]*)"')   # alt text, tips, validation messages
 _ATTR_V = re.compile(r'\b(?:v|val|name|caption)="([^"]*)"')
 _WORD_SETTINGS = re.compile(r'<w:(?:docVar|connectString|query)\b[^>]*\bw:val="([^"]*)"')
 _ABS_PATH = re.compile(r'<\w+:absPath\b[^>]*\burl="([^"]*)"')
@@ -87,9 +89,12 @@ def office_parts(path, props, unscanned=None):
     other values kept in attributes. Parts that are not text go to unscanned as ('picture', name) or ('object', name)."""
     unscanned = [] if unscanned is None else unscanned
     z = zipfile.ZipFile(path)
+    budget = MAX_TOTAL
     for info in z.infolist():
         name = info.filename
         low = name.lower()
+        if info.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+            raise ValueError('part %s uses a compression method office files do not use' % name)
         if info.is_dir() or (low.endswith(_NO_TEXT) and low != 'word/settings.xml') or '/theme/' in low or '/fonts/' in low:
             continue
         if not low.endswith(('.xml', '.rels', '.vml')):
@@ -102,8 +107,11 @@ def office_parts(path, props, unscanned=None):
             continue
         if info.file_size > MAX_PART:
             raise ValueError('part %s is larger than %d MB' % (name, MAX_PART >> 20))
+        budget -= info.file_size
+        if budget < 0:
+            raise ValueError('the parts together are larger than %d MB' % (MAX_TOTAL >> 20))
         t = z.read(name).decode('utf-8', 'replace')
-        who = '\n'.join(html.unescape(m) for m in _WHO.findall(t))
+        who = '\n'.join(html.unescape(m) for m in _WHO.findall(t) + _SAID.findall(t))
         if who:
             yield name, who
         if low.endswith('.rels'):                   # hyperlinks keep their address here, not in the text
@@ -263,6 +271,12 @@ def self_test():
     import tempfile, io, contextlib
     with tempfile.TemporaryDirectory() as d:
         doc, book, clean, extra = (os.path.join(d, n) for n in ('report.docx', 'table.xlsx', 'clean.txt', 'extra.json'))
+        pic, odd = os.path.join(d, 'picture.docx'), os.path.join(d, 'odd.docx')
+        with zipfile.ZipFile(pic, 'w') as z:
+            z.writestr('word/document.xml', '<w:document><w:body><w:p><w:r><w:drawing><wp:inline><wp:docPr id="1" name="Picture 1" '
+                                            'descr="Screenshot sent by someone@example.org"/></wp:inline></w:drawing></w:r></w:p></w:body></w:document>')
+        with zipfile.ZipFile(odd, 'w', zipfile.ZIP_BZIP2) as z:
+            z.writestr('word/document.xml', '<w:document/>')
         with zipfile.ZipFile(doc, 'w') as z:
             z.writestr('[Content_Types].xml', '<Types/>')
             z.writestr('word/document.xml', '<w:document><w:body><w:p><w:r><w:t>Contact jane.doe@exam</w:t></w:r>'
@@ -284,12 +298,12 @@ def self_test():
         with open(extra, 'w', encoding='utf-8') as fh:
             json.dump({'reviewer name': 'Reviewer Quill'}, fh)
         runs = []
-        for args in (['--extra', extra, doc], ['--extra', extra, book], [clean]):
+        for args in (['--extra', extra, doc], ['--extra', extra, book], [clean], [pic], [odd]):
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 rc = main(args)
             runs.append((rc, buf.getvalue()))
-    (rc_doc, out_doc), (rc_book, out_book), (rc_clean, out_clean) = runs
+    (rc_doc, out_doc), (rc_book, out_book), (rc_clean, out_clean), (rc_pic, out_pic), (rc_odd, out_odd) = runs
     checks = [
         ('a value split across two runs of a paragraph is read whole', 'e-mail address' in out_doc),
         ('the author of a comment and a document variable are read, layout settings are not', out_doc.count('reviewer name') == 1
@@ -299,6 +313,8 @@ def self_test():
         ('pivot cache values, a person list and the folder the workbook was saved in are read',
          'reviewer name' in out_book and 'e-mail address' in out_book and 'user profile path' in out_book),
         ('exit codes: 1 with hits or unscanned parts, 0 for a clean file', rc_doc == 1 and rc_book == 1 and rc_clean == 0),
+        ('an address in a picture description (alt text) is found', 'e-mail address' in out_pic and rc_pic == 1),
+        ('a part with an unusual compression method is not read and is reported', 'NOT SCANNED: part' in out_odd and rc_odd == 1),
     ]
     bad = [name for name, ok in checks if not ok]
     for name, ok in checks:

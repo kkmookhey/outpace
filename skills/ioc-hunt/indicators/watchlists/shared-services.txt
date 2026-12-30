@@ -1,4 +1,4 @@
-# outpace 1.0.0, updated 2026-12-29, TLP:CLEAR
+# outpace 1.1.0, updated 2026-12-29, TLP:CLEAR
 # Shared services the intrusions use. They are not attacker-owned and have honest users.
 # Alert on them from server and data networks. Do not blanket-block them.
 # https://github.com/kkmookhey/outpace

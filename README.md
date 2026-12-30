@@ -26,7 +26,7 @@ ARTEX; the citations are in the [indicators folder](skills/ioc-hunt/indicators/R
 | **Skill: investigate** | [`skills/dfir-investigation/`](skills/dfir-investigation/SKILL.md) | An evidence-led method and tested log readers: register, timeline, what each attempt achieved, exposure, closure |
 | **Skill: report** | [`skills/dfir-report-writing/`](skills/dfir-report-writing/SKILL.md) | The report a CISO can act on, and a lint that flags the sentences reviewers send back |
 | **Composite report** | [`docs/sample-report.md`](docs/sample-report.md) | Three investigations on one clock, from first probe to a diverted payment |
-| **Field guide** | [`docs/field-guide/`](docs/field-guide/README.md) | Eight stages: what each sensor records and misses, the machine-speed tell, hunts and fixes |
+| **Field guide** | [`docs/field-guide/`](docs/field-guide/README.md) | Eight stages, and a four-page cloud and identity track (Google Cloud, AWS, Azure; Entra ID, Google Workspace, Okta): what each sensor records and misses, the tell, hunts and fixes |
 | **Method** | [`docs/ai-assisted-investigation.md`](docs/ai-assisted-investigation.md) | How to run an investigation with an AI assistant without losing provenance or judgment |
 
 ## For AI agents
@@ -87,7 +87,7 @@ What to hunt for when the indicators come up clean is in [skills/ioc-hunt/SKILL.
 
 ## See how the attack runs
 
-<p align="center"><img src="docs/img/who-sees-what.svg" width="100%" alt="Matrix of eight intrusion stages against six sensors. The EDR records little or nothing in stages 1 to 4; web, application, database and identity logs record the early stages."></p>
+<p align="center"><img src="docs/img/who-sees-what.svg" width="100%" alt="Matrix of eight intrusion stages and four cloud and identity stages against seven sensors. The EDR records little or nothing in stages 1 to 4; web, application, database and identity logs record the early stages; the cloud audit log records part of the cloud track, and the identity provider records C4 while it keeps its logs."></p>
 
 The [field guide](docs/field-guide/README.md) takes each stage in turn: what the agent does, what each sensor sees, the
 machine-speed tell, hunts written as logic, the indicators that apply, and what to change. The
@@ -103,7 +103,9 @@ reports, by other hands, were sent back: a first page that answers *is it still 
 do first, what can we not say yet*; findings titled as findings, each with an outcome, a confidence, an **Evidence** line
 and a **Limit** line; exposure by route; where containment stands; and the questions an executive will ask, answered from
 the records. [`report_lint.py`](skills/dfir-report-writing/scripts/report_lint.py) flags unscoped absolutes, success read
-from a reply, "stopped" where a log simply ends, overclaims, internal notes and anything that looks like a credential.
+from a reply, "stopped" where a log simply ends, overclaims, scorecards ("100%", "10/10", "zero risk"), internal notes and
+anything that looks like a credential. [`cite_check.py`](skills/dfir-investigation/scripts/cite_check.py) checks every
+`file:line` citation in a report against the source files.
 
 ## Use it with Claude
 
@@ -166,6 +168,9 @@ profile by default (counts, time range, what could not be read), and each log re
 | `evtx_read.py` | Windows event logs, with no external parser |
 | `sql_errorlog_read.py`, `sql_trace_read.py` | SQL Server error logs and trace files |
 | `csv_coverage.py` | Coverage and clock checks for logs exported as CSV |
+| `cloud_log_read.py` | Google Cloud audit and load-balancer logs, AWS CloudTrail and the Azure Activity Log as JSON: record types held and missing, principals and caller classes, token, secret and IAM calls |
+| `idp_log_read.py` | Entra ID sign-in and audit logs, the Okta System Log and Google Workspace activity reports: sign-in kinds held and missing, retention, non-human identities from public addresses, app credentials, consent, MFA and trust changes |
+| `cite_check.py` | A report's `file:line` citations and quoted fragments, checked against the source files |
 | `card_scan.py`, `privacy_scan.py` | Card-like values in logs; private data in your outputs before they go out |
 | `xlsx_read.py`, `xlsx_write.py`, `docx_write.py`, `check_xlsx.py` | Workbooks and Word files without extra packages |
 

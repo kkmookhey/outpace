@@ -145,42 +145,52 @@ def who_sees_what():
     W = 1200
     stages = ['1  Recon and blending in', '2  Breaking in', '3  Identities, lockouts, one-time codes',
               "4  Abusing the application's functions", '5  Owning the database', '6  The egress ladder',
-              '7  Cashing out', '8  Burying evidence, surviving containment']
-    sensors = ['EDR', 'Proxy, DNS,\nfirewall', 'WAF, load\nbalancer', 'Web and\napp logs', 'Database', 'Identity\nand OTP']
-    grid = ['o ◐ ● ◐ o ◐'.split(), 'o o ◐ ● ◐ o'.split(), 'o o ◐ ● ◐ ●'.split(), 'o ◐ ◐ ● ◐ o'.split(), '◐ o o ◐ ● o'.split(),
-            '● ● o o ◐ o'.split(), 'o o o ◐ ● ◐'.split(), '● ◐ ◐ ◐ ◐ o'.split()]
-    left, cw, ch, top = 370, 108, 46, 196
-    H = top + ch * len(stages) + 110
+              '7  Cashing out', '8  Burying evidence, surviving containment',
+              'C1  Vendor appliance, tenant fan-out', 'C2  From shell to cloud identity', 'C3  Keys for security and AI services', 'C4  The identity provider']
+    sensors = ['EDR', 'Proxy, DNS,\nfirewall', 'WAF, load\nbalancer', 'Web, app,\nhost logs', 'Database', 'Identity\nand OTP', 'Cloud\naudit log']
+    grid = ['o ◐ ● ◐ o ◐ o', 'o o ◐ ● ◐ o o', 'o o ◐ ● ◐ ● o', 'o ◐ ◐ ● ◐ o o', '◐ o o ◐ ● o o',
+            '● ● o o ◐ o o', 'o o o ◐ ● ◐ o', '● ◐ ◐ ◐ ◐ o ◐',
+            'o ◐ ◐ ◐ o o o', 'o o o ◐ o ◐ ◐', 'o o o ◐ o ◐ ◐', 'o o o o o ● ◐']
+    grid = [g.split() for g in grid]
+    left, cw, ch, top, gap = 340, 94, 44, 196, 40
+    ncol = len(sensors)
+
+    def row_y(i):
+        return top + i * ch + (gap if i >= 8 else 0)
+    H = row_y(len(stages)) + 70
     b = [t(40, 54, 'Who sees what', 24, INK, 700),
-         t(40, 80, 'What each sensor records at each stage of the intrusion. The EDR records little until the agent runs OS commands.', 14, INK2)]
-    # legend
+         t(40, 80, 'What each sensor records at each stage. The EDR records little until the operator runs OS commands on a host it watches.', 14, INK2)]
     lx = 40
     for glyph, label in [('●', 'records it well'), ('◐', 'records part, or only if configured'), ('o', 'little or nothing')]:
         b.append(dot(lx + 10, 112, glyph))
         b.append(t(lx + 28, 117, label, 12.5, INK2))
         lx += 34 + len(label) * 7
-    # EDR column highlight
     b.append('<rect x="%d" y="%d" width="%d" height="%d" rx="8" fill="none" stroke="%s" stroke-width="2"/>'
              % (left + 4, top - 50, cw - 8, ch * 4 + 56, CRITICAL))
-    for j, s in enumerate(sensors):
+    for j, s_ in enumerate(sensors):
         cx = left + cw * j + cw / 2
-        for k, line in enumerate(s.split('\n')):
-            b.append(t(cx, top - 30 + k * 15 - (7 if '\n' not in s else 0), line, 12.5, INK, 600, 'middle'))
+        for k, line in enumerate(s_.split('\n')):
+            b.append(t(cx, top - 30 + k * 15 - (7 if '\n' not in s_ else 0), line, 12.5, INK, 600, 'middle'))
+    b.append(t(46, row_y(8) - 14, 'Cloud and identity track', 12.5, INK3, 700))
     for i, st in enumerate(stages):
-        y = top + i * ch
+        y = row_y(i)
         if i % 2 == 0:
-            b.append('<rect x="30" y="%d" width="%d" height="%d" rx="6" fill="%s"/>' % (y, left + cw * 6 - 20, ch, PANEL))
-        b.append(t(46, y + 28, st, 13.5, INK, 500))
+            b.append('<rect x="30" y="%d" width="%d" height="%d" rx="6" fill="%s"/>' % (y, left + cw * ncol - 20, ch, PANEL))
+        b.append(t(46, y + 27, st, 13.5, INK, 500))
         for j, g in enumerate(grid[i]):
             b.append(dot(left + cw * j + cw / 2, y + ch / 2, g))
-    ax = left + cw * 6 + 24
+    ax = left + cw * ncol + 22
     b.append(t(ax, top + 18, 'Stages 1 to 4', 13, CRITICAL, 700))
     for k, line in enumerate(['The EDR records', 'little or nothing.', '', 'This is where an', 'intrusion is cheap', 'to stop, in logs', 'many teams sample,', 'keep for days, or', 'never collect.']):
         b.append(t(ax, top + 38 + k * 18, line, 12.5, INK2))
-    b.append(t(40, H - 22, 'In the deployments we investigated; what a sensor records depends on where it runs and how it is configured. From docs/field-guide/README.md.', 11, INK3))
+    for k, line in enumerate(['C2, C3: secret reads', 'and token minting', 'are data-access', 'records, off by', 'default.', '', 'C4: identity logs', 'last 7 to 30 days', 'on Entra unless', 'exported.']):
+        b.append(t(ax, row_y(8) + 14 + k * 18, line, 12.5, INK2))
+    b.append(t(40, H - 22, '1 to 8 and C1 to C3 as in the deployments we investigated, C4 from the providers\' documentation; what a sensor records depends on how it is configured.', 11, INK3))
     return svg(W, H, b, 'Who sees what',
-               'A matrix of eight intrusion stages against six sensors. The EDR records stages 1 to 4 not at all, stage 5 in part, '
-               'and stages 6 and 8 well. The web, application and database logs record the early stages.')
+               'A matrix of twelve intrusion stages (eight in the main track, four in a cloud and identity track) against seven sensors. '
+               'The EDR records stages 1 to 4 not at all, stage 5 in part, and stages 6 and 8 well. The web, application and '
+               'database logs record the early stages. In the cloud track the cloud audit log records part of C2 to C4, and the '
+               'identity provider records C4 well for as long as it keeps its logs.')
 
 
 def dot(cx, cy, g):

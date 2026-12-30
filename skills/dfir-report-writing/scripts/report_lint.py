@@ -15,7 +15,10 @@ What it checks
                created, with no back-end record named
   stopped      "stopped", "ended" or "left" with a time, where "end of record" or "last seen" is usually meant
   overclaim    sophisticated, advanced persistent, nation-state, APT, obviously, clearly, undoubtedly, must have,
-               certainly
+               certainly, definitive(ly), conclusively, fully contained (remediated, isolated, bounded), uncompromised,
+               all questions answered, guarantee, full (complete, total) assurance
+  score        a scorecard in place of a scoped claim: "100%", "10/10", "zero evidence" (impact, risk, exposure,
+               compromise, foothold), unless the rest of the sentence names a source, count or period
   finding      a numbered finding with no "Evidence" line or no "Limit" line before the next one
   internal     TODO, TBD, FIXME, XXX, placeholders, script file names, references to an AI assistant
   secret       a password, key, token or secret followed by a value
@@ -55,11 +58,17 @@ STOPPED = re.compile(r"\b(stopped|ended|ceased|left)\b[^.]{0,40}\b\d{1,2}:\d\d",
 STOP_OK = re.compile(r"\b(end of (the )?record|last seen|last recorded|latest record|not proof)\b", re.I)
 OVERCLAIM = re.compile(r"\b(sophisticated|advanced persistent|nation[- ]state|APT|obviously|clearly|undoubtedly|"
                        r"must have|certainly|definitely)\b")
+OVERCLAIM_I = re.compile(r"\b(definitive(?:ly)?|conclusively|fully (?:contained|remediated|isolated|bounded)|uncompromised|"
+                         r"all (?:core |key )?questions (?:have been |were |are )?answered|guarantee[sd]?|"
+                         r"(?:full|complete|total|absolute) assurance)\b", re.I)
+SCORE = re.compile(r"(?<![\d/.])\b100\s?%|(?<![\d/.])\b\d{1,2}/10\b(?!/\d)|"
+                   r"\b(?:zero|0)\s+(?:evidence|footholds?|impact|risk|exposure|compromise)\b", re.I)
 INTERNAL = re.compile(r"\b(TODO|TBD|FIXME|XXX)\b|\[(placeholder|insert|tbc)[^\]]*\]|<<[^>]+>>|\b[\w-]+\.py\b|"
                       r"\b(as an AI|language model|Claude|ChatGPT)\b", re.I)
 SECRET = re.compile(r"\b(password|passwd|pwd|secret|api[ _-]?key|token|private key)\b\s*(is|was|:|=|\(|\|)\s*"
                     r"['\"]?(?!not\b|reset\b|changed\b|known\b|withheld\b|redacted\b|masked\b|none\b|n/a\b)\S{6,}", re.I)
 MARKUP = re.compile(r"[*_`~]+")
+SPACE_RUN = re.compile(r"\s+")
 MAX_PART = 50 * 1024 * 1024        # one Word part
 MAX_TOTAL = 100 * 1024 * 1024      # all text parts together
 MAX_PARTS = 64
@@ -214,9 +223,12 @@ def lint(lines, final=False):
             m = STOPPED.search(s)
             if m and not STOP_OK.search(s):
                 flag(i, 'stopped', m.group(1).lower())
-            m = OVERCLAIM.search(s)
+            m = OVERCLAIM.search(s) or OVERCLAIM_I.search(s)
             if m:
-                flag(i, 'overclaim', m.group(1))
+                flag(i, 'overclaim', m.group(1).lower() if m.re is OVERCLAIM_I else m.group(1))
+            m = SCORE.search(s)
+            if m and not SCOPED.search(s[:m.start()] + ' ' + s[m.end():]):
+                flag(i, 'score', SPACE_RUN.sub(' ', m.group(0).lower()))
         m = INTERNAL.search(line)
         if m:
             word = m.group(0).lower()
@@ -268,6 +280,7 @@ Answered, possible. The service answered with status 200 at 04:17:52; whether th
 **Evidence.** Load-balancer rows. **Limit.** Request bodies are not logged.
 ### 2 All 31 recorded outbound connection attempts from the database server failed
 Blocked, confirmed. DNS logs are not held. **Evidence.** Firewall export, 1 to 6 March. **Limit.** No DNS log.
+Of the 412 injection requests in the gateway log for 3 to 6 March, 100% carry a block action.
 
 ## Detailed account
 Text.
@@ -291,6 +304,7 @@ The attacker uploaded a web shell, which succeeded (HTTP 200 OK).
 This was a sophisticated APT attack and the attacker obviously had inside help.
 ### 2 Data
 No data left the network. The activity stopped at 15:47.
+Overall: 10/10 assurance, zero evidence of compromise, definitively bounded.
 The service account password is Hunter2Spring! and must be rotated.
 TODO: check with the team. Output from parse_waf.py below.
 """
@@ -308,13 +322,15 @@ def self_test():
         print('   ', good)
     bad = lint(BAD.split('\n'))
     rules = set(f['rule'] for f in bad)
-    for r in ('cover', 'sections', 'absolute', 'reply', 'stopped', 'overclaim', 'finding', 'internal', 'secret'):
+    for r in ('cover', 'sections', 'absolute', 'reply', 'stopped', 'overclaim', 'score', 'finding', 'internal', 'secret'):
         check('a bad draft raises %s' % r, r in rules)
     check('no flag prints the text of the line', all(set(f) == {'line', 'rule', 'trigger'} for f in bad))
     check('the secret flag names the kind, not the value', all('Hunter2' not in f['trigger'] for f in bad))
     check('a final report needs remediation and impact', {'sections'} <= set(f['rule'] for f in lint(GOOD.split('\n'), final=True)))
     check('a password said to be reset is not a secret', not lint(['The password was reset at 11:20 (version 1, as of 12:00 UTC, evidence received).'])
           or all(f['rule'] != 'secret' for f in lint(['The password was reset at 11:20.'])))
+    check('a date such as 12/10/2026 is not a score', not SCORE.search('Raised on 12/10/2026.') and SCORE.search('Rated 9/10.'))
+    check('"reasonable assurance" alone is not an overclaim', all(f['rule'] != 'overclaim' for f in lint(['The audit gives reasonable assurance.'])))
     check('lines inside a code block are left alone', all(f['rule'] in ('cover', 'sections') for f in lint(['```', 'TODO all of it', '```'])))
     def rules(lines):
         return [f for f in lint(lines) if f['rule'] not in ('cover', 'sections')]

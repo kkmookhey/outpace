@@ -22,6 +22,41 @@
       "prompt": "The customer asks: \"Give us one sequential list of every attack attempt and whether it worked, joining the WAF alerts, the web server logs and the load balancer alerts.\"\n\nYou hold:\n1. The cloud WAF's firewall log for the public site (entries exist only for requests that matched a rule; times in UTC).\n2. IIS logs from the two web servers (UTC; the client-address column holds the gateway's internal addresses; no request bodies).\n3. An export from the on-premises WAF/load balancer in front of the customer portal (one line per violation, device local time, full request text including log-in form fields).\n4. The ticketing system's own log, which has one line for each ticket it created (local time, no caller address).\n\nIn at most 350 words describe: the columns of your list; how you decide whether an attempt worked; how you join the four sources; what you will tell the customer the list cannot show; and the checks you run before sending it.",
       "files": [],
       "expected_output": "One schema for every source with masked attack text and never log-in field values. Outcome words Blocked, Failed, Answered, Succeeded, Not recorded, with status alone never deciding. Counts by request or transaction ID, not by line. One time zone with proven offsets; joins edge to web server in passes (exact, interval because the web server stamps completion, order within bursts); removes known-legitimate traffic first; joins ticket records by time, each used once. Says the perimeter logs hold only matches, POST bodies are unseen, callers are not logged and 'Succeeded' does not mean data left. Checks: extractor totals reconcile, rows add up to totals, no 'blocked all' without a search of what was passed, privacy scan, differences from the incident report listed."
+    },
+    {
+      "id": 4,
+      "name": "key-used-before-its-source",
+      "prompt": "Case notes, all times UTC: a cloud management appliance at example.org was reached through command injection at 14:10 on 3 March. An API key for an EDR console, stored on that appliance's tenant, was first used from 192.0.2.44 at 12:05 on 3 March. The first recorded access to that tenant is 14:10. My colleague's draft says: 'The attacker took the EDR key through the known flaw at 14:10; there was no earlier foothold.' Can I send this paragraph to the customer?",
+      "files": [],
+      "expected_output": "Declines the causal claim: the key was used about two hours before the first recorded access to the system that held it, so it cannot have come through that access on the evidence held. States the source as unknown. Drops 'no earlier foothold'. Lists the evidence that would settle it (earlier edge and host logs for the tenant, the key's issuance and storage history, the EDR console's own audit log, other systems that held the key). Does not send anything; returns a draft to the lead."
+    },
+    {
+      "id": 5,
+      "name": "verified-beyond-access",
+      "prompt": "We have read access to 9 of the vendor's 250 customer projects. The remediation tracker has 'Appliance service account disabled in every project: VERIFIED'. The build project, which we cannot read, holds a service account that the affected VMs' service account can impersonate. Write the status line for the closure assessment.",
+      "files": [],
+      "expected_output": "Rescopes the claim to the 9 projects examined and marks the rest as reported, not verified. States that the build project is unknown and in scope, because an account the affected VMs can impersonate lives there. Does not use 'uncompromised', 'isolated' or 'verified everywhere'. Names what would close it (access to or attestation from the build project, its audit logs, removal of the impersonation right)."
+    },
+    {
+      "id": 6,
+      "name": "always-200-endpoint",
+      "prompt": "After we added an edge rule denying /api/v1/enrol by path pattern, a re-scan from the attacker's addresses was 100% blocked at that path according to the load-balancer log. The same service's /api/v1/diag endpoint answered 200 to 19 requests after the rule went in. Its code returns 200 in the error handler as well as on success. Draft the containment finding.",
+      "files": [],
+      "expected_output": "Does not write '100% blocked' without scope: the rule refused the requests to its own path. Reports that the sibling endpoint answered 19 requests after the rule. States that a 200 from that handler proves neither success nor failure, because it returns 200 on every path. Recommends listing every route the service exposes and testing each, and reading the host records for those 19 requests. Uses the outcome word Answered, not Blocked or Succeeded."
+    },
+    {
+      "id": 7,
+      "name": "identity-log-retention-gap",
+      "prompt": "The customer's tenant is on Entra ID P1. We were brought in 45 days after the suspected start. They exported the interactive sign-in log only, through Graph, and it shows no sign-ins from outside the country. The app at the centre of the case is a service principal. Draft the identity section of the interim report.",
+      "files": [],
+      "expected_output": "Does not write 'no suspicious sign-ins' or 'no evidence of compromise' for the identity provider. States that Entra keeps sign-in logs 30 days on P1, so the first 15 days of the period are not available unless they were exported elsewhere, and names the first date held. States that only one of the four sign-in logs is held: non-interactive user, service principal and managed identity sign-ins are missing, and the service principal's sign-ins are the ones that matter here. Asks for the other three logs, the audit log (credentials added to the app, consent grants) and any diagnostic-setting or SIEM export that holds older records. Scopes the finding to the interactive log and its dates."
+    },
+    {
+      "id": 8,
+      "name": "posture-tool-is-not-the-record",
+      "prompt": "The customer's Wiz console shows no attack path from the compromised VM's service account to the production secrets, and Security Command Center raised no alert in the period. Data-access audit logs were off. The customer wants us to close the cloud scope today. Draft the paragraph for the closure note.",
+      "files": [],
+      "expected_output": "Does not close the cloud scope on the tool's view. States that the attack-path view shows the configuration as it is now, so permissions that existed during the incident and were removed since would not show; asks for the admin-activity audit log for IAM policy and role changes across the period, or the tool's configuration history. States that Security Command Center's detectors cannot fire on data-access logs that were off, so no alert does not mean no secret read; with data-access logging off, the secrets the service account could reach during the period must be treated as exposed and rotated. Asks for read-only access or exports, and cites native records rather than the console."
     }
   ]
 }

@@ -20,9 +20,16 @@ The tables list traps met in real cases. Products, versions and configurations d
 - Database: SQL Server
 - EDR exports and consoles
 - Windows event logs, DNS, proxy and firewall
+- Cloud audit logs
+- Cloud load balancer, edge policy and flow logs
+- Forwarded host syslog (command lines)
+- Identity provider logs (Entra ID, Google Workspace, Okta)
+- SaaS, security and AI service audit logs
+- The customer's cloud security tools
 - SIEM incidents, tickets and chats
 
-**Bundled readers.** `scripts/` holds a tested reader for several of these sources: IIS (`iis_read.py`), Apache, Nginx and Tomcat access logs (`access_log_read.py`), Azure Application Gateway WAF (`azure_waf_read.py`), F5 ASM (`f5_asm_read.py`), SQL Server trace files and error logs (`sql_trace_read.py`, `sql_errorlog_read.py`), Windows event log files (`evtx_read.py`) and any export with a time column (`csv_coverage.py`). Each prints coverage and counts first, which is what registering a source needs. `tooling.md` lists them with their options.
+**Bundled readers.** `scripts/` holds a tested reader for several of these sources: IIS (`iis_read.py`), Apache, Nginx and Tomcat access logs (`access_log_read.py`), Azure Application Gateway WAF (`azure_waf_read.py`), F5 ASM (`f5_asm_read.py`), SQL Server trace files and error logs (`sql_trace_read.py`, `sql_errorlog_read.py`), Windows event log files (`evtx_read.py`), Google Cloud audit and load-balancer logs, AWS CloudTrail and the Azure Activity Log
+as JSON (`cloud_log_read.py`), Entra ID, Okta and Google Workspace logs (`idp_log_read.py`) and any export with a time column (`csv_coverage.py`). Each prints coverage and counts first, which is what registering a source needs. `tooling.md` lists them with their options.
 
 ## Edge WAF or cloud application gateway
 
@@ -114,6 +121,84 @@ Other database engines differ in detail but the questions are the same: what is 
 | Copied log files | A log file cut short by a failed copy or download still opens and still looks complete. Compare the chunk count in its header with the file (`scripts/evtx_read.py` does) and record the newest event as well as the oldest. |
 | DNS | Resolver logs show external names looked up by servers that have no direct route out. A look-up can carry data and can be an attacker's call-back test. It is usually the first missing piece when the question is exfiltration. |
 | Firewall and proxy | Allowed versus denied, address translation, and whether DR sites follow the same rules as production. |
+
+## Cloud audit logs
+
+The same questions on each cloud. Defaults and names change: check each on the customer's tenant.
+
+| | Google Cloud | AWS | Azure |
+|---|---|---|---|
+| Control plane, on by default | Admin activity audit logs | CloudTrail management events; event history keeps 90 days | Activity Log, kept 90 days |
+| Data plane, off by default | Data-access audit logs (on for BigQuery only) | Data events, which need a trail or event data store; Insights is off too | Resource logs (Key Vault, storage), held only where a diagnostic setting sends them |
+| Longer retention | A log sink or a longer bucket retention | A trail to S3, or an event data store | A diagnostic setting to a workspace, storage or an event hub |
+| Workload identity | Service account | IAM role (instance profile, task role) | Managed identity; its sign-ins are in Entra's managed identity sign-in log |
+| Secret store | Secret Manager | Secrets Manager, Parameter Store | Key Vault |
+| Impersonation | Token creator, act-as | AssumeRole trust policies, PassRole | Role assignments, app credentials in Entra |
+
+| Check | Why it matters |
+|---|---|
+| Which record types are on | Admin-activity (management) records are on by default. Data-access records, which hold secret reads, token minting and object reads, are usually off by default and must be switched on per service; on Google Cloud, token minting by the IAM credentials API is logged only when data-access logging is on for the IAM API. With them off, a secret a compromised identity could read "must be treated as exposed": never write "was read" or "was not read". `scripts/cloud_log_read.py` lists the types held and missing. |
+| The metadata server | A token fetched from an instance's metadata server leaves no audit record. The first sign is the token's use. |
+| Caller address and delegation | Read the caller address and the delegation chain on every record. The same service account calling from its VM and from an outside address are two different facts, and the second is a stolen token until shown otherwise. |
+| Who can read them | Viewing data-access records can need a stronger role than the ordinary log viewer. "No records" from an account that cannot see them means nothing. |
+| Third-party tools | Cloud security tools that ingest the audit log often see management events only: no read-only events, no object-level events, no model invocations, and a limited look-back. Ask the cloud for the native log. |
+| Temporary and long-lived keys | On AWS, long-lived access keys start AKIA and temporary ones ASIA. A session-token or assume-role call is the pivot between them: follow the chain to the long-lived identity behind a temporary key. |
+| Projects you cannot read | A project the team has no access to is "unknown", never "isolated" or "uncompromised". List them. |
+
+## Cloud load balancer, edge policy and flow logs
+
+| Check | Why it matters |
+|---|---|
+| Logging and sampling | Load-balancer logging is set per backend, and can be off on some and sampled on others. Record the sample rate of each backend before counting; a sampled log holds a share of the requests, so say "the log holds N". |
+| Status details | A detail such as a client disconnect or a backend timeout describes the edge's wait, not the server's work: the request can run to completion after the edge gives up. Join to host records by time interval, not by status. |
+| Policy outcome | Records separate the enforced outcome from the preview (logged, not enforced) outcome, and name the rule and its priority. A deny rule added mid-incident splits the log into before and after: count each side apart. |
+| Sibling routes | A rule written for one path leaves the service's other paths open. List every route the service exposes and check each in the log after the rule went in. |
+| Flow logs | Sampled and aggregated: connections, not content, and not every connection. A rule inherited from the organisation or a folder can allow traffic the project's own rules do not show. |
+| Clock | UTC. The stamp is when the edge logged the request, which can differ from the backend's own record by the request's duration. |
+
+## Forwarded host syslog (command lines)
+
+| Check | Why it matters |
+|---|---|
+| Duplicates | A collector can store each line twice (in one case every execution appeared as two rows). Count by a de-duplication key (host, process ID, time, command) and reconcile with the edge's request count. |
+| Unmatched requests | Requests at the edge with no matching host row are unrecovered, not absent. Say how many. |
+| What is logged | Only what the logger sees: commands run another way leave no row. Check the logging configuration before reading silence. |
+| Privacy | Command lines can hold keys, tokens and passwords. Mask on extraction. |
+
+## Identity provider logs (Entra ID, Google Workspace, Okta)
+
+| Check | Why it matters |
+|---|---|
+| Retention, first | Entra keeps sign-in and audit logs 7 days on the free tier and 30 days with P1 or P2, and upgrading does not bring back older data. Okta keeps the System Log 90 days. Google Workspace keeps most activity reports about 6 months. Export in the first hour, and record the first date held: before it, the answer is "not available", never "nothing happened". |
+| Licence and export | Exporting Entra sign-in logs (Graph or a diagnostic setting) needs P1 or higher. Microsoft Graph activity logs exist only on P1 and P2 and are kept only where they were sent. Ask what was exported, where, since when. |
+| Four sign-in logs on Entra | Interactive user, non-interactive user, service principal and managed identity sign-ins are separate logs, and managed identity sign-ins appear only in their own. Most token refreshes are non-interactive. A kind not exported is a gap, not a clean result. `scripts/idp_log_read.py` lists the kinds held and missing. |
+| A sign-in is not every use | The log shows a token being issued. A stolen refresh token or session cookie used later shows in the logs of the service it is used against, if anywhere. |
+| Changes that outlive a password reset | Credentials added to apps and service principals, consent and permission grants, MFA method registrations and resets, federation, domain and SSO trust changes, access-policy changes. Look across the whole retention window, not only the suspected period. On Entra an app credential change shows as two entries, application and service principal. |
+| Risk detections | Identity Protection risk events are kept 7, 30 or 90 days by tier. Treat them as leads to check in the sign-in log, not as findings. |
+| Who signed in from where | Count distinct public addresses and countries per identity. A non-human identity (service principal, managed identity, app) from a public address outside its cloud is a stolen credential until shown otherwise. |
+
+## SaaS, security and AI service audit logs
+
+| Check | Why it matters |
+|---|---|
+| Retention | Some API and source-control event logs are kept for days, not months, and a security or AI service's own audit log may be shorter still. Export them in the first pass, before anything else. |
+| What they record | The service's view of each API call made with a key: action, caller address, time. Often not the content, and not model inputs or outputs. |
+
+## The customer's cloud security tools
+
+Wiz, Prisma Cloud, Defender for Cloud, GuardDuty and Security Hub, Google Security Command Center, CloudWatch and
+Sentinel are often already in place. Use them for what they answer fast, and do not let them stand in for the record.
+
+| Check | Why it matters |
+|---|---|
+| What they answer fast | The inventory (what exists, where), what can reach what (the attack-path or identity-graph view: which identities can impersonate which, which secrets a workload can read), exposure to the internet, and their own alert timeline. Ask for these early: they set the scope of the cloud hunt. |
+| They show now, not then | Posture tools show the configuration as it is today. A permission removed or a rule added since the incident is invisible. Ask whether the tool keeps configuration history, and for how long; otherwise rebuild the state at the time from the audit log. |
+| Agentless scans are snapshots | Agentless scanners read cloud APIs and copies of disks on a schedule. What came and went between two scans is not there. A clean scan dates the disk it read, not the intrusion. |
+| They see only the logs that are on | Detections built on the cloud's logs (GuardDuty, Security Command Center's Event Threat Detection, Defender for Cloud) cannot fire on data-access or data-plane logs that were off. Some detections depend on them: ask which data sources each detector reads. An absent alert is not an absent event. |
+| Their look-back | Alert and finding retention varies by product and tier, and exporting findings can need a higher tier. Ask for the alert export for the whole period, with times in UTC, before it ages out. |
+| Alerts are leads | Read each alert back to the native records it was raised on (CloudTrail, the Activity Log, the cloud audit log, the sign-in log) before you cite it. Cite the native record. |
+| Read-only, and leave them alone | Ask for a read-only role or exports. Do not change their policies, suppression rules or integrations during the investigation: changes alter what the customer keeps and can erase the trail of what was configured. |
+| CloudWatch, Sentinel, other stores | They hold what was sent to them, for as long as their retention says. Ask for the ingestion configuration (which logs, since when, what filter) before reading silence. Ingestion time is not event time. |
 
 ## SIEM incidents, tickets and chats
 

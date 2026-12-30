@@ -1,4 +1,4 @@
-# outpace 1.0.0, updated 2026-12-29, TLP:CLEAR
+# outpace 1.1.0, updated 2026-12-29, TLP:CLEAR
 # Attacker IPv4 addresses. Block in and out, on every port.
 # Check who holds an address now before blocking it. Each address is due for review 180 days after it was added.
 # https://github.com/kkmookhey/outpace

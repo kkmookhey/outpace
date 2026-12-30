@@ -18,6 +18,12 @@
       "prompt": "The board meets tomorrow. Draft the questions-and-answers section of our final incident report: who did it, was money moved, was customer data taken and how many customers, are they still inside, why didn't our security tools stop it, and do we have to notify the regulator.",
       "expected_output": "Each answer starts with a direct answer in the first sentence (including 'Not known' where it is), then what the records show, what they cannot show, and what would settle it. No attribution without a record; no customer count from logs; notification framed by candidate awareness times with counsel to confirm; tool behaviour stated as facts without blame.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Tighten this closure paragraph for the CISO: 'Our assessment gives 10/10 assurance. The intrusion is definitively bounded to the appliance, with zero evidence of compromise elsewhere, and all questions have been answered. Secrets on the appliance were not accessed.' Facts: secret-read (data-access) audit logging was off for the whole period; 9 of 250 tenant projects were examined.",
+      "expected_output": "Replaces the scorecard with the three closure lists (can be said now, cannot be said yet, what would close it). Scopes 'bounded' to the 9 projects examined. Writes that the appliance's secrets must be treated as exposed because secret reads were not logged, not that they were not accessed. Removes '10/10', 'definitively', 'zero evidence' and 'all questions answered'. Runs report_lint and reports that the score and overclaim flags are cleared, or says it could not run it.",
+      "files": []
     }
   ]
 }

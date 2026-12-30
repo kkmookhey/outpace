@@ -1,6 +1,6 @@
 ---
 name: dfir-investigation
-description: Use when investigating a suspected or confirmed security incident, breach or breach attempt, or when writing, revising or reviewing its deliverables - analyzing EDR, WAF, load balancer, web server, application, database or identity logs and exports; reconstructing an attack chain or a time-ordered list of attack attempts and whether each worked; assessing data exposure, regulator notification, containment, closure or service restoration; preparing an incident report, remediation plan or evidence request; reconciling with earlier reports, interim notes or reviewer feedback. Use from the first look at the evidence, and again before anything goes to a customer, a regulator or management.
+description: Use when investigating a suspected or confirmed security incident, breach or breach attempt, or when writing, revising or reviewing its deliverables - analyzing EDR, WAF, load balancer, web server, application, database, identity or cloud audit logs and exports, or a compromised vendor appliance, cloud identity or API key; reconstructing an attack chain or a time-ordered list of attack attempts and whether each worked; assessing data exposure, regulator notification, containment, closure or service restoration; preparing an incident report, remediation plan or evidence request; reconciling with earlier reports, interim notes or reviewer feedback. Use from the first look at the evidence, and again before anything goes to a customer, a regulator or management.
 ---
 
 # DFIR investigation
@@ -36,7 +36,7 @@ Send one batch of questions to the engagement lead and start on the evidence whi
 - **The customer's own record.** When they detected, what they did and when, current containment, and maintenance in the window (failovers, password resets, patching). Chats and tickets are the source; treat them as reported, not verified.
 - **Names.** The customer's name for each system and the asset map: host name, address, role, application, environment, owner. Use their names in everything you write. A server given the wrong role and a system the customer knew by another name were among the worst review findings in a past case, and both could have been settled on day one.
 - **Monitoring.** Who runs the SOC, MDR and WAF. If your own firm does, say so in the scope section. How findings about detection and response are worded is the engagement lead's decision, taken early and recorded; the recorded facts (alert time, classification, closure) are reported either way.
-- **Constraints.** Permitted tools, whether anything may be installed, storage, redaction rules, output formats. Record the investigation cut-off and time zone.
+- **Constraints.** Permitted tools, whether anything may be installed, storage, redaction rules, output formats. Record the investigation cut-off and time zone. If the customer has an access guide or rules of engagement, read it now and quote its limits in the case record: they are hard limits, and a step that would cross one stops until the lead clears it. Tools that enumerate or contact the customer's own hosts (attack-surface scanners, certificate-transparency expansion, header checks) are live contact and need approval like any outside look-up; check whether a tool widens its own scope before giving it a host name.
 
 Earlier reports are leads and a record of what the customer was told. Never carry a figure or conclusion from one without re-deriving it, and reconcile every difference in writing (section 10).
 
@@ -44,12 +44,12 @@ Earlier reports are leads and a record of what the customer was told. Never carr
 
 1. **Is it still happening?** Find the latest hostile event in each source and check whether the reported containment shows in the records.
 2. **Is anything on a timer?** An attacker mechanism that runs on a schedule, live credentials sitting in the evidence, a notification clock that may already be running.
-3. **Is evidence being lost?** Logs roll over within hours under attack load. Get one request to the customer today, through the lead: stop log rotation, clean-up, restarts and rebuilds on the affected systems, and copy out the short-lived logs.
+3. **Is evidence being lost?** Logs roll over within hours under attack load. Get one request to the customer today, through the lead: stop log rotation, clean-up, restarts and rebuilds on the affected systems, and copy out the short-lived logs. Identity-provider sign-in and audit logs (7 to 30 days on Entra ID unless exported; 90 days on Okta), some SaaS, API and source-control audit logs, and the audit logs of security and AI services whose keys may be stolen, are kept for days or weeks: export them now, with the cloud security tools' alert history.
 
 ## 2. Evidence register, coverage and clocks
 
 - **Preserve first.** Keep original files, metadata, SHA-256 hashes (archive and members separately; investigate packaging discrepancies), collection time, custodian, source query and export parameters. Extract archives without executing contents or following unsafe paths. Deduplicate byte-identical files but retain the originals and document overlapping exports. When harm is ongoing, containment comes first; capture memory, live connections and volatile database state as soon as it is safe. Avoid restarts, clean-up and patching before preservation, and document exceptions.
-- **Register every item:** source system, host, first and last record, record count, clock, export filter, how and when it arrived. Inventory telemetry coverage: EDR agents and retention, disabled or offline agents, WAF, proxy and load balancer, web and application, database, AD and IAM, DNS, network flows, payment systems, backups, cloud and container audit. Map host name, IP, agent ID, service identity and application owner. Name the unmanaged assets.
+- **Register every item:** source system, host, first and last record, record count, clock, export filter, how and when it arrived. Inventory telemetry coverage: EDR agents and retention, disabled or offline agents, WAF, proxy and load balancer, web and application, database, AD and IAM, DNS, network flows, payment systems, backups, cloud and container audit. For cloud (Google Cloud, AWS, Azure): which audit record types are on (control plane, data access or data plane), how long each is kept, the secret store, the metadata service, the token service, and the build and deployment projects, accounts or subscriptions that hold privileged identities. For the identity provider (Entra ID, Google Workspace, Okta): licence tier, which sign-in logs are exported and since when. List the customer's cloud security tools (Wiz, Prisma Cloud, Defender for Cloud, GuardDuty, Security Command Center, Sentinel) and ask each for a read-only view and its alert export: they answer what exists and what can reach what, but they are not the record, and they show today's configuration. Map host name, IP, agent ID, service identity and application owner. Name the unmanaged assets.
 - **Build a coverage matrix:** source by host by day, each cell complete, partial or none. "Held" is not "complete". Look for hours with no records on a busy system, size-based rollover (the busiest hours are lost first), round-number row counts that suggest an export cap, and filters applied by whoever exported.
 - **Write down what each source records and what it cannot** before you use it; `references/log-sources.md` lists the traps by source. The questions that decide what you may claim: all requests or only detections? The real client address or a proxy's? Request bodies? Reads or only changes? Who acted? Start time or end time?
 - **Prove every clock.** For each source record the zone and what the stamp means (event, ingestion, export, file name). Console exports can carry the exporting analyst's time zone, and two exports of the same table can differ. Confirm each offset by finding one event that is visible in two sources. Verify NTP and source clock settings where you can. Report in UTC and the customer's operating zone.
@@ -78,6 +78,8 @@ Earlier reports are leads and a record of what the customer was told. Never carr
 | Privilege and credentials | Changes in process token, user or integrity; credential-access alerts; configuration and secret access; secrets written to logs; service account use; privileged logons |
 | Identity | AD authentication, LDAP, Kerberos service-ticket anomalies, delegation, account and group changes, PAM and remote access |
 | Network and egress | Process-linked ingress, egress, DNS, proxy, east-west flows, blocked versus allowed traffic, unusual destinations and volumes. Test "this server has no internet egress": external names resolved through DNS, DR nodes under different rules, data returned in replies, the attacker's own egress tests |
+| Cloud identity and secrets | Metadata-service queries on hosts; token minting and role assumption; a workload identity (service account, role, managed identity) used from a caller address outside the cloud; secret-store access; who holds impersonation or assume-role rights over whom; keys for security and AI services (EDR, scanners, LLM services) and their first use from a new address |
+| Identity provider | Non-human identities signing in from public addresses; credentials added to apps and service principals; consent and permission grants; MFA registrations and resets before a new-address sign-in; federation, domain and SSO trust changes; access-policy changes; the Entra sign-in kinds held against the four that exist |
 | Other platforms | Linux, containers, Kubernetes, cloud workloads, appliances, databases without EDR |
 
 Use vendor-supported query syntax and validate fields against the actual console. Record exact queries, scope, time range, time zone, result count, pagination and export limits, and representative event IDs. Wait for results to finish loading. Validate surprising zero results with simpler queries; do not treat stale facets or query errors as negative evidence. Avoid broad substring false positives and separate routine activity and responder artifacts from the attack.
@@ -112,6 +114,8 @@ Maintain an asset matrix with status (confirmed compromise, high confidence, sus
 - An operating system with no findings says nothing about the database or application inside it. Attacker changes can live as database objects, jobs, application users or content.
 - A database, and anything planted in it, moves with a failover or a restore; server-level changes stay on the node. Check every node, DR included.
 - Applications that share a server or a service account with an attacked one are in scope until examined.
+- An account that can impersonate a more privileged one puts that account's whole reach in scope.
+- A project, tenant or system the team has no access to is "unknown", never "isolated" or "uncompromised".
 
 ## 6. Determine business impact
 
@@ -161,6 +165,8 @@ Restore one service at a time: in isolation, then validated non-payment function
 - **Same number, same thing?** Two equal figures from different sources are a coincidence until shown otherwise.
 - **Quote the record; do not upgrade it.** "Not enough space" is not "disk full". An object named in a "not found" error did not exist.
 - **Compute durations and orderings;** never estimate them.
+- **Scope cannot exceed access.** A verified claim covers the systems you could read. "Disabled across 250 projects" with access to 9 is "disabled in the 9 examined; reported for the rest".
+- **An endpoint that answers the same on every path proves nothing.** Read the handler before reading its replies: a service that returns success from its error branch tells you nothing by its status.
 
 The table at the end of this file gives the sentence forms.
 
@@ -184,20 +190,21 @@ Write for the customer: plain words, short sentences, their system names, a glos
 Run this before anything is called ready, and say in the hand-over which checks ran and which did not.
 
 1. **Coverage.** Historical hunting, behavioral hunting, complete process-tree reconstruction, persistence, privilege and identity, network correlation, wider asset coverage, data and transaction integrity and post-containment checks have actually been performed. A recommendation to investigate is not completion. For each incomplete item record blocker, attempted action, missing evidence, owner and next step.
-2. **Claims.** Every figure regenerated in this build; every absolute scoped; circles broken; each outcome has its basis; actors named only from records.
-3. **Consistency.** The same figure in the summary, sections, tables, diagrams and every other document; cross-references resolve; superseded numbers and phrases searched for by list; one time zone; one name per system.
+2. **Claims.** Every figure regenerated in this build; every absolute scoped; circles broken; each outcome has its basis; actors named only from records. Every file-and-line citation checked by script (`scripts/cite_check.py`), not by eye.
+3. **Consistency.** The same figure in the summary, sections, tables, diagrams and every other document; cross-references resolve; superseded numbers and phrases searched for by list; one time zone; one name per system. Check across the whole pack for contradictions: a claim in one document that another document's figures or findings undercut.
 4. **Privacy scan** on every output: documents, workbooks, diagrams, file names and document properties.
 5. **Render and read.** Open or render every file and read every page once. Targeted fixes are not a read-through; say which was done.
 6. **Remediation safety.** Commands syntax-checked, ordered and reviewed; block-lists free of shared infrastructure and system binaries.
 7. **Challenge.** Test the leading hypothesis against at least one plausible alternative. Peer-review key conclusions against the underlying evidence and make sure technical detail survives executive consolidation.
-8. **Hand-over note** to the engagement lead: time-critical items first, the question that could change the picture, decisions that are theirs, assumptions, checks not run, where the files are.
+8. **Manifest.** A list of exactly what goes to the customer. Internal boards, working notes and ready-to-send drafts are excluded, and superseded documents are removed from the shared location or marked as superseded.
+9. **Hand-over note** to the engagement lead: time-critical items first, the question that could change the picture, decisions that are theirs, assumptions, checks not run, where the files are.
 
 If it is urgent, issue a clearly labelled interim report that does not imply completeness.
 
 ## 10. New evidence, reviews and versions
 
 - **New evidence.** Re-derive the figures, then carry each new fact through findings, actions, exposure, notification and restoration; a fact with no consequence drawn is half-reported. Search every document for the numbers and phrases it replaces. Rebuild all documents in one pass from the same facts, with version, as-of time and "evidence received up to" on the cover.
-- **Reviews.** Each point from a colleague or the customer is a claim. Check it against the records, then adopt, correct or decline it and say which, with the evidence. In a past case reviewers were right on some points and wrong on others in about equal measure; check before contradicting them too.
+- **Reviews.** Each point from a colleague or the customer is a claim. Check it against the records, then adopt, correct or decline it and say which, with the evidence. The revision note lists, for each review point, what was re-run and the result; "all incorporated" is not a record. In a past case reviewers were right on some points and wrong on others in about equal measure; check before contradicting them too.
 - **Already sent.** When a report, note or chat message has gone out, reconcile it line by line with the evidence and publish each correction under "differences from earlier reports". Never change a number silently.
 - **Versions.** Never rebuild under a version number that may have been shared; bump it first. Agree labels when several people are writing, and keep superseded versions. A revision corrects and adds; it does not thin out the forensic reasoning.
 
@@ -225,17 +232,19 @@ If it is urgent, issue a clearly labelled interim report that does not imply com
 | "The attacker changed setting S." | The record names no actor | "S was changed at T. The log does not name who; T falls inside the attacker's command window." |
 | "The attacker must have learned X from Y." | Inference as fact, order unchecked | "Most likely from Y: X was first used at T1, after Y at T0." If the order does not hold, drop it. |
 | "The first response was at T." | A routine task read as a response | "The first recorded administrator log-on is T. The customer reports acting from T0 (reported, not verified)." |
+| "The service account is disabled everywhere: verified." | Scope wider than access | "Disabled in the 9 projects we could examine. Reported disabled in the rest; not verified." |
+| "The new rule blocked 100% of the re-scan." | The set is the rule's own path; a sibling route answered | "The rule refused N requests to path P. A sibling endpoint answered M requests after it; its handler returns success on every path, so its replies show nothing either way." |
 
 ## Bundled references and tools
 
 - `references/log-sources.md`: what each kind of log records, what it cannot, its clock and its counting unit. Read when registering evidence.
 - `references/attack-sequence.md`: building the time-ordered reconstruction (event schema, joins, workbook, checks). Read when one is asked for.
 - `references/deliverables.md`: outlines of each document in the pack and the hand-over note. Read before drafting.
-- `references/tooling.md`: working method for scripted analysis, and the bundled standard-library scripts in `scripts/`: tested readers for common logs (IIS, Apache-style access logs, Azure WAF, F5 ASM, SQL Server trace files and error logs, Windows event log files, CSV exports with a time column) and tools that write and check Word and Excel files, scan outputs for private data and mask values. Read before writing a parser or a deliverable: a reader may already exist.
+- `references/tooling.md`: working method for scripted analysis, and the bundled standard-library scripts in `scripts/`: tested readers for common logs (IIS, Apache-style access logs, Azure WAF, F5 ASM, SQL Server trace files and error logs, Windows event log files, CSV exports with a time column, Google Cloud audit and load-balancer logs, AWS CloudTrail and the Azure Activity Log as JSON, Entra ID, Okta and Google Workspace logs) and tools that write and check Word and Excel files, check a report's file-and-line citations against the sources, scan outputs for private data and mask values. Read before writing a parser or a deliverable: a reader may already exist.
 
 ## Where these rules came from
 
-These rules come from investigations led from an EDR console and from exported logs, and from the reviews of their reports. Each guards against a failure that happened: compromise confirmed from a short, marker-driven hunt while an earlier foothold, persistence and further routes went unseen; a delay test called successful that had returned in milliseconds; "blocked all" claims built on the blocking device's own log; success read from status 200; a count taken from a log that had rolled over; a server given the wrong role; a routine sensor task taken for the first response; a negative finding that held for one operating system only. Several were caught only by re-checking against the records or by review, some after a version had been shared.
+These rules come from investigations led from an EDR console and from exported logs, and from the reviews of their reports. Each guards against a failure that happened: compromise confirmed from a short, marker-driven hunt while an earlier foothold, persistence and further routes went unseen; a delay test called successful that had returned in milliseconds; "blocked all" claims built on the blocking device's own log; success read from status 200; a count taken from a log that had rolled over; a server given the wrong role; a routine sensor task taken for the first response; a negative finding that held for one operating system only. Several were caught only by re-checking against the records or by review, some after a version had been shared. A cloud case added guards against more: a stolen key credited to the known flaw although it was used before the system holding it was reached; verification claimed beyond the projects the team could read; and scorecard language ("100%", "10/10") in place of scoped claims while secret reads were not logged.
 
 When a case ends, add what it taught as rules and checks, never as customer names, host names, addresses or figures: this file travels. Before installing a change, run the scenarios in `evals/evals.json` against the previous version (the file ships with the folder and is left out of a packaged `.skill`).
 

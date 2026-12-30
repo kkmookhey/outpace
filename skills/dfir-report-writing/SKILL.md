@@ -92,10 +92,12 @@ empty.
 
 1. Run `python3 -I scripts/report_lint.py <report>` (Markdown, text or Word). It flags unscoped absolutes, success read
    from a reply, times with no stated zone, missing cover fields and sections, findings with no evidence or limit line,
-   internal notes and anything that looks like a credential. It prints line numbers and rule names, never the text.
+   overclaims and scorecards ("100%", "10/10", "zero risk", "definitively bounded", "all questions answered"), internal
+   notes and anything that looks like a credential. It prints line numbers and rule names, never the text.
    Each flag is a prompt to re-read the sentence, not a verdict.
 2. Run the pre-issue gate in `dfir-investigation` (section 9): figures regenerated, absolutes scoped, consistency,
-   privacy scan, render and read every page.
+   privacy scan, render and read every page. Check every file-and-line citation with
+   `dfir-investigation/scripts/cite_check.py`.
 3. Read page one as the CISO would: can they act on it without turning the page?
 4. Write the hand-over note to the engagement lead (`dfir-investigation`, `references/deliverables.md`).
 
@@ -113,6 +115,8 @@ A draft that has not been through steps 1 and 2 is marked as such, not sent.
 | "Saying 'not known' looks weak." | Unknowns with what would settle them are what make the rest credible. Hiding them is what gets a report rejected. |
 | "The reply was 200, so it worked." | Answered, not Succeeded, until a back-end record shows the effect. |
 | "I'll tidy the wording after review." | Reviewers read what is sent. Lint and read it before. |
+| "A score makes the assurance clear: 10/10, 100% contained." | A score is not a claim anyone can check. Write the three closure lists, and scope each statement to its source and period. |
+| "Logging was off, so we can say the secret was not read." | Absence of a record is not absence of the read. Write "must be treated as exposed". |
 
 ## Where these rules came from
 

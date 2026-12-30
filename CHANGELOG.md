@@ -2,6 +2,34 @@
 
 Versions are MAJOR.MINOR.PATCH. Each entry says what changed in the indicators and in the tools.
 
+## 1.1.0 (2026-12-29)
+
+Lessons from a cloud control-plane case, made provider-neutral, and a new page on the identity provider. No change to
+the indicators: the 1.0.0 feed was run over that case's evidence and matched nothing, and its own indicators are held
+until the case closes.
+
+- Field guide: a cloud and identity track of four pages (vendor appliance break-in and tenant fan-out, shell to cloud
+  identity, keys for security and AI services, the identity provider), a cloud audit log column in the "who sees what"
+  matrix and figure, and two containment traps (a snapshot restore brings back stolen keys; a path rule leaves sibling
+  routes open). The case was on Google Cloud; each page maps the same step to AWS and Azure, and the identity page
+  covers Entra ID, Google Workspace and Okta, from the providers' documentation. The field guide's README says what the
+  customer's cloud security tools can and cannot answer.
+- `dfir-investigation`: in `log-sources.md`, cloud audit logs mapped across Google Cloud, AWS and Azure, and sections
+  for load balancers and edge policy, host syslog, identity-provider logs (retention, licence, the four Entra sign-in
+  logs) and the customer's cloud security tools (what they answer fast; why they are not the record). Cloud and
+  identity coverage, cloud identity and identity-provider hunts, scope-by-access and always-200 rules, a citation
+  check, a pack-wide contradiction check, a manifest and a revision note in the pre-issue gate; five new evals.
+- New scripts: `cloud_log_read.py` (Google Cloud audit and load-balancer logs, AWS CloudTrail, the Azure Activity Log),
+  `idp_log_read.py` (Entra ID sign-in and audit logs, the Okta System Log, Google Workspace activity reports) and
+  `cite_check.py` (file-and-line citations against the sources).
+- `report_lint.py`: a `score` rule ("100%", "10/10", "zero evidence") and a wider `overclaim` rule; one new eval.
+- `privacy_scan.py`: refuses office-file parts with unusual compression, caps the total size read, and scans alt text,
+  titles, tooltips and validation messages.
+- `AGENTS.md` and the method guide: a security tool's view is a lead, not the record; before the first record held
+  the answer is "not available"; live contact with the customer's hosts needs approval, the customer's rules of
+  engagement are hard limits, write access is not permission to send; a second agent checks the pack from the raw
+  evidence; a watcher flags superseded files in the customer's folder.
+
 ## 1.0.0 (2026-12-29)
 
 First public release.
