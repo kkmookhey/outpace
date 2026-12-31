@@ -41,7 +41,7 @@ collected cannot hit. A match longer than 4,096 bytes can be missed where a very
 Exit code 0: everything was read and no primary indicator was found. 1: a primary indicator was found. 2: usage error.
 3: no primary indicator was found, but something could not be read.
 """
-import sys, os, io, re, json, csv, gzip, bz2, lzma, zlib, zipfile, tarfile, hashlib, stat, time, datetime
+import sys, os, io, re, json, csv, gzip, bz2, lzma, zlib, zipfile, tarfile, hashlib, stat, time, datetime, random
 
 PIECE = 4 << 20         # bytes read at a time
 LONG = 1 << 20          # a line longer than this is cut into pieces
@@ -1037,7 +1037,10 @@ def self_test(feed, dicts):
         ok('long line: values before, on and after a cut are counted once each',
            by['ip-01'].hits == 4 and [by[k].hits for k in ('mark-01', 'mark-02', 'mark-03')] == [1, 1, 1]
            and [by[k].alone for k in ('mark-01', 'mark-02', 'mark-03')] == [1, 1, 1] and by['ip-01'].last == '2026-03-02 09:00:00')
-        raw = os.urandom(3000).replace(b'\n', b' ') + by['ip-05'].value.encode('utf-16-le') + b'\x00\x07' + by['dom-01'].value.encode() + b'\x00'
+        # Fixed filler, not os.urandom: random bytes ending in a UTF-16 letter or digit joined onto the address and
+        # failed this test about one run in twenty. The NUL pair ends the filler as a string terminator would.
+        filler = random.Random(1182).randbytes(3000).replace(b'\n', b' ') + b'\x00\x00'
+        raw = filler + by['ip-05'].value.encode('utf-16-le') + b'\x00\x07' + by['dom-01'].value.encode() + b'\x00'
         with open(os.path.join(d, 'events.bin'), 'wb') as fh:
             fh.write(raw)
         extra = Ind(dict(id='sha-test', type='sha256', value=hashlib.sha256(raw).hexdigest(), tier='primary'))
