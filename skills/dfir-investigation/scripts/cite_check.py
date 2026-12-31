@@ -2,6 +2,7 @@
 """Check a report's file-and-line citations against the source files. Standard library only.
 
 Usage: python3 -I cite_check.py <report.md|.txt|.docx> <source file or folder> [...]
+                 [--min-citations N] [--require-join] [--json]
        python3 -I cite_check.py --self-test
 
 A citation is one of:
@@ -21,21 +22,33 @@ For each citation it prints the report line, the source and one result:
   no file named           a bare line reference with no file named before it on the same line
 It prints line numbers, file names and counts, never the report's text or the source's.
 
+Two true citations can still make one false claim: an application record for one payment beside a settlement record for
+another. Write the key the records share on the report line, as (join: KEY) or [join: KEY]: every citation on that line
+must then point at a source line or range that holds the key (case ignored), or it is reported
+  join key not at that line
+A report line that cites two or more sources and names no join key is listed as unjoined: the records may describe
+different things, and agreeing in amount or in time is an inference, not a join. --require-join makes an unjoined line a
+failure. --min-citations N fails a report with fewer than N citations: with none, nothing was checked.
+--json prints one JSON object (schema outpace-result/1) in place of the text: execution, coverage and each result.
+
 Source files are matched by name (case ignored); two sources with the same name are refused. They are read as text:
 UTF-8, UTF-16 and .gz. Line numbers count from 1, as an editor shows them.
 
-Exit code 0: every citation found. 1: any other result except a file not supplied. 3: only files not supplied (the rest
-found). 2: usage, or a report that cannot be read.
+Exit code 0: every citation found. 1: any other result except a file not supplied, fewer citations than
+--min-citations, or an unjoined line under --require-join. 3: only files not supplied (the rest found). 2: usage, or a
+report that cannot be read. A report with no citation exits 0 unless --min-citations is given: use --min-citations 1
+--require-join before a report is issued.
 """
-import sys, os, re, html, zipfile, tempfile, io, contextlib, bisect
+import sys, os, re, html, zipfile, tempfile, io, contextlib, bisect, json, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from logio import walk, open_text
+from logio import walk, open_text, result
 
 NAME = r'(?<![/\w.@:-])([\w][\w.-]*\.[A-Za-z][A-Za-z0-9]{0,5})'
 NUM = r'(\d{1,9})(?:\s*(?:-|–|to)\s*(\d{1,9}))?'
 CITE = re.compile(NAME + r'(?::' + NUM + r'(?![\d/:])|,?\s+lines?\s+' + NUM + r')|\blines?\s+' + NUM, re.I)
 QUOTE = re.compile(r'"([^"]{3,200})"|“([^”]{3,200})”|`([^`]{3,200})`|(?<![\w])\'([^\']{3,200})\'(?![\w])')
 SPACE = re.compile(r'\s+')
+JOIN = re.compile(r'[\[(]\s*join:\s*([^\])\n]{1,80}?)\s*[\])]', re.I)
 MAX_PART = 50 * 1024 * 1024
 MAX_TOTAL = 100 * 1024 * 1024
 TOKENS = re.compile(r'<w:(?:t|delText)(?:\s[^<>]*)?>([^<]*)</w:(?:t|delText)>|</w:p>|<w:tab/>|<w:br/>')
@@ -88,11 +101,22 @@ def report_lines(path):
         return fh.read().splitlines()
 
 
+def join_keys(lines):
+    """{report line: join key, normalized} for lines that name one"""
+    out = {}
+    for i, line in enumerate(lines, 1):
+        m = JOIN.search(line)
+        if m and norm(m.group(1)):
+            out[i] = norm(m.group(1))
+    return out
+
+
 def citations(lines):
     """[(report line, file name or None, first, last, fragment or None)]"""
     out = []
     for i, line in enumerate(lines, 1):
         last_file = None
+        line = JOIN.sub(' ', line)
         hits = list(CITE.finditer(line))
         for k, m in enumerate(hits):
             name = m.group(1)
@@ -134,21 +158,50 @@ def scan_source(path, wanted, fragments):
 def main(argv):
     if argv[:1] == ['--self-test']:
         return self_test()
-    if len(argv) < 2 or argv[0].startswith('-'):
-        print(__doc__.split('\n\n')[0]); return 2
+    ap = argparse.ArgumentParser(add_help=False)
+    ap.add_argument('report', nargs='?')
+    ap.add_argument('sources', nargs='*')
+    ap.add_argument('--min-citations', type=int, default=0)
+    ap.add_argument('--require-join', action='store_true')
+    ap.add_argument('--json', action='store_true')
     try:
-        lines = report_lines(argv[0])
+        a = ap.parse_args(argv)
+    except SystemExit:
+        a = None
+    if a is None or not a.report or not a.sources:
+        if a is not None and a.json:
+            print(json.dumps(result('cite_check', 2), indent=2))
+        else:
+            print(__doc__.split('\n\n')[0])
+        return 2
+    if not a.json:
+        return _check(a)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc, summary = _check(a, want=True)
+    if summary is None:
+        summary = ({}, {'error': buf.getvalue().strip()}, [])
+    print(json.dumps(result('cite_check', rc, *summary), indent=2))
+    return rc
+
+
+def _check(a, want=False):
+    def done(rc, summary=None):
+        return (rc, summary) if want else rc
+    try:
+        lines = report_lines(a.report)
     except (OSError, ValueError, zipfile.BadZipFile) as e:
-        print('cite_check: the report cannot be read: %s' % e); return 2
+        print('cite_check: the report cannot be read: %s' % e); return done(2)
     sources, dup = {}, set()
-    for p in walk(argv[1:]):
+    for p in walk(a.sources):
         k = os.path.basename(p).lower()
         if k in sources:
             dup.add(k)
         sources[k] = p
     if dup:
-        print('cite_check: two sources share a name (%s): give one of each' % ', '.join(sorted(dup))); return 2
+        print('cite_check: two sources share a name (%s): give one of each' % ', '.join(sorted(dup))); return done(2)
     cites = citations(lines)
+    keys = join_keys(lines)
     per = {}
     for c in cites:
         if c[1] and c[1].lower() in sources:
@@ -163,11 +216,12 @@ def main(argv):
             facts[k] = scan_source(sources[k], wanted, frags)
         except ValueError as e:
             unread[k] = str(e)
-    counts = {}
+    counts, rows = {}, []
     print('cite_check: %d report lines, %d citations, %d sources given' % (len(lines), len(cites), len(sources)))
-    for i, name, a, b, frag in cites:
-        ref = '%d' % a if a == b else '%d-%d' % (a, b)
+    for i, name, lo, hi, frag in cites:
+        ref = '%d' % lo if lo == hi else '%d-%d' % (lo, hi)
         k = name.lower() if name else None
+        key = keys.get(i)
         if name is None:
             res = 'no file named'
         elif k not in sources:
@@ -176,28 +230,50 @@ def main(argv):
             res = 'source not readable (%s)' % unread[k]
         else:
             n, text, where = facts[k]
-            if b > n:
+            if hi > n:
                 res = 'line out of range (the source has %d lines)' % n
-            elif frag and b - a > 10000:
-                res = 'range too wide to check the quote'
-            elif frag and not any(frag in text.get(x, '') for x in range(a, b + 1)):
+            elif (frag or key) and hi - lo > 10000:
+                res = 'range too wide to check the quote or join key'
+            elif frag and not any(frag in text.get(x, '') for x in range(lo, hi + 1)):
                 hits = where.get(frag) or []
                 if not hits:
                     res = 'quote not in file'
                 else:
-                    j = bisect.bisect_left(hits, a)
-                    near = min((h for h in hits[max(0, j - 1):j + 1]), key=lambda h: abs(h - a))
+                    j = bisect.bisect_left(hits, lo)
+                    near = min((h for h in hits[max(0, j - 1):j + 1]), key=lambda h: abs(h - lo))
                     res = 'quote not at that line (nearest at line %d; on %d line%s in all)' % (near, len(hits), '' if len(hits) == 1 else 's')
+            elif key and not any(key in text.get(x, '') for x in range(lo, hi + 1)):
+                res = 'join key not at that line'
             else:
-                res = 'found' + (' with quote' if frag else '')
-        key = res.split(' (')[0].replace(' with quote', '')
-        counts[key] = counts.get(key, 0) + 1
+                res = 'found' + (' with quote' if frag else '') + (' and join key' if key else '')
+        kind = res.split(' (')[0].replace(' with quote', '').replace(' and join key', '')
+        counts[kind] = counts.get(kind, 0) + 1
+        rows.append({'report_line': i, 'source': name, 'lines': ref, 'result': res, 'join_key_given': bool(key)})
         print('  report line %-6d %-28s %-12s %s' % (i, (name or '-')[:28], ref, res))
-    print('\nSUMMARY: ' + ', '.join('%s %d' % kv for kv in sorted(counts.items())) if counts else '\nSUMMARY: no citation found')
+    named = {}
+    for i, name, _, _, _ in cites:
+        if name:
+            named.setdefault(i, set()).add(name.lower())
+    unjoined = sorted(i for i, ns in named.items() if len(ns) > 1 and i not in keys)
+    for i in unjoined:
+        print('  report line %-6d cites %d sources and names no join key: the records may describe different things'
+              % (i, len(named[i])))
+    print('\nSUMMARY: ' + ', '.join('%s %d' % kv for kv in sorted(counts.items())) if counts else '\nSUMMARY: no citation found: nothing was checked')
+    if unjoined:
+        print('  unjoined lines %d%s' % (len(unjoined), ' (a failure under --require-join)' if a.require_join else
+                                         ' (write the shared key as (join: KEY), or --require-join to fail on them)'))
+    few = len(cites) < a.min_citations
+    if few:
+        print('  fewer citations than --min-citations %d' % a.min_citations)
     other = [k for k in counts if k not in ('found', 'file not supplied')]
-    if other:
-        return 1
-    return 3 if counts.get('file not supplied') else 0
+    rc = 1 if other or few or (unjoined and a.require_join) else (3 if counts.get('file not supplied') else 0)
+    coverage = {'report_lines': len(lines), 'citations': len(cites), 'sources_given': len(sources),
+                'min_citations': a.min_citations, 'lines_with_join_key': len(keys), 'unjoined_lines': unjoined,
+                'sources_not_supplied': sorted({r['source'] for r in rows if r['result'] == 'file not supplied'})}
+    limits = ['a found citation shows the line exists and holds the quote or key; it does not show the claim is right']
+    if not cites:
+        limits.append('no citation was found: nothing was checked')
+    return done(rc, (coverage, {'results': counts, 'citations': rows}, limits))
 
 
 def self_test():
@@ -233,6 +309,31 @@ def self_test():
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             rc_bomb = main([bomb, os.path.join(d, 'src')])
+        # two true citations, one wrong conclusion: the order row and the bank row carry different references
+        jd = os.path.join(d, 'join'); os.mkdir(jd)
+        with open(os.path.join(jd, 'orders.csv'), 'w') as fh:
+            fh.write('ref,amount\nR-1182,4500\nR-1128,4500\n')
+        with open(os.path.join(jd, 'bank.csv'), 'w') as fh:
+            fh.write('ref,state\nR-1128,SETTLED\n')
+        runs = {}
+        for tag, text, extra in (
+                ('keyed', 'Order R-1182 was paid out (orders.csv:2, bank.csv:2) (join: R-1182).', []),
+                ('right', 'Order R-1128 was paid out (orders.csv:3, bank.csv:2) [join: r-1128].', []),
+                ('loose', 'Order R-1182 was paid out (orders.csv:2, bank.csv:2).', []),
+                ('strict', 'Order R-1182 was paid out (orders.csv:2, bank.csv:2).', ['--require-join']),
+                ('none', 'Order R-1182 was paid out.', []),
+                ('none-min', 'Order R-1182 was paid out.', ['--min-citations', '1']),
+                ('json', 'Order R-1182 was paid out (orders.csv:2, bank.csv:2) (join: R-1182).', ['--json'])):
+            rp = os.path.join(d, tag + '.md')
+            with open(rp, 'w') as fh:
+                fh.write(text + '\n')
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                runs[tag] = (main([rp, jd] + extra), buf.getvalue())
+    try:
+        js = json.loads(runs['json'][1])
+    except ValueError:
+        js = {}
     (rc, out), (rc_dx, out_dx) = outs
     body = out.split('\n', 1)[1]
     checks = [
@@ -247,6 +348,17 @@ def self_test():
         ('a Word report gives the same result', out_dx.split('\n', 1)[1] == body and rc_dx == 1),
         ('no report text is printed', 'Confidential' not in out and 'Orphan' not in out and 'alpha' not in out.lower()),
         ('a Word file with an unusual compression method is refused', rc_bomb == 2),
+        ('a join key absent from one cited record fails that citation',
+         runs['keyed'][0] == 1 and 'bank.csv                     2            join key not at that line' in runs['keyed'][1]
+         and 'orders.csv                   2            found and join key' in runs['keyed'][1]),
+        ('records that share the key pass, case ignored', runs['right'][0] == 0 and 'join key not' not in runs['right'][1]),
+        ('two sources with no join key are listed, and fail only under --require-join',
+         runs['loose'][0] == 0 and 'names no join key' in runs['loose'][1] and runs['strict'][0] == 1),
+        ('a report with no citation says nothing was checked, and fails under --min-citations',
+         runs['none'][0] == 0 and 'nothing was checked' in runs['none'][1] and runs['none-min'][0] == 1),
+        ('--json gives the exit code, the counts and each result',
+         js.get('execution', {}).get('exit_code') == 1 == runs['json'][0] and js.get('coverage', {}).get('citations') == 2
+         and js.get('observations', {}).get('results', {}).get('join key not at that line') == 1),
     ]
     bad = [n for n, ok in checks if not ok]
     for n, ok in checks:

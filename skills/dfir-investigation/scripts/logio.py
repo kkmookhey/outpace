@@ -13,6 +13,8 @@
     WebStats()         the counts every web access log profile needs; add() takes values and never prints them
     hid(value)         a short label for a user name or session ID: the same value gives the same label, so rows can be
                        joined without the value. A label, not a protection: a short value can be guessed and checked.
+    result(...)        the --json summary: execution, observations and coverage as separate fields (schema
+                       outpace-result/1), with the tool's own exit code
 
 A time is returned as it was logged. Whether that is UTC, the server's zone or the exporting tool's zone is a fact about
 the source, and the offset is None when the text does not carry one: prove the zone before joining two logs.
@@ -106,6 +108,28 @@ def walk(targets, skipped=None):
 def hid(value, n=8):
     v = (value or '').strip().lower()
     return 'id-' + hashlib.sha256(v.encode('utf-8', 'replace')).hexdigest()[:n] if v else ''
+
+
+RESULT_SCHEMA = 'outpace-result/1'
+EXIT_MEANING = {0: 'complete: every source read and every record recognized',
+                1: 'incomplete: a file, folder or line was not read, or nothing was recognized',
+                2: 'usage: nothing was run',
+                3: 'partial: everything was read, but some records were of an unknown kind or carried no time zone'}
+
+
+def result(tool, rc, coverage=None, observations=None, limits=()):
+    """The summary a program reads instead of the text report (--json). Three separate questions: did the tool run
+    (execution), what did it see (observations), and how much of what was asked could it see (coverage). The exit code
+    is the tool's own. Sources are named by hid() of their file name; the text report names them."""
+    return {'schema': RESULT_SCHEMA, 'tool': tool,
+            'execution': {'status': 'usage_error' if rc == 2 else 'completed', 'exit_code': rc,
+                          'meaning': EXIT_MEANING.get(rc, '')},
+            'coverage': coverage or {}, 'observations': observations or {}, 'limits': list(limits)}
+
+
+def not_read(bad):
+    """[(path, reason, count)] as the coverage block lists them: a label for each source, never its name."""
+    return [{'source': hid(os.path.basename(p)), 'reason': why, 'count': n} for p, why, n in bad]
 
 
 def _off(z):

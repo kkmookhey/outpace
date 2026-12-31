@@ -343,8 +343,11 @@ def skill_dirs():
     return sorted(d for d in os.listdir(base) if os.path.isfile(os.path.join(base, d, 'SKILL.md')))
 
 
+BOUNDARIES = re.compile(r'<!-- outpace:boundaries\b.*?<!-- /outpace:boundaries -->', re.S)
+
+
 def check_skills():
-    errs = []
+    errs, blocks = [], {}
     for name in skill_dirs():
         with open(os.path.join(ROOT, 'skills', name, 'SKILL.md'), encoding='utf-8') as fh:
             text = fh.read()
@@ -358,6 +361,18 @@ def check_skills():
         desc = front.get('description', '').strip('"\'')
         if not desc.startswith('Use when') or len(desc) > 1024:
             errs.append('%s: the description must start with "Use when" and stay under 1,024 characters' % name)
+        b = BOUNDARIES.search(text)
+        if not b:
+            errs.append('%s: SKILL.md has no boundaries block (<!-- outpace:boundaries ... -->)' % name)
+        else:
+            blocks[name] = b.group(0)
+    if len(set(blocks.values())) > 1:
+        errs.append('the boundaries block differs between skills (%s): copy one into the others' % ', '.join(sorted(blocks)))
+    with open(os.path.join(ROOT, 'AGENTS.md'), encoding='utf-8') as fh:
+        agents = fh.read()
+    for head in re.findall(r'^\d\. \*\*([^*]+?)\.?\*\*', agents.split('## Boundaries', 1)[-1].split('\n## ', 1)[0], re.M):
+        if blocks and head not in next(iter(blocks.values())):
+            errs.append('AGENTS.md boundary "%s" is not in the skills\' boundaries block' % head)
     for root, dirs, files in os.walk(ROOT):
         dirs[:] = [d for d in dirs if d not in ('.git', 'dist')]
         errs += ['stray %s' % os.path.relpath(os.path.join(root, f), ROOT) for f in files if f == '.DS_Store' or f.endswith('.pyc')]

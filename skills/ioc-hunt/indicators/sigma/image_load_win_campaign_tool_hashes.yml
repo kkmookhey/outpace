@@ -1,11 +1,12 @@
 title: 'Module Loaded From A Machine-Speed Intrusion Tool By Hash'
 id: 09ffbef6-97da-59b4-a88b-9f3263758a1e
 status: experimental
-description: 'The SHA-256 of a tool seen in machine-speed intrusions: a stager payload, a loader, a DLL that deletes Windows Filtering Platform filters, a shellcode runner and two public privilege-escalation tools. A changed byte changes the hash, so no match does not mean the tool is absent. From the outpace indicator feed, version 1.1.1. Structure-checked only: test it in your own SIEM before use.'
+description: 'The SHA-256 of a tool seen in machine-speed intrusions: a stager payload, a loader, a DLL that deletes Windows Filtering Platform filters, a shellcode runner and two public privilege-escalation tools. A changed byte changes the hash, so no match does not mean the tool is absent. From the outpace indicator feed, version 1.2.0. Structure-checked only: test it in your own SIEM before use.'
 references:
   - 'https://github.com/kkmookhey/outpace'
 author: 'outpace'
 date: 2026-12-29
+modified: 2026-12-30
 tags:
   - attack.execution
 logsource:
@@ -20,6 +21,17 @@ detection:
       - 'SHA256=53C0A2CFA7728084A1715F655E7DFF795266BDE662170C0F17CDBF1A77A2F66F'
       - 'SHA256=9A8E9D587B570D4074F1C8317B163AA8D0C566EFD88F294D9D85BC7776352A28'
       - 'SHA256=8524FBC0D73E711E69D60C64F1F1B7BEF35C986705880643DD4D5E17779E586D'
+      - 'SHA256=1718D84E1670625B527BCE31F227E78386DCF2544B741DB19729584CC349005C'
+      - 'SHA256=1B3D4FD11445ADBC859072CEE5E9081DC9B4E35E005727595EE40AFFBFEF4AD3'
+      - 'SHA256=D7721EFFF9DFCB165AC1C7A3861FC0344FE64132FFDF9E88A4A576E0B5175B5D'
+      - 'SHA256=12D2F88637DC621D68B3883FAEC46BCE29B0231F9DE5236E1005D44E3415C7CA'
+      - 'SHA256=CA41C701878019F0D7FD6E64FD25DE6E87C23D18BA670C7CA67510D85A1326CA'
+      - 'SHA256=6E4604217A1E58A9678D7D6568BD165BD3F5426FEF6319D10B08B50B32FC29CB'
+      - 'SHA256=E41841807CC372263E2CBA00DC36B8C85C852DC9EF52F3197C005D2EB0B4613A'
+      - 'SHA256=57E3231C57B6DC8D32B05472B747A8FD9C462344CD6D138A68FBE6EC1D9693F0'
+      - 'SHA256=8816FC9F5EC558360D884AB4805D718FEFCC39E5A801F3BB9130060DE7DCD8B3'
+      - 'SHA256=80FE4281339CBD24B2F7F30A302A472F3FB1DFD628BA062ADDD5F6DAA533B9A7'
+      - 'SHA256=F6E88EECFCB68A4FDCDD247AAF1B7FE25FEAB47781A6591CE6B712F5A20F192A'
   condition: selection
 falsepositives:
   - 'A red team using the same public privilege-escalation tools'

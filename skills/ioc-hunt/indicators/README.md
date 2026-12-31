@@ -1,22 +1,22 @@
 # Indicators of machine-speed (AI-orchestrated) intrusions
 
-Version 1.1.1, updated 2026-12-29. TLP:CLEAR. Source: Network Intelligence incident investigations.
+Version 1.2.0, updated 2026-12-30. TLP:CLEAR. Source: Network Intelligence incident investigations.
 
 This page and every file listed below are written by `tools/build_feed.py` from `indicators.json`. Edit that file only.
 
 | Type | Primary | Context |
 |---|---|---|
-| IPv4 addresses | 17 | 0 |
+| IPv4 addresses | 19 | 37 |
 | Domain names | 2 | 5 |
-| File hashes (SHA-256) | 6 | 0 |
+| File hashes (SHA-256) | 17 | 0 |
 | File names | 9 | 1 |
 | Database object names | 4 | 0 |
 | User names | 3 | 0 |
 | E-mail addresses | 2 | 1 |
 | Strings | 1 | 4 |
 | Markers | 4 | 0 |
-| Log patterns | 1 | 3 |
-| **All** | **49** | **14** |
+| Log patterns | 3 | 4 |
+| **All** | **64** | **52** |
 
 **Primary** indicators are attacker-controlled or specific to the campaign. **Context** indicators are shared services, generic attack techniques and patterns prone to false positives: alert on them and read before acting.
 
@@ -27,14 +27,14 @@ Every indicator says where it comes from and how much weight a match deserves. I
 | Provenance | Count | Meaning |
 |---|---|---|
 | `observed` | 24 | Seen by Network Intelligence in an investigation, and found again in that case's evidence with this repository's scanner when this release was checked. |
-| `ni-reported` | 39 | Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations. |
+| `ni-reported` | 92 | Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release. |
 | `public` | 0 | Taken from public reporting only. |
 
 | Confidence | Count | Meaning |
 |---|---|---|
-| high | 23 | Specific to the tooling or the operator. A match is very unlikely to be chance or an honest user. |
-| medium | 27 | Attacker infrastructure that ages (addresses), public offensive tools, or short patterns that can match by chance. |
-| low | 13 | Shared services and generic techniques. Useful context; never a verdict on its own. |
+| high | 32 | Specific to the tooling or the operator. A match is very unlikely to be chance or an honest user. |
+| medium | 33 | Attacker infrastructure that ages (addresses), public offensive tools, or short patterns that can match by chance. |
+| low | 51 | Shared services and generic techniques. Useful context; never a verdict on its own. |
 
 Confidence is a judgment of how specific an indicator is to this operator, not a calibrated probability: the STIX values 85, 50 and 15 are the scale's High, Medium and Low. It says nothing about freshness. `ni-reported` means not found again in the one evidence set checked for this release; it does not mean doubtful. An address that was hostile at the review date may have been reassigned since.
 

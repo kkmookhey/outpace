@@ -2,7 +2,8 @@
  "bundles": {
   "1.0.0": "bundle--f36b3db3-6c92-4606-916c-78536959ad77",
   "1.1.0": "bundle--0e139f1e-5cc9-4d85-8009-ea599a4e2810",
-  "1.1.1": "bundle--d6673cf3-640b-4723-bdd2-7672e53efdec"
+  "1.1.1": "bundle--d6673cf3-640b-4723-bdd2-7672e53efdec",
+  "1.2.0": "bundle--02653a99-19a5-4abb-8fbb-95e3834d1772"
  },
  "identity": {
   "outpace": {
@@ -13,19 +14,19 @@
  },
  "indicators": {
   "cmd-01": {
-   "fingerprint": "22e5a15985b3b5de3cbe9c0c7426c22b9183bc97ae846ec72f13a87386efc428",
+   "fingerprint": "0ccdc7d590c72e834c02389e1bb6f61adfdd332add1eb0e7d20ec94728762221",
    "id": "indicator--7fc6189a-3ce2-44c5-a44f-6ca0948aa490",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "db-01": {
-   "fingerprint": "aa243b740bfbc437c0404684451cfb2428f13cc9acfb919888cfc731ae27aa17",
+   "fingerprint": "82daaddc7e074186ddcbb442b41d979d1bfcd464fd43a823722bcefa92dca9b9",
    "id": "indicator--54c945e7-3ff7-46f9-8e4f-a937d3baa8a5",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "db-02": {
-   "fingerprint": "f5f00c699221e50d9ce7fae5ef6d5a4fa5b39f86bb78699b7f5a9a6628d3adbe",
+   "fingerprint": "0cab98b1aeca2a7bf2d2c559b63bed4251fc02a79842f014761c0639284ca8c8",
    "id": "indicator--11749dff-9cc1-4efc-a988-54ce3f5aa6ef",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "db-03": {
    "fingerprint": "a68d36b21dfa70d9333b5fd45e58881e29ffd89c27bd8ae7043c4898350a2fc4",
@@ -43,9 +44,9 @@
    "modified": "2026-12-29T05:32:38.327Z"
   },
   "dom-02": {
-   "fingerprint": "2c831df9d7fea5df3d87159ec6de74ab8f4d03e15db2618c058897c37061e047",
+   "fingerprint": "2824a7f5bb15ddf9dc3dc0356541b2e21eaaace4d1c9bb37d5ff3af0bcf3ba10",
    "id": "indicator--9f22db88-ff5b-4c7b-b7b5-14877dfb8196",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "enc-01": {
    "fingerprint": "70f476d70369904e238fc69668d11890e0752f5db3d1703c2c4ed6b28ce2639e",
@@ -58,39 +59,39 @@
    "modified": "2026-12-29T05:32:38.327Z"
   },
   "file-01": {
-   "fingerprint": "07b49b4f1feba9eb251d51877f526e6d88ff2ba03d0ecf6c890b07c79c75f5ad",
+   "fingerprint": "f07f5b077875ba95ce9df42f77c3aedb8f7e6a6b2eae8a5360d030e89ecb7c2a",
    "id": "indicator--b133fdb0-cf98-44df-b42d-7fc348649c6e",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "file-02": {
-   "fingerprint": "4095e026fa91732ac7de7248acf93eb11e671fe492c01aa27ecd326f8254b6e0",
+   "fingerprint": "d27934c3e452a1d48113e6b7882abb4ee4377caf1ae4ce0dfd3ec91f7de752f6",
    "id": "indicator--4532df1b-21a0-484b-9717-2d6b07e83019",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "file-03": {
-   "fingerprint": "65e4859165eaf6d779848d94b0d73b785475ac1826864d4eb1db99cf4e01777f",
+   "fingerprint": "c6481d98da67fd04d8f12f58e077d928ddcb175a9b9cc87399926bb724d230f7",
    "id": "indicator--f61ce3bd-7146-4879-b937-ae3c4ad037b9",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "file-04": {
-   "fingerprint": "02d6a7269ae659923a8702ffcb3c75dfc1a2c531d33faff869e2e94e778f0a7e",
+   "fingerprint": "be83ce38a5079418a05fdd789b0ca63260d62a286fe1ba79a8bd78e616fbfe1b",
    "id": "indicator--3a4cb9c1-501e-426d-8077-677ee15f1414",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "file-05": {
-   "fingerprint": "b1c1de5e1ba2588eab7ab092cdb048bb57aafdd592cd526db044ca113a6f50c1",
+   "fingerprint": "6fcd7e664de2c0b3e888630bb7f98509cc7bb64febcb2ec9b8e8dd46ced7dfd0",
    "id": "indicator--ecb84d16-afd4-48ba-ab51-ff7d9cbbdfc4",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "file-06": {
-   "fingerprint": "d280618edc896e4bc5037141b95dbe38633fab27d5396a886917eba5b2962907",
+   "fingerprint": "c88b74e22baf68ec6f145fa52116a2171bdecc12bac031c3e15b4a8c8465800e",
    "id": "indicator--854ab03f-987a-4367-8e1e-f048a2b1c301",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "file-07": {
-   "fingerprint": "498e1687852cec9239adfd575aad567a9ace4a0bbea53c59bc66486579f3950f",
+   "fingerprint": "865b92cb7677af0df2943802c30ad216d4be544e0c3caa0b3e032e2248a1dcb5",
    "id": "indicator--dcca2d76-82b8-4d5b-943b-ff11ea08f515",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "file-08": {
    "fingerprint": "add7bdc45581cbfe8a37b5665e64460850db4df3f6eca68b5adede5d2f5096f5",
@@ -98,104 +99,299 @@
    "modified": "2026-12-29T05:32:38.327Z"
   },
   "file-09": {
-   "fingerprint": "4b3d39b7b25cb6f13508917b17a11123b4c545e0737ffcb987cca7b91919f244",
+   "fingerprint": "ead0065acaf48661061b59fe56b776d5669639ef2f452bac34afe0e4e0cbdbbe",
    "id": "indicator--bd12ad21-971e-4ea0-a733-a2230fc0c58f",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "file-10": {
-   "fingerprint": "40409489acee11bb8b57d11e92a41f08ed17bf2889de92fea7d5fe373cd0ee2a",
+   "fingerprint": "9f9859d16e39cc6060f112c54021adadb1554e1b40baa4e8cef3f9775a9bff42",
    "id": "indicator--dd1b00e4-6fa4-4e3a-85df-2d143fef5cc5",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "ip-01": {
-   "fingerprint": "0cd80086dfda3172d6ff6dba3a3bf151e045d5ac54ebcdfed0e69845dbcb2bd6",
+   "fingerprint": "f324436ee492d5b24978299e0a62e02cc3be427debaf6f75926a500dd2c9dfe6",
    "id": "indicator--7941288a-68f5-4a02-b09b-fb7aec2b4478",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-30T23:58:48.938Z"
   },
   "ip-02": {
-   "fingerprint": "0b41aebc942c064ad1310470f3592bc6c248548166484ccb1bbe6b14ec6f093b",
+   "fingerprint": "d5efba1c38a5d0620e2eaca1f475cc689865fe74e797f07a39e234f221ee3a6f",
    "id": "indicator--28a74235-c6fe-422d-9eb8-e1fa59f59d30",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-30T23:58:48.938Z"
   },
   "ip-03": {
-   "fingerprint": "43cc513275ab2e598af9b9d81c156a8c0b5af26aa98e0a1bc3bbdadd4116d8d1",
+   "fingerprint": "e1159c17e6128a55c2f230251cb89fef3ed4ccdf29c5a617e0ae4e79e1f92820",
    "id": "indicator--63f2c420-1a41-4eca-969a-13a1b9521a86",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-30T23:58:48.938Z"
   },
   "ip-04": {
-   "fingerprint": "eeb4055adae11e6256856013cdc161863074b56d7834d00787b8ee7190ef57c0",
+   "fingerprint": "268f6cf30c6222d03b3377ec42a265b6d3a70f1c1f9febb04bad29d16223eab4",
    "id": "indicator--e693f34e-4e74-4657-81b3-4eb3eef8c232",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "ip-05": {
-   "fingerprint": "da566ba2387f85016abc5e31df3a8182bed1530f01d33fc3dd3a42cf72980892",
+   "fingerprint": "95a974b17de553980b45d2cea63977a893fb305226065191739b077b0a45590f",
    "id": "indicator--d8c0006e-02b4-4f8e-8dc2-a0e576a16cb4",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "ip-06": {
-   "fingerprint": "06635504b0564c9d61fe9df97a63571c2184b67e5b8829fab19297141762e104",
+   "fingerprint": "9ba6143f60f25660ef4ee57ee9b70a4bf8b49b617a4d360542b02aad428c5e0e",
    "id": "indicator--6c95d550-af2b-4981-abfb-9874b4f7ddbd",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "ip-07": {
-   "fingerprint": "44fc849912f675113d2b5cad4a3664d251a09e11de7a40ff2f4a40ccee4e1100",
+   "fingerprint": "ff0cc4fac49db6eba783776cb07d8eeb7147fa0ef9c76bd17a1b4f524820150c",
    "id": "indicator--f2aa8a31-512d-4feb-9110-721a6ea4f227",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "ip-08": {
-   "fingerprint": "1fcb1bf4a93a722e0140d9f495c6e3cfc68fa9f9f2b703c9cadbeba5e36d64a4",
+   "fingerprint": "c7b405693b1034f2f8772c20b8a2bc0920054ecb56e0f430483d32427f3a90aa",
    "id": "indicator--07ee451a-40bf-482c-965e-0d34ad0fdfbd",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-30T23:58:48.938Z"
   },
   "ip-09": {
-   "fingerprint": "91e9cf51172ecfce76abb521fdcb6fb1a2fab9cd18d7ad647515f7a4c1cf1117",
+   "fingerprint": "bc08b174fa5118ca7b1eeb539847438af40df20f27646edd720c29c939b78c02",
    "id": "indicator--9ed7d1d7-a14d-4ab3-9c33-b1a655920a41",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-30T23:58:48.938Z"
   },
   "ip-10": {
-   "fingerprint": "8e81f5e8ab448a9cedebd62357ec04d5fbf217de51f13ba8ad1569ba59a31dbc",
+   "fingerprint": "8c5f8e886fc8bb7c3c2caf735a70ff954cecd2dd116edf0cf4f69d4b98bdb6e4",
    "id": "indicator--e998989d-cd71-4c2d-b5ea-a4e981ea61a7",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-30T23:58:48.938Z"
   },
   "ip-11": {
-   "fingerprint": "149189b9184311a0ee5dc6735cf10160dccb7d4775fda456a83a6acde425fe57",
+   "fingerprint": "84332bef6ef693280d3ee03995ecad53184114dcf805886b08b07752accfb53d",
    "id": "indicator--832e3f4b-f044-476e-96ad-9e7e1f6506ac",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-30T23:58:48.938Z"
   },
   "ip-12": {
-   "fingerprint": "3b2573e4b0763da4c2e45dbf1bd92f266b09bd29358f150f23d918512915cc41",
+   "fingerprint": "a24ac529f13355e6061ac6f28dfd979befa3f19fbee69fafeefc1bf4bb52005b",
    "id": "indicator--7f409564-bc69-440a-9f14-b15105872429",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "ip-13": {
-   "fingerprint": "b451c5bb41907d91469bd707b6971363349d58f2d6589a6f089d5d8da541886d",
+   "fingerprint": "6f25221761a864cf89257a1f66f9830b994982ecce89874e3bec388ed0858c3a",
    "id": "indicator--864d79b9-55cc-42d6-93d2-8c8d17354ced",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "ip-14": {
-   "fingerprint": "f9645c6f5f6919e94dff45bf58868b779954832ae01bf65e2f2b7cea16225ab7",
+   "fingerprint": "ad9fc1044ef811ae7432f73f99585e87ba989c1bb3d14e3a48bbef56f5378b8b",
    "id": "indicator--667378cc-047f-4f54-ae31-67afa5cf2bc0",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "ip-15": {
-   "fingerprint": "2dbeb203eee10eda1912c6fe78c37fd92d474f8492a66dd73ac95971bd1c62c6",
+   "fingerprint": "3e140fe71a5cab858cbdd78245eff66a0a0ef1c090389640060f74efcbc68123",
    "id": "indicator--4187616c-63f3-40bb-b638-648b86e3deae",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "ip-16": {
-   "fingerprint": "b8773392522c6b14755256729da12e90fc90accc51ecce264d96700a24f9cddc",
+   "fingerprint": "6facdcb0a168dddc3e73eb50ece5669e3ca3118be8899a24bb957f87c538d7e6",
    "id": "indicator--df10cbe7-5206-4047-9887-aaeb77de4423",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "ip-17": {
-   "fingerprint": "0e44282a45a390a40fe4d6486990c69b18167fab96cfc7ae5a0afc8adb38611b",
+   "fingerprint": "ef9f83fbe1309fcccba6589a9b3ec1a10e28f86acff14e537b6c19c2f09df221",
    "id": "indicator--54626ec0-5fd8-4118-ba49-8846b38a1a7e",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-18": {
+   "fingerprint": "f048dad816167d3888dd894e479e72ddd6fc40030ff5c91d95f4688052fa5b9b",
+   "id": "indicator--0e229fde-bf91-4204-a883-e97c99f53de2",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-19": {
+   "fingerprint": "528dd370d45d04f49aabeb7004ae6d0a9b9f2831354daa3c94c017b4382802bc",
+   "id": "indicator--0cad61c5-d725-494d-8c9e-f63dd8e7511c",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-20": {
+   "fingerprint": "cf8f2bda4d68a24a4b8e53162b071997eca1e3ee672031bd944b82d9b0e1e732",
+   "id": "indicator--37708a6e-8767-44fe-93ff-1dceb7103993",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-21": {
+   "fingerprint": "3fd77d1498aa2d497f6c2b96813989386e7f714dd4a4dd2d2884547f89ad6236",
+   "id": "indicator--0ce54bec-0282-415c-9f98-f660cdfbc05a",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-22": {
+   "fingerprint": "5d3297635a526d55a1d74e2ba84ca4bc4d2263048f91c27fbd37e20c26829aa2",
+   "id": "indicator--6e51a581-c806-46bd-9700-ba51bd8e2d3c",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-23": {
+   "fingerprint": "f428c9c19e74d22178ade25881f3a0461f0b7be273631e2151211a5ec0c35c70",
+   "id": "indicator--c15ffc03-3652-44cb-b138-ab440565feb6",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-24": {
+   "fingerprint": "6bd440d0b7414b298e17c67020c09e3d9bd21b53de038b9db278a2ae177ea5fa",
+   "id": "indicator--3aba9285-e9c3-4f41-9a6e-469f46758d34",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-25": {
+   "fingerprint": "902aef8dce2fb1c477d30129674c977464a5965cb6218fa78defb260e12116a5",
+   "id": "indicator--99d242a9-f602-411c-9443-2a79ee6a6068",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-26": {
+   "fingerprint": "42f3ba259b9dac72df6e7717959370081dbd83145409df959dda8105735b7cb3",
+   "id": "indicator--b34d27c2-aaa5-45ae-9e5e-55d7adcedfc6",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-27": {
+   "fingerprint": "c2ba04fdd026c0b1c399a5f1072b36623b3d9d5de5b1bfef2eea99f309a20603",
+   "id": "indicator--e1face75-bb9f-455d-9d2a-989fcd24ce96",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-28": {
+   "fingerprint": "b476ceac1423d8af0b3130fb4b581895045b2aae2ccc9b8d0b9b7b6188307292",
+   "id": "indicator--a07f9562-990f-4eb3-82c3-763090d217a5",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-29": {
+   "fingerprint": "c0880d4391f0a91bc42ded33192fe5a7014ba76774bfae61f437d50d055c0a90",
+   "id": "indicator--67d56b10-0534-43f9-ba9f-dc2ebc85c612",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-30": {
+   "fingerprint": "d6f2da2f9a2942c1f05c1e471549c32f0b9b82c0b99ae20020641e49181abf74",
+   "id": "indicator--682961fa-df77-43e1-a16f-cf179fbbf942",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-31": {
+   "fingerprint": "3358f3b6aa4ed1f4c031e6826b275a42a47f91c40d1d0846ee63377ae7faece0",
+   "id": "indicator--d8d4d937-77bd-4c2f-9297-48f5020a12b9",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-32": {
+   "fingerprint": "65204075920425b9d544c6c58c8204d6f84d6886095203699ba20034c461b332",
+   "id": "indicator--5b44432e-7edc-4c17-b790-abd061567d09",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-33": {
+   "fingerprint": "011479d7a3182e4cd56bdb369ee3caa0f9adfbed86521c7089fb73fb08179560",
+   "id": "indicator--c1553f70-4a74-4fde-9d20-ae3070fca0b0",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-34": {
+   "fingerprint": "bc709af914f1157ad8f9fd772248510911447350eb60dab459884b6e691f6353",
+   "id": "indicator--b3083bef-39f4-4447-8662-484ac64e6b4b",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-35": {
+   "fingerprint": "dc186866e5ba592912e193143e1cc7e5d2619bca16079807d98c409578446253",
+   "id": "indicator--9c40b4dc-f42e-4f21-95dc-0f16dc6a97ca",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-36": {
+   "fingerprint": "3f0c53265d7a2849f60e2ac3353132042f4bd9690fe438fa9e1a5f7f4df0a55e",
+   "id": "indicator--10847a22-b465-4cdd-b7ec-740546761832",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-37": {
+   "fingerprint": "e95ef174246da93f862d523159cff60c7f4657f44b96614467610ed2b27fda56",
+   "id": "indicator--4f3766f8-ecd0-47fc-a80f-3d1f3d95ada9",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-38": {
+   "fingerprint": "f902d9ccffdc299b0f54d9e4076a3a1b970236ffa039a8a3b0e3ec47d7945f34",
+   "id": "indicator--6f583751-48ff-4026-af27-6b0674a68293",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-39": {
+   "fingerprint": "6015d6fb776ad67fef2fb1d1f49ff1eae5ca3d49d051a3af10df586da74e6fd8",
+   "id": "indicator--00396253-ccb6-459a-83d8-e3efca0394c4",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-40": {
+   "fingerprint": "d23ed7d90c432703ee6849e348ea03cf028282212516c8ab3ad1fdb7417e3b66",
+   "id": "indicator--dc41dd28-49fc-44e5-abc1-3d3c97f3ebfd",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-41": {
+   "fingerprint": "f0aaed98f824ee5bf45c580970036e0eb0573dc12c3377f3bdd951d7909e29a7",
+   "id": "indicator--b0c8372d-20e7-430b-b086-96f56275e90f",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-42": {
+   "fingerprint": "f5fe531c97004c14fbb294b87275942b8f9c11bb2f3d2eb25e6e258916bbf570",
+   "id": "indicator--4f678641-da77-4273-a61f-5c246ab7cedb",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-43": {
+   "fingerprint": "0b0024b3b9f9f2fe4957673c816faa896181db71f6fb009e5a70c63c76561ed3",
+   "id": "indicator--f28fc735-bf76-4f57-83cf-f53994e01bee",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-44": {
+   "fingerprint": "d16d32716c98b11980b9a60acb1ec688b6d890fddd7cf88b9bdf12364058f34f",
+   "id": "indicator--9abf18db-7f64-443a-b458-5a9e28377929",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-45": {
+   "fingerprint": "d8727d9667d0667348763c7acec21121dd4cd38f9c7931cc4669252ab6ed0273",
+   "id": "indicator--dbf3c816-d4c9-4a3b-8fc7-3eebedc083a4",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-46": {
+   "fingerprint": "7e343e4df9a1a7a571b51bfaa2c373ec081ba73f6a18b788b7de8eedb6812608",
+   "id": "indicator--f78e0e98-3e89-40fb-bf93-215139a0bba5",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-47": {
+   "fingerprint": "20d4555ea41df357f5f62c1371bd3a82ef0bbf1d0010fd8a7bc1f37dbc996b84",
+   "id": "indicator--87215be5-0bc0-4d16-9226-2dc2b2dda475",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-48": {
+   "fingerprint": "b7268e1a7f016fc5d4025d6ac453193faa1febe2e294ecd97bd16dfc8414b175",
+   "id": "indicator--ce5d98f5-3e11-43cb-893b-308bfb067204",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-49": {
+   "fingerprint": "88c94610952913282b6e0134c4e6bcdf61db041438da0564de8ffdf8d57f9df8",
+   "id": "indicator--014ae64c-a796-4e7b-af95-18377ac2391f",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-50": {
+   "fingerprint": "d0c0cf262cb12ee6b9de9d3da564e84ebcbe58a3e9eee550b4628cb4db3b6cc6",
+   "id": "indicator--fa9fc110-cba9-4348-a162-0949cbb87bb3",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-51": {
+   "fingerprint": "138f696551b4a566e0ce355805c832d0c0b3fabd1d9690e6e050578688697291",
+   "id": "indicator--0a412d2e-36ec-46b0-80f0-8f5e18866a10",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-52": {
+   "fingerprint": "1e1068d18bb45007b88fe8a27dfe346f2f5efb269d402dd8173bc7d0996c923c",
+   "id": "indicator--051cb164-c096-4e87-a0a2-0d7c5ca5eaf8",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-53": {
+   "fingerprint": "7270018e702d84ac8c45935d045d67d728b28852746c81535b4012cc1817ca7f",
+   "id": "indicator--08c6bda3-8bc7-47a8-81c5-c88bcdfd4dd8",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-54": {
+   "fingerprint": "5f56d3cfa8792b9d80421a6ac5f6eafcd071173b6e24620d6d3a0dd8695fe2d0",
+   "id": "indicator--f36e03d8-4a0b-4946-afa9-e049174eeda7",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-55": {
+   "fingerprint": "2d2e0cc2b800bb4d1f7659447555300f02e717499e4c71bbe4d2144cad77c8b1",
+   "id": "indicator--a6c1b96e-e748-4ec8-8c56-9e7b19a408a5",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "ip-56": {
+   "fingerprint": "dc162ad7a2f71645f8cf7f2faa26eb1d382af06d3649af23daf066b6551cc61b",
+   "id": "indicator--dc4099a8-4ed0-42a8-a8c0-aa247ab57b5e",
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "mail-01": {
-   "fingerprint": "ad5ab9a1a2527579fcd3471bab8b46bca3ee9c00313f7e89f351224d59f4c6eb",
+   "fingerprint": "06c124a6ab4d1d83bc8aeb5d081f1b8aa4e434e3899267a197d82d60659501a5",
    "id": "indicator--0c3c6a54-4fa6-4451-acc6-66bc8f9455a1",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "mail-02": {
    "fingerprint": "ab5d290fcb9f7bd0ba8db967727fa925e4dbdc26abe5f182cc371d0787b4d672",
@@ -203,24 +399,24 @@
    "modified": "2026-12-29T05:32:38.327Z"
   },
   "mail-03": {
-   "fingerprint": "1f445bb5a95b6a7b7806b039de8fd1b4f127dde109c92b8c5b0ea329d484c8a0",
+   "fingerprint": "d857dc22881372eb5f9fb1cdc5b5c6e4300382e1ffbbe63357a13cd4bbf56bc6",
    "id": "indicator--ab03c5b2-9c03-49bf-aecf-bc6feb511cf1",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "mark-01": {
-   "fingerprint": "1d50371172381b706709607c9808f1a8990bbd71d95cbf5ed9261c67dac1919d",
+   "fingerprint": "0db00b1a5c6c89eb167fdf5415994041da624f65e346c2182c57b3a02967bed1",
    "id": "indicator--fefe8ad6-a6a5-434e-ae48-477d7a7c2fe4",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "mark-02": {
-   "fingerprint": "570b0494aba9638dd39413288171207b3d0bf28531f8e257d9566041f51f9aac",
+   "fingerprint": "d9604032d12dfcb3823eef88e5101dac135083f90262995260e5aba0604995c8",
    "id": "indicator--6dad9bc3-448a-4c6f-b442-92a7d3856c98",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "mark-03": {
-   "fingerprint": "aacf52581665a61939f945ebc96a9a4429b6ee6cec77d3682733540d684635ef",
+   "fingerprint": "e1729e75305763b2e48c1acaa31d219c4186a24d42484b905119c65cd11e4031",
    "id": "indicator--636e49f2-dc10-420c-b970-67052eaa91e1",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "mark-04": {
    "fingerprint": "c6510b42ea36bf9f6f4d6597a7dcb3a248cfddcfd14767116cf681d1f53154fe",
@@ -233,9 +429,9 @@
    "modified": "2026-12-29T05:32:38.327Z"
   },
   "rx-02": {
-   "fingerprint": "3f11ee400179a0fa1a9817c61f2f7651478a22fb4c5653b599a79d5ca7be94e7",
+   "fingerprint": "cb51883f30eb2a30b637c96e34722b1d5fdeb8cee4f06cb599c04049039f4da7",
    "id": "indicator--42808913-ea4c-40ad-9153-cd25633a4253",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "rx-03": {
    "fingerprint": "acbaa9a74c60b48a18220e7e0199e747c2ce5cd4c946c71c30378f50751dba31",
@@ -247,40 +443,110 @@
    "id": "indicator--b59be07b-d4e3-45e4-8c97-fbb07d5ac58f",
    "modified": "2026-12-29T05:32:38.327Z"
   },
+  "rx-05": {
+   "fingerprint": "bb33a86d8c009b53557519480dc1e971ed1e6b38f648e2a86401a7f7bc06b32e",
+   "id": "indicator--0f636d92-51a2-4df8-9e86-917f0fe81ea1",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "rx-06": {
+   "fingerprint": "743b31607656e5f11412bf13157b5019cbe8c9dfe3347af768962e895550f9f7",
+   "id": "indicator--7f4fdf49-8e52-4f17-aa6f-23adaf875643",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "rx-07": {
+   "fingerprint": "6e4597c0925fa1f4a78a841b1d59a08c75edcd301c2d11da2a4b426d214071fb",
+   "id": "indicator--2e44fdfe-3c93-4a73-a7a7-858d880564c7",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
   "sha-01": {
-   "fingerprint": "288b7ea9a095b0aa490e45be50db36a8b8cfb2477457087bcd33406acbe970c5",
+   "fingerprint": "f10fd07bedddccacbf4ff20b5c07a7e45f244ac1e254b7130395b2d65a785c0c",
    "id": "indicator--d23573f3-e3c7-4525-8143-e3ec920332c0",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "sha-02": {
-   "fingerprint": "32cbad9b00b3aecaef7d71cf105c69fe57c512c88f7eff8fd546c4b584e124a5",
+   "fingerprint": "0f70bc718f602afe741c3219daacdae84841b46479f70f822408df441a7dbbd8",
    "id": "indicator--44ba5045-c43a-4c46-b64f-23b411037fc2",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "sha-03": {
-   "fingerprint": "07cf78dfab8a526b01ebf8024bd07a99d11f25dacd54eecae720124155c36e77",
+   "fingerprint": "d76d461f6e6f172f8dbbc75f0311d421bec3bbb638357e94231e986db3b200fa",
    "id": "indicator--94f45423-700c-4cdb-8684-5de3bff66524",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "sha-04": {
-   "fingerprint": "a2941e5d8edd7e23995814fd78f3464fd145ccc52648200c04923f036012efaf",
+   "fingerprint": "0476bcf8cf377173502c8588e262ab0fd3ac3c1299e4ce9ea1a19915e1908f60",
    "id": "indicator--1132dc00-8397-46be-9c8e-707e486b264b",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "sha-05": {
-   "fingerprint": "de1462f71795b4672dc2c59954a440ee4bc2bb8e4ffa34450a8b0f1df5bb998a",
+   "fingerprint": "66a9d0f3dcf0c54762e982ae854c2f221ba928d3f5b3e12ac1fa1834e7cb7d56",
    "id": "indicator--094592ed-b59a-4272-a562-fd90a28aa1aa",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "sha-06": {
-   "fingerprint": "551a9bb39f8bf045db0e08c7a7e7dac5cdcbc5ad8b58bf70008ce50e1cc56f9f",
+   "fingerprint": "a40298754a22d8a0e9927b68a4c600c79101e653c554998319a38421a338f5ac",
    "id": "indicator--fb556c10-bf70-46f2-a46e-e5cf792e496f",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "sha-07": {
+   "fingerprint": "d4d896ee64642314e6e8b5955e437e61fb839dd22f271792be0f24f4968acd4d",
+   "id": "indicator--ca0343ab-c1c5-4336-befa-6fa2682dbe04",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "sha-08": {
+   "fingerprint": "5686fe49b88012e009dd69c0da638fd27953632e527d5a61923f818731a6f034",
+   "id": "indicator--2ed10ce7-74d6-4978-af43-b8a15e67c034",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "sha-09": {
+   "fingerprint": "d155f1fa7a6d03cab0a866d9f7fd845d1ac0542f17b2583095729c9929b55789",
+   "id": "indicator--b74d0f8c-ac79-413f-a042-dee1e62a4cf2",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "sha-10": {
+   "fingerprint": "54ad2f1ea444d3e7a0713163c31bb15cf3d6822c5816af17d948023e8d5bf007",
+   "id": "indicator--efbdaa2e-16b8-4b72-ab6f-a1f5f148d580",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "sha-11": {
+   "fingerprint": "ded1e0de3199a028f53ec80ad1ff7e1cc9166af05fdb6a6cee4d97fb3667660e",
+   "id": "indicator--08572d4a-94c1-4f9c-9400-dc415c9131c4",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "sha-12": {
+   "fingerprint": "69a8b5861807820ea2218568a0e4f3ba04a82de2c1864d07ec796870ed92a587",
+   "id": "indicator--eea5f759-b599-41ec-bbfb-3ad976e8a18b",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "sha-13": {
+   "fingerprint": "382153146ee66e494fb311a5769b25e4bcbd708bd16e01645ab818052d5204de",
+   "id": "indicator--8cf38c06-45bf-4c1d-8ccb-5e33d1252255",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "sha-14": {
+   "fingerprint": "1de20e43b759e7437e9fb9f9470d3bb2fde715dde85f56ae4cbec38079e8ad63",
+   "id": "indicator--4cb0def6-b0f3-4fed-84e4-ec46da04feb4",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "sha-15": {
+   "fingerprint": "17f643921a6ffb8b9c01e3b26458e6a9961f4ffef75235dd8c6a891791cf179e",
+   "id": "indicator--77c222be-b0eb-4211-ba81-d65eca346de6",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "sha-16": {
+   "fingerprint": "4d02b95ee3879246b8773c8141dac7614c84035abe5c047ba39c29d55ec160dd",
+   "id": "indicator--6d359760-7ad5-483c-8e3d-b8e30e7790c7",
+   "modified": "2026-12-31T00:00:06.676Z"
+  },
+  "sha-17": {
+   "fingerprint": "def10b79e30828438c979d8a459ae82753958e648bbb1d9527652275f46517d7",
+   "id": "indicator--41b07f26-8c67-4653-b66a-161ad4fa91ec",
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "str-01": {
-   "fingerprint": "1d3b69404343ca5091e27da0bde91c73f470de6d87d75fa203dfc33212ae137d",
+   "fingerprint": "6c5255e910cf36dd1322125cf043dac9c352f52e3515f84a7abf0af69b57cbb9",
    "id": "indicator--634c6e60-8573-4d86-ba4c-3cb090c7c8e9",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "svc-01": {
    "fingerprint": "0efe927381bd84f5cfa47b3dbed26e30ea96ddb4bb5b6f2d69e1eef9220d4bc3",
@@ -288,9 +554,9 @@
    "modified": "2026-12-29T05:32:38.327Z"
   },
   "svc-02": {
-   "fingerprint": "cab51a82819f6fdf47ea0794d6d5e5225f04d56db2118057bca10124720ad66c",
+   "fingerprint": "9051220d2e7cddd844d97c6e0ff57f2d6a9070b32f73e8053d04fb5b62afbb45",
    "id": "indicator--df83557d-6f3c-40c4-87d1-05430c16bc1d",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "svc-03": {
    "fingerprint": "38ca58dd9980b5b07c276a2060c15b1cf9a13a6f3d355dc00a8fc70510e195d1",
@@ -303,9 +569,9 @@
    "modified": "2026-12-29T05:32:38.327Z"
   },
   "svc-05": {
-   "fingerprint": "04a8df4559a6eea050605545096bd754ecc4111e2ce42f10f35836655ff8cbf9",
+   "fingerprint": "348dc540d02f021d88906afacc0f4b04e32286a68e6e9f6547ddc37fcb12757a",
    "id": "indicator--5d5b1ba2-f15f-4615-b4f1-0852e945374d",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   },
   "text-01": {
    "fingerprint": "43598d99393917b92e984bea74eeb261d3ce635d017a0109396463e3e7c29ab3",
@@ -323,9 +589,9 @@
    "modified": "2026-12-29T05:32:38.327Z"
   },
   "user-03": {
-   "fingerprint": "48d0b90acc6292573dc82947b35c2f1dd5316bf9de16833c445963212c01e262",
+   "fingerprint": "0884de1e73dfbb56d25f34689262d1ce17b5f4bbb969fcc4ecc17c65374805dd",
    "id": "indicator--3e232d29-e5cd-4354-9b25-bff6e2ede47f",
-   "modified": "2026-12-29T05:32:38.327Z"
+   "modified": "2026-12-31T00:00:06.676Z"
   }
  }
 }

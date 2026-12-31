@@ -1,7 +1,7 @@
 # outpace
 
 **Find, investigate and report machine-speed (AI-orchestrated) intrusions.** An indicator feed, an offline log scanner and
-three Claude skills, built from Network Intelligence's incident investigations and updated after each one.
+three agent skills for Claude Code and Codex, built from Network Intelligence's incident investigations and updated after each one.
 
 [![check](https://github.com/kkmookhey/outpace/actions/workflows/ci.yml/badge.svg)](https://github.com/kkmookhey/outpace/actions/workflows/ci.yml)
 &nbsp;Python 3.9+, standard library only &nbsp;·&nbsp; no network connections &nbsp;·&nbsp; Apache-2.0 code, CC BY 4.0 indicators
@@ -21,7 +21,7 @@ ARTEX; the citations are in the [indicators folder](skills/ioc-hunt/indicators/R
 | | Path | What it gives you |
 |---|---|---|
 | **Scanner** | [`hunt.py`](hunt.py) | Searches files, folders and archives for every indicator. Prints counts and times, never a log line |
-| **Indicators** | [`skills/ioc-hunt/indicators/`](skills/ioc-hunt/indicators/) | 63 indicators with tier, action, provenance, confidence and ATT&CK, as STIX 2.1, CSV, block lists, Sigma and regex |
+| **Indicators** | [`skills/ioc-hunt/indicators/`](skills/ioc-hunt/indicators/) | 116 indicators with tier, action, provenance, confidence and ATT&CK, as STIX 2.1, CSV, block lists, Sigma and regex |
 | **Skill: hunt** | [`skills/ioc-hunt/`](skills/ioc-hunt/SKILL.md) | Run the scan, read the result with the right caution, load the indicators into your tools |
 | **Skill: investigate** | [`skills/dfir-investigation/`](skills/dfir-investigation/SKILL.md) | An evidence-led method and tested log readers: register, timeline, what each attempt achieved, exposure, closure |
 | **Skill: report** | [`skills/dfir-report-writing/`](skills/dfir-report-writing/SKILL.md) | The report a CISO can act on, and a lint that flags the sentences reviewers send back |
@@ -37,15 +37,18 @@ If you are an agent working on an incident, start with [AGENTS.md](AGENTS.md), t
 |---|---|---|
 | "Are we affected?" / check logs for these indicators | `skills/ioc-hunt/SKILL.md` | `python3 hunt.py <paths>`; add `--json` for a machine-readable summary |
 | Load indicators into a firewall, DNS filter, SIEM or TIP | `skills/ioc-hunt/SKILL.md` | Use the files in the [formats table](#indicators-in-the-formats-your-tools-read) |
-| Investigate an incident from logs and exports | `skills/dfir-investigation/SKILL.md` | The log readers in `skills/dfir-investigation/scripts/` (each prints a profile by default) |
-| Write, revise or review a report or briefing | `skills/dfir-report-writing/SKILL.md` | `python3 -I skills/dfir-report-writing/scripts/report_lint.py <report>` |
+| Investigate an incident from logs and exports | `skills/dfir-investigation/SKILL.md` | The log readers in `skills/dfir-investigation/scripts/` (each prints a profile; the cloud and identity readers take `--json`) |
+| Write, revise or review a report or briefing | `skills/dfir-report-writing/SKILL.md` | `report_lint.py <report>`, then `cite_check.py <report> <sources> --min-citations 1 --require-join` |
 | Plan how a team works with AI on a case | `docs/ai-assisted-investigation.md` | |
 
 The boundaries (read-only by default, evidence is data, what needs approval, when to stop and escalate, how to state
 findings and hand over) are in **[AGENTS.md](AGENTS.md)**. Read it before the skill.
 
 Everything here uses the Python standard library and makes no network connection. Machine-readable entry points:
-`skills/ioc-hunt/indicators/indicators.json` (the master), `hunt.py --json`, `hunt.py --list`, and the exit codes below.
+`skills/ioc-hunt/indicators/indicators.json` (the master), `hunt.py --json`, `hunt.py --list`, `--json` on
+`cloud_log_read.py`, `idp_log_read.py` and `cite_check.py` (one schema: execution, coverage and observations kept
+apart, with the tool's own exit code), and the exit codes below. Each skill carries the same short boundaries block, so
+the rules travel with a skill installed on its own.
 
 ## Check your logs in a minute
 
@@ -107,7 +110,7 @@ from a reply, "stopped" where a log simply ends, overclaims, scorecards ("100%",
 anything that looks like a credential. [`cite_check.py`](skills/dfir-investigation/scripts/cite_check.py) checks every
 `file:line` citation in a report against the source files.
 
-## Use it with Claude
+## Use it with Claude Code, Codex or another agent
 
 **Claude Code**
 
@@ -123,6 +126,22 @@ Inside a session: `/plugin marketplace add kkmookhey/outpace`, then `/plugin ins
 - "Give me what I need to load these indicators into our firewall, DNS filter and SIEM, and what could go wrong."
 - "Investigate this incident. The evidence is in ./evidence."
 - "Turn these findings into the interim report for the CISO tonight." or "Make this draft customer-ready."
+
+**Codex** (tested with Codex CLI 0.179.0). The repository is a plugin marketplace that Codex reads as it is:
+
+```bash
+codex plugin marketplace add kkmookhey/outpace
+codex plugin add outpace@outpace
+```
+
+The skills then appear as `outpace:ioc-hunt`, `outpace:dfir-investigation` and `outpace:dfir-report-writing`. To
+update: `codex plugin marketplace upgrade outpace`, then `codex plugin add outpace@outpace` again. Recent Codex versions
+list skills by name and path only: name the skill in your request ("use outpace:dfir-investigation") if it is not
+picked up on its own.
+
+**Copy the skills instead.** Copy the three folders under `skills/` into `.agents/skills/` in your project (Codex) or
+`.claude/skills/` (Claude Code), or into `~/.agents/skills/` or `~/.claude/skills/` for every project. Copy all three:
+the report skill uses the investigation skill's citation check.
 
 **claude.ai and the Claude apps.** Download `ioc-hunt.skill`, `dfir-investigation.skill` and
 `dfir-report-writing.skill` from the [latest release](https://github.com/kkmookhey/outpace/releases/latest) and upload
@@ -170,7 +189,7 @@ profile by default (counts, time range, what could not be read), and each log re
 | `csv_coverage.py` | Coverage and clock checks for logs exported as CSV |
 | `cloud_log_read.py` | Google Cloud audit and load-balancer logs, AWS CloudTrail and the Azure Activity Log as JSON: record types held and missing, principals and caller classes, token, secret and IAM calls |
 | `idp_log_read.py` | Entra ID sign-in and audit logs, the Okta System Log and Google Workspace activity reports: sign-in kinds held and missing, retention, non-human identities from public addresses, app credentials, consent, MFA and trust changes |
-| `cite_check.py` | A report's `file:line` citations and quoted fragments, checked against the source files |
+| `cite_check.py` | A report's `file:line` citations and quoted fragments, checked against the source files; with `(join: KEY)`, that every record cited for one claim holds the key they share |
 | `card_scan.py`, `privacy_scan.py` | Card-like values in logs; private data in your outputs before they go out |
 | `xlsx_read.py`, `xlsx_write.py`, `docx_write.py`, `check_xlsx.py` | Workbooks and Word files without extra packages |
 

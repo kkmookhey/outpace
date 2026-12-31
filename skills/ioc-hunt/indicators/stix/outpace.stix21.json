@@ -1,6 +1,6 @@
 {
  "type": "bundle",
- "id": "bundle--d6673cf3-640b-4723-bdd2-7672e53efdec",
+ "id": "bundle--02653a99-19a5-4abb-8fbb-95e3834d1772",
  "objects": [
   {
    "type": "identity",
@@ -29,9 +29,9 @@
    "id": "indicator--7941288a-68f5-4a02-b09b-fb7aec2b4478",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-30T23:58:48.938Z",
    "name": "ip-01: 2.59.152.24",
-   "description": "Orchestration relay, perimeter appliance exploitation, credential spraying. Block in and out. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-25. Where to look: firewall, proxy, VPN and remote access gateway, WAF, web server, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation, and found again in that case's evidence with this repository's scanner when this release was checked.",
+   "description": "Orchestration relay, perimeter appliance exploitation, credential spraying. Block in and out. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: firewall, proxy, VPN and remote access gateway, WAF, web server, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation, and found again in that case's evidence with this repository's scanner when this release was checked.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -79,9 +79,9 @@
    "id": "indicator--28a74235-c6fe-422d-9eb8-e1fa59f59d30",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-30T23:58:48.938Z",
    "name": "ip-02: 47.237.108.176",
-   "description": "Orchestration relay, perimeter appliance exploitation, credential spraying. Block in and out. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-25. Where to look: firewall, proxy, VPN and remote access gateway, WAF, web server, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation, and found again in that case's evidence with this repository's scanner when this release was checked.",
+   "description": "Orchestration relay, perimeter appliance exploitation, credential spraying. Block in and out. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: firewall, proxy, VPN and remote access gateway, WAF, web server, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation, and found again in that case's evidence with this repository's scanner when this release was checked.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -129,9 +129,9 @@
    "id": "indicator--63f2c420-1a41-4eca-969a-13a1b9521a86",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-30T23:58:48.938Z",
    "name": "ip-03: 47.84.141.130",
-   "description": "Orchestration relay, perimeter appliance exploitation, credential spraying. Block in and out. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-25. Where to look: firewall, proxy, VPN and remote access gateway, WAF, web server, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation, and found again in that case's evidence with this repository's scanner when this release was checked.",
+   "description": "Orchestration relay, perimeter appliance exploitation, credential spraying. Block in and out. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: firewall, proxy, VPN and remote access gateway, WAF, web server, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation, and found again in that case's evidence with this repository's scanner when this release was checked.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -179,9 +179,9 @@
    "id": "indicator--e693f34e-4e74-4657-81b3-4eb3eef8c232",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "ip-04: 137.220.145.70",
-   "description": "Code-execution delivery, scanning, Sliver HTTPS command and control (443). Block. Retro-hunt 90 days. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-25. Where to look: firewall, proxy, WAF, web server, EDR network events, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Code-execution delivery, scanning, Sliver HTTPS command and control (443). Block. Retro-hunt 90 days. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: firewall, proxy, WAF, web server, EDR network events, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -225,9 +225,9 @@
    "id": "indicator--d8c0006e-02b4-4f8e-8dc2-a0e576a16cb4",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "ip-05: 202.61.160.156",
-   "description": "Code-execution delivery, scanning, Sliver HTTPS command and control (443). Block. Retro-hunt 90 days. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-25. Where to look: firewall, proxy, WAF, web server, EDR network events, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Code-execution delivery, scanning, Sliver HTTPS command and control (443). Block. Retro-hunt 90 days. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: firewall, proxy, WAF, web server, EDR network events, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -271,9 +271,9 @@
    "id": "indicator--6c95d550-af2b-4981-abfb-9874b4f7ddbd",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "ip-06: 149.33.30.27",
-   "description": "Code-execution delivery, scanning, Sliver HTTPS command and control (443). Block. Retro-hunt 90 days. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-25. Where to look: firewall, proxy, WAF, web server, EDR network events, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Code-execution delivery, scanning, Sliver HTTPS command and control (443). Block. Retro-hunt 90 days. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: firewall, proxy, WAF, web server, EDR network events, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -317,9 +317,9 @@
    "id": "indicator--f2aa8a31-512d-4feb-9110-721a6ea4f227",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "ip-07: 147.124.217.250",
-   "description": "Code-execution delivery, scanning, Sliver HTTPS command and control (443). Block. Retro-hunt 90 days. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-25. Where to look: firewall, proxy, WAF, web server, EDR network events, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Code-execution delivery, scanning, Sliver HTTPS command and control (443). Block. Retro-hunt 90 days. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: firewall, proxy, WAF, web server, EDR network events, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -363,9 +363,9 @@
    "id": "indicator--07ee451a-40bf-482c-965e-0d34ad0fdfbd",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-30T23:58:48.938Z",
    "name": "ip-08: 27.102.101.80",
-   "description": "Second-wave callback relay (HTTP, 443, DNS); command endpoint :8446 /api/v1/status. Block all ports, including UDP/53. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-25. Where to look: firewall, proxy, DNS resolver, EDR network events, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation, and found again in that case's evidence with this repository's scanner when this release was checked.",
+   "description": "Second-wave callback relay (HTTP, 443, DNS); command endpoint :8446 /api/v1/status. Block all ports, including UDP/53. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: firewall, proxy, DNS resolver, EDR network events, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation, and found again in that case's evidence with this repository's scanner when this release was checked.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -409,9 +409,9 @@
    "id": "indicator--9ed7d1d7-a14d-4ab3-9c33-b1a655920a41",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-30T23:58:48.938Z",
    "name": "ip-09: 108.160.184.17",
-   "description": "Second-wave callback relay (HTTP, 443, DNS); command endpoint :8446 /api/v1/status. Block all ports, including UDP/53. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-25. Where to look: firewall, proxy, DNS resolver, EDR network events, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation, and found again in that case's evidence with this repository's scanner when this release was checked.",
+   "description": "Second-wave callback relay (HTTP, 443, DNS); command endpoint :8446 /api/v1/status. Block all ports, including UDP/53. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: firewall, proxy, DNS resolver, EDR network events, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation, and found again in that case's evidence with this repository's scanner when this release was checked.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -455,9 +455,9 @@
    "id": "indicator--e998989d-cd71-4c2d-b5ea-a4e981ea61a7",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-30T23:58:48.938Z",
    "name": "ip-10: 199.19.95.66",
-   "description": "XOR payload stager on port 8099. Block all ports. Check who holds the address now before blocking it; review after 2027-06-25. Reported as listed in FBI FLASH-20261113-001, as checked on 2026-12-25. Where to look: firewall, proxy, EDR network events, command-line logs, netflow. Confidence high. Provenance: Seen by Network Intelligence in an investigation, and found again in that case's evidence with this repository's scanner when this release was checked.",
+   "description": "XOR payload stager on port 8099. Block all ports. Check who holds the address now before blocking it; review after 2027-06-25. Reported as listed in FBI FLASH-20261113-001, as checked on 2026-12-30. Where to look: firewall, proxy, EDR network events, command-line logs, netflow. Confidence high. Provenance: Seen by Network Intelligence in an investigation, and found again in that case's evidence with this repository's scanner when this release was checked.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -500,9 +500,9 @@
    "id": "indicator--832e3f4b-f044-476e-96ad-9e7e1f6506ac",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-30T23:58:48.938Z",
    "name": "ip-11: 45.190.160.209",
-   "description": "Unicode WAF-bypass scanning; re-entry against sibling endpoints after isolation. Block at WAF and firewall. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-25. Where to look: WAF, load balancer, web server, API gateway, firewall. Confidence medium. Provenance: Seen by Network Intelligence in an investigation, and found again in that case's evidence with this repository's scanner when this release was checked.",
+   "description": "Unicode WAF-bypass scanning; re-entry against sibling endpoints after isolation. Block at WAF and firewall. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: WAF, load balancer, web server, API gateway, firewall. Confidence medium. Provenance: Seen by Network Intelligence in an investigation, and found again in that case's evidence with this repository's scanner when this release was checked.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -546,9 +546,9 @@
    "id": "indicator--7f409564-bc69-440a-9f14-b15105872429",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "ip-12: 38.137.41.209",
-   "description": "Unicode WAF-bypass scanning; re-entry against sibling endpoints after isolation. Block at WAF and firewall. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-25. Where to look: WAF, load balancer, web server, API gateway, firewall. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Unicode WAF-bypass scanning; re-entry against sibling endpoints after isolation. Block at WAF and firewall. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: WAF, load balancer, web server, API gateway, firewall. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -592,9 +592,9 @@
    "id": "indicator--864d79b9-55cc-42d6-93d2-8c8d17354ced",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "ip-13: 38.183.55.97",
-   "description": "Unicode WAF-bypass scanning; re-entry against sibling endpoints after isolation. Block at WAF and firewall. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-25. Where to look: WAF, load balancer, web server, API gateway, firewall. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Unicode WAF-bypass scanning; re-entry against sibling endpoints after isolation. Block at WAF and firewall. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: WAF, load balancer, web server, API gateway, firewall. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -638,9 +638,9 @@
    "id": "indicator--667378cc-047f-4f54-ae31-67afa5cf2bc0",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "ip-14: 103.168.215.101",
-   "description": "Unicode WAF-bypass scanning; re-entry against sibling endpoints after isolation. Block at WAF and firewall. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-25. Where to look: WAF, load balancer, web server, API gateway, firewall. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Unicode WAF-bypass scanning; re-entry against sibling endpoints after isolation. Block at WAF and firewall. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: WAF, load balancer, web server, API gateway, firewall. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -684,9 +684,9 @@
    "id": "indicator--4187616c-63f3-40bb-b638-648b86e3deae",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "ip-15: 103.189.182.37",
-   "description": "Unicode WAF-bypass scanning; re-entry against sibling endpoints after isolation. Block at WAF and firewall. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-25. Where to look: WAF, load balancer, web server, API gateway, firewall. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Unicode WAF-bypass scanning; re-entry against sibling endpoints after isolation. Block at WAF and firewall. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: WAF, load balancer, web server, API gateway, firewall. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -730,9 +730,9 @@
    "id": "indicator--df10cbe7-5206-4047-9887-aaeb77de4423",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "ip-16: 103.212.156.90",
-   "description": "Unicode WAF-bypass scanning; re-entry against sibling endpoints after isolation. Block at WAF and firewall. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-25. Where to look: WAF, load balancer, web server, API gateway, firewall. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Unicode WAF-bypass scanning; re-entry against sibling endpoints after isolation. Block at WAF and firewall. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: WAF, load balancer, web server, API gateway, firewall. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -776,9 +776,9 @@
    "id": "indicator--54626ec0-5fd8-4118-ba49-8846b38a1a7e",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "ip-17: 43.248.236.13",
-   "description": "Unicode WAF-bypass scanning; re-entry against sibling endpoints after isolation. Block at WAF and firewall. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-25. Where to look: WAF, load balancer, web server, API gateway, firewall. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Unicode WAF-bypass scanning; re-entry against sibling endpoints after isolation. Block at WAF and firewall. Check who holds the address now before blocking it; review after 2027-06-25. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: WAF, load balancer, web server, API gateway, firewall. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -810,6 +810,1795 @@
      "source_name": "mitre-attack",
      "external_id": "T1027",
      "url": "https://attack.mitre.org/techniques/T1027/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--0e229fde-bf91-4204-a883-e97c99f53de2",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-18: 20.235.56.94",
+   "description": "Cloud host that sent campaign labels and probes to the web tier and pulled data back. Block. Retro-hunt 90 days. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: firewall, proxy, WAF, web server, EDR network events, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '20.235.56.94']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:primary",
+    "action:block",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 50,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1105",
+     "url": "https://attack.mitre.org/techniques/T1105/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1071.001",
+     "url": "https://attack.mitre.org/techniques/T1071/001/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--0cad61c5-d725-494d-8c9e-f63dd8e7511c",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-19: 45.197.2.178",
+   "description": "Command address the operator settled on after rotating proxies: cloud API calls and sign-ins with stolen keys and tokens. Block all ports, including UDP/53. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Where to look: firewall, proxy, DNS resolver, EDR network events, netflow. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '45.197.2.178']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:primary",
+    "action:block",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 50,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1071.001",
+     "url": "https://attack.mitre.org/techniques/T1071/001/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1071.004",
+     "url": "https://attack.mitre.org/techniques/T1071/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--37708a6e-8767-44fe-93ff-1dceb7103993",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-20: 37.120.210.70",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '37.120.210.70']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--0ce54bec-0282-415c-9f98-f660cdfbc05a",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-21: 37.120.210.73",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '37.120.210.73']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--6e51a581-c806-46bd-9700-ba51bd8e2d3c",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-22: 37.120.210.75",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '37.120.210.75']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--c15ffc03-3652-44cb-b138-ab440565feb6",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-23: 37.120.210.76",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '37.120.210.76']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--3aba9285-e9c3-4f41-9a6e-469f46758d34",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-24: 37.120.210.151",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '37.120.210.151']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--99d242a9-f602-411c-9443-2a79ee6a6068",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-25: 37.120.210.154",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '37.120.210.154']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b34d27c2-aaa5-45ae-9e5e-55d7adcedfc6",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-26: 37.120.210.157",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '37.120.210.157']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--e1face75-bb9f-455d-9d2a-989fcd24ce96",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-27: 37.120.210.158",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '37.120.210.158']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--a07f9562-990f-4eb3-82c3-763090d217a5",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-28: 149.88.98.73",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '149.88.98.73']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--67d56b10-0534-43f9-ba9f-dc2ebc85c612",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-29: 149.88.98.75",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '149.88.98.75']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--682961fa-df77-43e1-a16f-cf179fbbf942",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-30: 156.146.56.117",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '156.146.56.117']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d8d4d937-77bd-4c2f-9297-48f5020a12b9",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-31: 82.102.25.214",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '82.102.25.214']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--5b44432e-7edc-4c17-b790-abd061567d09",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-32: 194.5.48.114",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '194.5.48.114']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--c1553f70-4a74-4fde-9d20-ae3070fca0b0",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-33: 194.5.48.215",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '194.5.48.215']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b3083bef-39f4-4447-8662-484ac64e6b4b",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-34: 154.47.28.136",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '154.47.28.136']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--9c40b4dc-f42e-4f21-95dc-0f16dc6a97ca",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-35: 37.19.205.170",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '37.19.205.170']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--10847a22-b465-4cdd-b7ec-740546761832",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-36: 37.19.205.178",
+   "description": "Commercial VPN exit the operator used against an exposed appliance and cloud APIs. Honest users share it. Alert and review; do not block outright: the exit carries other people's traffic. Use it to pick out the operator's sessions in your own logs. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: firewall, WAF, web server logs, cloud audit logs, identity provider sign-in logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '37.19.205.178']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--4f3766f8-ecd0-47fc-a80f-3d1f3d95ada9",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-37: 95.135.221.21",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '95.135.221.21']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--6f583751-48ff-4026-af27-6b0674a68293",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-38: 92.112.20.207",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '92.112.20.207']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--00396253-ccb6-459a-83d8-e3efca0394c4",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-39: 72.9.161.180",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '72.9.161.180']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--dc41dd28-49fc-44e5-abc1-3d3c97f3ebfd",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-40: 78.143.236.148",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '78.143.236.148']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b0c8372d-20e7-430b-b086-96f56275e90f",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-41: 78.143.238.7",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '78.143.238.7']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--4f678641-da77-4273-a61f-5c246ab7cedb",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-42: 37.34.89.194",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '37.34.89.194']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--f28fc735-bf76-4f57-83cf-f53994e01bee",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-43: 61.18.186.135",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '61.18.186.135']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--9abf18db-7f64-443a-b458-5a9e28377929",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-44: 188.220.100.26",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '188.220.100.26']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--dbf3c816-d4c9-4a3b-8fc7-3eebedc083a4",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-45: 188.220.100.215",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '188.220.100.215']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--f78e0e98-3e89-40fb-bf93-215139a0bba5",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-46: 188.220.108.34",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '188.220.108.34']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--87215be5-0bc0-4d16-9226-2dc2b2dda475",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-47: 188.220.108.230",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '188.220.108.230']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ce5d98f5-3e11-43cb-893b-308bfb067204",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-48: 188.220.89.56",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '188.220.89.56']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--014ae64c-a796-4e7b-af95-18377ac2391f",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-49: 108.165.18.110",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '108.165.18.110']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--fa9fc110-cba9-4348-a162-0949cbb87bb3",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-50: 108.165.24.77",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '108.165.24.77']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--0a412d2e-36ec-46b0-80f0-8f5e18866a10",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-51: 95.134.221.28",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '95.134.221.28']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--051cb164-c096-4e87-a0a2-0d7c5ca5eaf8",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-52: 84.55.1.17",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '84.55.1.17']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--08c6bda3-8bc7-47a8-81c5-c88bcdfd4dd8",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-53: 198.3.124.83",
+   "description": "Exit from a rotating residential proxy pool used with stolen cloud keys and tokens. The address is someone's home connection. Alert and review. Block only with a time limit: the address will next carry an honest user. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: cloud audit logs, identity provider sign-in logs, firewall, WAF. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '198.3.124.83']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "command-and-control"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1090.003",
+     "url": "https://attack.mitre.org/techniques/T1090/003/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1078.004",
+     "url": "https://attack.mitre.org/techniques/T1078/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--f36e03d8-4a0b-4946-afa9-e049174eeda7",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-54: 103.72.101.61",
+   "description": "Address that probed or uploaded alongside the campaign's traffic. Its owner is not known. Alert and read the requests. Do not block on this alone. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: web server logs, WAF, firewall. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '103.72.101.61']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "reconnaissance"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1595",
+     "url": "https://attack.mitre.org/techniques/T1595/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1190",
+     "url": "https://attack.mitre.org/techniques/T1190/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--a6c1b96e-e748-4ec8-8c56-9e7b19a408a5",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-55: 122.167.104.135",
+   "description": "Address that probed or uploaded alongside the campaign's traffic. Its owner is not known. Alert and read the requests. Do not block on this alone. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: web server logs, WAF, firewall. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '122.167.104.135']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "reconnaissance"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1595",
+     "url": "https://attack.mitre.org/techniques/T1595/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1190",
+     "url": "https://attack.mitre.org/techniques/T1190/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--dc4099a8-4ed0-42a8-a8c0-aa247ab57b5e",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "ip-56: 203.192.213.20",
+   "description": "Address that probed or uploaded alongside the campaign's traffic. Its owner is not known. Alert and read the requests. Do not block on this alone. Check who holds the address now before blocking it; review after 2027-06-28. Not in the FBI FLASH or announcement on this activity, as checked on 2026-12-30. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: web server logs, WAF, firewall. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '203.192.213.20']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "valid_until": "2027-06-28T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:alert",
+    "type:ipv4",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "reconnaissance"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1595",
+     "url": "https://attack.mitre.org/techniques/T1595/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1190",
+     "url": "https://attack.mitre.org/techniques/T1190/"
     }
    ],
    "object_marking_refs": [
@@ -867,9 +2656,9 @@
    "id": "indicator--9f22db88-ff5b-4c7b-b7b5-14877dfb8196",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "dom-02: *.seuiyght.top",
-   "description": "CDN-fronted HTTPS command and control. Sinkhole; block by SNI. Do not block the CDN's addresses. The zone and every name under it. A hit on c2.seuiyght.top is counted under dom-01 only. Where to look: DNS resolver, proxy, TLS inspection and SNI logs, EDR network events. Confidence high. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "CDN-fronted HTTPS command and control. Sinkhole; block by SNI. Do not block the CDN's addresses. The zone and every name under it. A hit on c2.seuiyght.top is counted under dom-01 only. Where to look: DNS resolver, proxy, TLS inspection and SNI logs, EDR network events. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -966,9 +2755,9 @@
    "id": "indicator--df83557d-6f3c-40c4-87d1-05430c16bc1d",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "svc-02: *.trycloudflare.com",
-   "description": "Out-of-band execution checks and tunnels. A shared service, not attacker-owned. Alert on any hit and review it: these services have honest users. Block from server networks only after checking that nothing legitimate depends on the service, and with the owner's approval. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: DNS resolver, proxy, EDR network events, command-line logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Out-of-band execution checks and tunnels. A shared service, not attacker-owned. Alert on any hit and review it: these services have honest users. Block from server networks only after checking that nothing legitimate depends on the service, and with the owner's approval. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: DNS resolver, proxy, EDR network events, command-line logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "anomalous-activity"
    ],
@@ -1114,9 +2903,9 @@
    "id": "indicator--5d5b1ba2-f15f-4615-b4f1-0852e945374d",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "svc-05: api.telegram.org",
-   "description": "Telegram bot callbacks (TelegramBot). A shared service. Alert on any hit and review it: the service has honest users. Block from server networks only after checking that nothing legitimate depends on it, and with the owner's approval. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: DNS resolver, proxy, EDR network events, command-line logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Telegram bot callbacks (TelegramBot). A shared service. Alert on any hit and review it: the service has honest users. Block from server networks only after checking that nothing legitimate depends on it, and with the owner's approval. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: DNS resolver, proxy, EDR network events, command-line logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "anomalous-activity"
    ],
@@ -1158,9 +2947,9 @@
    "id": "indicator--d23573f3-e3c7-4525-8143-e3ec920332c0",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "sha-01: c8c7f1362ea409594eb8586845aee91212e4b01a26852c295ce54fc3fc198521",
-   "description": "Sliver encrypted stager payload (p.bin). Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Sliver encrypted stager payload (p.bin). Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -1203,9 +2992,9 @@
    "id": "indicator--44ba5045-c43a-4c46-b64f-23b411037fc2",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "sha-02: 88815324cf6d28a7ef68a57810439ca84b82f41a391cd5a8e1ad9cdc564e5876",
-   "description": "Custom direct-syscall PE loader (zqldr.exe). Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Custom direct-syscall PE loader (zqldr.exe). Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -1247,9 +3036,9 @@
    "id": "indicator--94f45423-700c-4cdb-8684-5de3bff66524",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "sha-03: a32ec35848f4895dcfa94a6ea66ef61869b1731db4cfda9b51afe8b87ae320bc",
-   "description": "C# DLL that deletes Windows Filtering Platform filters. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "C# DLL that deletes Windows Filtering Platform filters. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -1287,9 +3076,9 @@
    "id": "indicator--1132dc00-8397-46be-9c8e-707e486b264b",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "sha-04: 53c0a2cfa7728084a1715f655e7dff795266bde662170c0f17cdbf1a77a2f66f",
-   "description": "MSBuild inline-task shellcode runner DLL. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "MSBuild inline-task shellcode runner DLL. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -1331,9 +3120,9 @@
    "id": "indicator--094592ed-b59a-4272-a562-fd90a28aa1aa",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "sha-05: 9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28",
-   "description": "GodPotato-NET4.exe privilege escalation. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. A public tool used by many operators. A hit is serious, but does not by itself tie the activity to this campaign. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "GodPotato-NET4.exe privilege escalation. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. A public tool used by many operators. A hit is serious, but does not by itself tie the activity to this campaign. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -1371,9 +3160,9 @@
    "id": "indicator--fb556c10-bf70-46f2-a46e-e5cf792e496f",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "sha-06: 8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d",
-   "description": "PrintSpoofer64.exe named-pipe impersonation. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. A public tool used by many operators. A hit is serious, but does not by itself tie the activity to this campaign. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "PrintSpoofer64.exe named-pipe impersonation. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. A public tool used by many operators. A hit is serious, but does not by itself tie the activity to this campaign. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -1408,12 +3197,488 @@
   {
    "type": "indicator",
    "spec_version": "2.1",
+   "id": "indicator--ca0343ab-c1c5-4336-befa-6fa2682dbe04",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "sha-07: 1718d84e1670625b527bce31f227e78386dcf2544b741db19729584cc349005c",
+   "description": "MSBuild inline-task loader DLL (P/Invoke), written as C:\\Windows\\Temp\\<8 characters>\\<the same 8>.dll. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '1718d84e1670625b527bce31f227e78386dcf2544b741db19729584cc349005c']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "labels": [
+    "tier:primary",
+    "action:block",
+    "type:sha256",
+    "provenance:ni-reported"
+   ],
+   "confidence": 85,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "defense-evasion"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1127.001",
+     "url": "https://attack.mitre.org/techniques/T1127/001/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--2ed10ce7-74d6-4978-af43-b8a15e67c034",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "sha-08: 1b3d4fd11445adbc859072cee5e9081dc9b4e35e005727595ee40affbfef4ad3",
+   "description": "MSBuild inline-task loader DLL (P/Invoke), written as C:\\Windows\\Temp\\<8 characters>\\<the same 8>.dll. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '1b3d4fd11445adbc859072cee5e9081dc9b4e35e005727595ee40affbfef4ad3']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "labels": [
+    "tier:primary",
+    "action:block",
+    "type:sha256",
+    "provenance:ni-reported"
+   ],
+   "confidence": 85,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "defense-evasion"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1127.001",
+     "url": "https://attack.mitre.org/techniques/T1127/001/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b74d0f8c-ac79-413f-a042-dee1e62a4cf2",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "sha-09: d7721efff9dfcb165ac1c7a3861fc0344fe64132ffdf9e88a4a576e0b5175b5d",
+   "description": "MSBuild inline-task loader DLL (P/Invoke), written as C:\\Windows\\Temp\\<8 characters>\\<the same 8>.dll. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'd7721efff9dfcb165ac1c7a3861fc0344fe64132ffdf9e88a4a576e0b5175b5d']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "labels": [
+    "tier:primary",
+    "action:block",
+    "type:sha256",
+    "provenance:ni-reported"
+   ],
+   "confidence": 85,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "defense-evasion"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1127.001",
+     "url": "https://attack.mitre.org/techniques/T1127/001/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--efbdaa2e-16b8-4b72-ab6f-a1f5f148d580",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "sha-10: 12d2f88637dc621d68b3883faec46bce29b0231f9de5236e1005d44e3415c7ca",
+   "description": "MSBuild inline-task loader DLL (P/Invoke), written as C:\\Windows\\Temp\\<8 characters>\\<the same 8>.dll. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '12d2f88637dc621d68b3883faec46bce29b0231f9de5236e1005d44e3415c7ca']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "labels": [
+    "tier:primary",
+    "action:block",
+    "type:sha256",
+    "provenance:ni-reported"
+   ],
+   "confidence": 85,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "defense-evasion"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1127.001",
+     "url": "https://attack.mitre.org/techniques/T1127/001/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--08572d4a-94c1-4f9c-9400-dc415c9131c4",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "sha-11: ca41c701878019f0d7fd6e64fd25de6e87c23d18ba670c7ca67510d85a1326ca",
+   "description": "MSBuild inline-task loader DLL (P/Invoke), written as C:\\Windows\\Temp\\<8 characters>\\<the same 8>.dll. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'ca41c701878019f0d7fd6e64fd25de6e87c23d18ba670c7ca67510d85a1326ca']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "labels": [
+    "tier:primary",
+    "action:block",
+    "type:sha256",
+    "provenance:ni-reported"
+   ],
+   "confidence": 85,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "defense-evasion"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1127.001",
+     "url": "https://attack.mitre.org/techniques/T1127/001/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--eea5f759-b599-41ec-bbfb-3ad976e8a18b",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "sha-12: 6e4604217a1e58a9678d7d6568bd165bd3f5426fef6319d10b08b50b32fc29cb",
+   "description": "MSBuild inline-task loader DLL (P/Invoke), written as C:\\Windows\\Temp\\<8 characters>\\<the same 8>.dll. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '6e4604217a1e58a9678d7d6568bd165bd3f5426fef6319d10b08b50b32fc29cb']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "labels": [
+    "tier:primary",
+    "action:block",
+    "type:sha256",
+    "provenance:ni-reported"
+   ],
+   "confidence": 85,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "defense-evasion"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1127.001",
+     "url": "https://attack.mitre.org/techniques/T1127/001/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--8cf38c06-45bf-4c1d-8ccb-5e33d1252255",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "sha-13: e41841807cc372263e2cba00dc36b8c85c852dc9ef52f3197c005d2eb0b4613a",
+   "description": "MSBuild inline-task loader DLL (P/Invoke), written as C:\\Windows\\Temp\\<8 characters>\\<the same 8>.dll. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'e41841807cc372263e2cba00dc36b8c85c852dc9ef52f3197c005d2eb0b4613a']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "labels": [
+    "tier:primary",
+    "action:block",
+    "type:sha256",
+    "provenance:ni-reported"
+   ],
+   "confidence": 85,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "defense-evasion"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1127.001",
+     "url": "https://attack.mitre.org/techniques/T1127/001/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--4cb0def6-b0f3-4fed-84e4-ec46da04feb4",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "sha-14: 57e3231c57b6dc8d32b05472b747a8fd9c462344cd6d138a68fbe6ec1d9693f0",
+   "description": "MSBuild inline-task loader DLL (P/Invoke), written as C:\\Windows\\Temp\\<8 characters>\\<the same 8>.dll. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '57e3231c57b6dc8d32b05472b747a8fd9c462344cd6d138a68fbe6ec1d9693f0']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "labels": [
+    "tier:primary",
+    "action:block",
+    "type:sha256",
+    "provenance:ni-reported"
+   ],
+   "confidence": 85,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "defense-evasion"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1127.001",
+     "url": "https://attack.mitre.org/techniques/T1127/001/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--77c222be-b0eb-4211-ba81-d65eca346de6",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "sha-15: 8816fc9f5ec558360d884ab4805d718fefcc39e5a801f3bb9130060de7dcd8b3",
+   "description": "MSBuild inline-task loader DLL (P/Invoke), written as C:\\Windows\\Temp\\<8 characters>\\<the same 8>.dll. Alert and block by hash. Search EDR, antivirus and file-integrity records, and files collected from hosts. Where to look: EDR, antivirus, file integrity monitoring, process and image-load logs that record hashes, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '8816fc9f5ec558360d884ab4805d718fefcc39e5a801f3bb9130060de7dcd8b3']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "labels": [
+    "tier:primary",
+    "action:block",
+    "type:sha256",
+    "provenance:ni-reported"
+   ],
+   "confidence": 85,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "defense-evasion"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1127.001",
+     "url": "https://attack.mitre.org/techniques/T1127/001/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--6d359760-7ad5-483c-8e3d-b8e30e7790c7",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "sha-16: 80fe4281339cbd24b2f7f30a302a472f3fb1dfd628ba062addd5f6daa533b9a7",
+   "description": "Inline C# web shell (.aspx). Search web roots and upload directories, web server logs and file-creation records. One shell means look for its sibling. Probably rebuilt for each target: hunt for the behaviour as well as the hash. Where to look: web server logs, WAF, file-creation events, web roots and upload directories. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = '80fe4281339cbd24b2f7f30a302a472f3fb1dfd628ba062addd5f6daa533b9a7']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "labels": [
+    "tier:primary",
+    "action:hunt",
+    "type:sha256",
+    "provenance:ni-reported"
+   ],
+   "confidence": 50,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "persistence"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1505.003",
+     "url": "https://attack.mitre.org/techniques/T1505/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--41b07f26-8c67-4653-b66a-161ad4fa91ec",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "sha-17: f6e88eecfcb68a4fdcdd247aaf1b7fe25feab47781a6591ce6b712f5a20f192a",
+   "description": "Inline C# web shell (.aspx). Search web roots and upload directories, web server logs and file-creation records. One shell means look for its sibling. Probably rebuilt for each target: hunt for the behaviour as well as the hash. Where to look: web server logs, WAF, file-creation events, web roots and upload directories. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'f6e88eecfcb68a4fdcdd247aaf1b7fe25feab47781a6591ce6b712f5a20f192a']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "labels": [
+    "tier:primary",
+    "action:hunt",
+    "type:sha256",
+    "provenance:ni-reported"
+   ],
+   "confidence": 50,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "persistence"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1505.003",
+     "url": "https://attack.mitre.org/techniques/T1505/003/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
    "id": "indicator--b133fdb0-cf98-44df-b42d-7fc348649c6e",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "file-01: artx<digits>.aspx",
-   "description": "First web shell, with a framework-style name. Search web roots and upload directories, web server logs and file-creation records. One shell means look for its sibling. Where to look: web server logs, WAF, file-creation events, web roots and upload directories. Confidence high. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "First web shell, with a framework-style name. Search web roots and upload directories, web server logs and file-creation records. One shell means look for its sibling. Where to look: web server logs, WAF, file-creation events, web roots and upload directories. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -1451,9 +3716,9 @@
    "id": "indicator--4532df1b-21a0-484b-9717-2d6b07e83019",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "file-02: zz*.jsp",
-   "description": "First web shell, with a framework-style name. Search web roots and upload directories, web server logs and file-creation records. One shell means look for its sibling. Where to look: web server logs, WAF, file-creation events, web roots and upload directories. Confidence high. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "First web shell, with a framework-style name. Search web roots and upload directories, web server logs and file-creation records. One shell means look for its sibling. Where to look: web server logs, WAF, file-creation events, web roots and upload directories. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -1491,9 +3756,9 @@
    "id": "indicator--f61ce3bd-7146-4879-b937-ae3c4ad037b9",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "file-03: zroot.aspx",
-   "description": "Second, minimal web shell with a bland name, written to a sibling directory. Search web roots and upload directories, web server logs and file-creation records. One shell means look for its sibling. Where to look: web server logs, WAF, file-creation events, web roots and upload directories. Confidence high. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Second, minimal web shell with a bland name, written to a sibling directory. Search web roots and upload directories, web server logs and file-creation records. One shell means look for its sibling. Where to look: web server logs, WAF, file-creation events, web roots and upload directories. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -1531,9 +3796,9 @@
    "id": "indicator--3a4cb9c1-501e-426d-8077-677ee15f1414",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "file-04: zmd.aspx",
-   "description": "Second, minimal web shell with a bland name, written to a sibling directory. Search web roots and upload directories, web server logs and file-creation records. One shell means look for its sibling. Where to look: web server logs, WAF, file-creation events, web roots and upload directories. Confidence high. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Second, minimal web shell with a bland name, written to a sibling directory. Search web roots and upload directories, web server logs and file-creation records. One shell means look for its sibling. Where to look: web server logs, WAF, file-creation events, web roots and upload directories. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -1571,9 +3836,9 @@
    "id": "indicator--ecb84d16-afd4-48ba-ab51-ff7d9cbbdfc4",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "file-05: zz_hook.pth",
-   "description": "Python start-up hook in site-packages or dist-packages: an import line that launches the command poller whenever Python starts. Search Linux hosts and running containers. Rebuild from a trusted image: cleaning in place leaves siblings behind. Where to look: Linux hosts and containers, file-creation events, command-line logs, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Python start-up hook in site-packages or dist-packages: an import line that launches the command poller whenever Python starts. Search Linux hosts and running containers. Rebuild from a trusted image: cleaning in place leaves siblings behind. Where to look: Linux hosts and containers, file-creation events, command-line logs, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -1611,9 +3876,9 @@
    "id": "indicator--854ab03f-987a-4367-8e1e-f048a2b1c301",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "file-06: .qrunner.sh",
-   "description": "Shell loop that polls a temp folder for commands about once a second. No beacon, no cron entry, no outbound traffic. Search Linux hosts and running containers. Rebuild from a trusted image: cleaning in place leaves siblings behind. Where to look: Linux hosts and containers, file-creation events, command-line logs, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Shell loop that polls a temp folder for commands about once a second. No beacon, no cron entry, no outbound traffic. Search Linux hosts and running containers. Rebuild from a trusted image: cleaning in place leaves siblings behind. Where to look: Linux hosts and containers, file-creation events, command-line logs, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -1660,9 +3925,9 @@
    "id": "indicator--dcca2d76-82b8-4d5b-943b-ff11ea08f515",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "file-07: /tmp/qcmd-*",
-   "description": "Command files read by the poller. Commands arrive through a web upload or traversal flaw. Search Linux hosts and running containers. Rebuild from a trusted image: cleaning in place leaves siblings behind. Where to look: Linux hosts and containers, file-creation events, command-line logs, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Command files read by the poller. Commands arrive through a web upload or traversal flaw. Search Linux hosts and running containers. Rebuild from a trusted image: cleaning in place leaves siblings behind. Where to look: Linux hosts and containers, file-creation events, command-line logs, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -1727,9 +3992,9 @@
    "id": "indicator--bd12ad21-971e-4ea0-a733-a2230fc0c58f",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "file-09: p.bin",
-   "description": "File name of the Sliver encrypted stager payload. A short, generic name: confirm with the hash (sha-01) before treating a hit as the payload. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: proxy, command-line logs, file-creation events, files collected from a host. Confidence low. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "File name of the Sliver encrypted stager payload. A short, generic name: confirm with the hash (sha-01) before treating a hit as the payload. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: proxy, command-line logs, file-creation events, files collected from a host. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "anomalous-activity"
    ],
@@ -1767,9 +4032,9 @@
    "id": "indicator--dd1b00e4-6fa4-4e3a-85df-2d143fef5cc5",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "file-10: zqldr.exe",
-   "description": "File name of the custom direct-syscall PE loader. Search process, file-creation and command-line records. Confirm with the hash (sha-02). Where to look: EDR, process creation logs, file-creation events, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "File name of the custom direct-syscall PE loader. Search process, file-creation and command-line records. Confirm with the hash (sha-02). Where to look: EDR, process creation logs, file-creation events, files collected from a host. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -1811,9 +4076,9 @@
    "id": "indicator--54c945e7-3ff7-46f9-8e4f-a937d3baa8a5",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "db-01: dbo.artx<digits>_ps",
-   "description": "Database object created by the tooling. List tables, procedures, triggers and jobs on every primary and replica and compare with a known-good baseline. The pattern is a regular expression to apply to log text; no STIX observable fits it. Where to look: database catalog, database audit and trace logs, SQL text in application and WAF logs. Confidence high. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Database object created by the tooling. List tables, procedures, triggers and jobs on every primary and replica and compare with a known-good baseline. The pattern is a regular expression to apply to log text; no STIX observable fits it. Where to look: database catalog, database audit and trace logs, SQL text in application and WAF logs. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -1859,9 +4124,9 @@
    "id": "indicator--11749dff-9cc1-4efc-a988-54ce3f5aa6ef",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "db-02: zz*",
-   "description": "Database objects whose names begin with zz. List tables, procedures, triggers and jobs on every primary and replica and compare with a known-good baseline. The pattern is a regular expression to apply to log text; no STIX observable fits it. Where to look: database catalog, database audit and trace logs, SQL text in application and WAF logs. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Database objects whose names begin with zz. List tables, procedures, triggers and jobs on every primary and replica and compare with a known-good baseline. The pattern is a regular expression to apply to log text; no STIX observable fits it. Where to look: database catalog, database audit and trace logs, SQL text in application and WAF logs. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -2074,9 +4339,9 @@
    "id": "indicator--3e232d29-e5cd-4354-9b25-bff6e2ede47f",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "user-03: zzq<alphanumeric>",
-   "description": "Throwaway account name created by the tooling. Search login, registration and lockout records. Made-up user names test the lockout threshold before real identifiers are sprayed just under it. Three letters and a short tail: expect chance matches inside encoded data. Read the standalone count. Where to look: identity and login logs, application logs, API gateway, WAF, web server logs. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Throwaway account name created by the tooling. Search login, registration and lockout records. Made-up user names test the lockout threshold before real identifiers are sprayed just under it. Three letters and a short tail: expect chance matches inside encoded data. Read the standalone count. Where to look: identity and login logs, application logs, API gateway, WAF, web server logs. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -2114,9 +4379,9 @@
    "id": "indicator--0c3c6a54-4fa6-4451-acc6-66bc8f9455a1",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "mail-01: csai.*@example.invalid",
-   "description": "Made-up e-mail address used in registrations and forms. Search login, registration and lockout records. Made-up user names test the lockout threshold before real identifiers are sprayed just under it. The domain is the reserved example.invalid, as the source gives it. The tooling has used that reserved domain for made-up addresses in an investigation, though not with this local part. Where to look: identity and login logs, application logs, API gateway, WAF, web server logs. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Made-up e-mail address used in registrations and forms. Search login, registration and lockout records. Made-up user names test the lockout threshold before real identifiers are sprayed just under it. The domain is the reserved example.invalid, as the source gives it. The tooling has used that reserved domain for made-up addresses in an investigation, though not with this local part. Where to look: identity and login logs, application logs, API gateway, WAF, web server logs. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -2194,9 +4459,9 @@
    "id": "indicator--ab03c5b2-9c03-49bf-aecf-bc6feb511cf1",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "mail-03: *@guerrillamailblock.com",
-   "description": "Disposable mailbox used in registrations and forms. The mail service is open to anyone. Review registrations and form submissions that use it. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: identity and registration logs, application logs, ticketing and form data, mail gateway. Confidence low. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Disposable mailbox used in registrations and forms. The mail service is open to anyone. Review registrations and form submissions that use it. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: identity and registration logs, application logs, ticketing and form data, mail gateway. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "anomalous-activity"
    ],
@@ -2369,9 +4634,9 @@
    "id": "indicator--634c6e60-8573-4d86-ba4c-3cb090c7c8e9",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "str-01: FwpmFilterDeleteById0",
-   "description": "Windows Filtering Platform call used by a compiled helper to delete filters and strip host isolation. Firewall, VPN and EDR software call it too: what matters is an unexpected caller. After containment, verify that host isolation is still enforced. The pattern is a regular expression to apply to log text; no STIX observable fits it. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: EDR API telemetry, strings of unknown DLLs, script and command-line logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Windows Filtering Platform call used by a compiled helper to delete filters and strip host isolation. Firewall, VPN and EDR software call it too: what matters is an unexpected caller. After containment, verify that host isolation is still enforced. The pattern is a regular expression to apply to log text; no STIX observable fits it. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: EDR API telemetry, strings of unknown DLLs, script and command-line logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "anomalous-activity"
    ],
@@ -2408,9 +4673,9 @@
    "id": "indicator--7fc6189a-3ce2-44c5-a44f-6ca0948aa490",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "cmd-01: MSBuild.exe <random>.proj",
-   "description": "The signed MSBuild tool run against a randomly named project file whose inline C# loads shellcode, typically from an hourly SYSTEM task. Normal on build servers; a finding on a production server. Deny build tools on production servers with application control. Look for csc.exe under a web or database process. The pattern is a regular expression to apply to log text; no STIX observable fits it. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: process creation logs, EDR, scheduled task records, command-line logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "The signed MSBuild tool run against a randomly named project file whose inline C# loads shellcode, typically from an hourly SYSTEM task. Normal on build servers; a finding on a production server. Deny build tools on production servers with application control. Look for csc.exe under a web or database process. The pattern is a regular expression to apply to log text; no STIX observable fits it. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: process creation logs, EDR, scheduled task records, command-line logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "anomalous-activity"
    ],
@@ -2456,9 +4721,9 @@
    "id": "indicator--fefe8ad6-a6a5-434e-ae48-477d7a7c2fe4",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "mark-01: artx<digits>",
-   "description": "Run marker the tooling stamps on file names, database objects and request values. Search request logs, response bodies where they are kept, tickets and forms, and command lines. The pattern is a regular expression to apply to log text; no STIX observable fits it. Where to look: web server logs, WAF, API gateway, identity logs, ticketing and form data, command-line logs. Confidence high. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Run marker the tooling stamps on file names, database objects and request values. Search request logs, response bodies where they are kept, tickets and forms, and command lines. The pattern is a regular expression to apply to log text; no STIX observable fits it. Where to look: web server logs, WAF, API gateway, identity logs, ticketing and form data, command-line logs. Confidence high. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -2496,9 +4761,9 @@
    "id": "indicator--6dad9bc3-448a-4c6f-b442-92a7d3856c98",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "mark-02: zz<digits>",
-   "description": "Run marker the tooling stamps on request values and created objects. Search request logs, response bodies where they are kept, tickets and forms, and command lines. A short prefix: expect chance matches inside encoded data. Read the standalone count. The pattern is a regular expression to apply to log text; no STIX observable fits it. Where to look: web server logs, WAF, API gateway, identity logs, ticketing and form data, command-line logs. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Run marker the tooling stamps on request values and created objects. Search request logs, response bodies where they are kept, tickets and forms, and command lines. A short prefix: expect chance matches inside encoded data. Read the standalone count. The pattern is a regular expression to apply to log text; no STIX observable fits it. Where to look: web server logs, WAF, API gateway, identity logs, ticketing and form data, command-line logs. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -2536,9 +4801,9 @@
    "id": "indicator--636e49f2-dc10-420c-b970-67052eaa91e1",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "mark-03: zq<alphanumeric>",
-   "description": "Run marker the tooling stamps on request values and created objects. Search request logs, response bodies where they are kept, tickets and forms, and command lines. Published as zq<alphanumeric>; the published pattern narrows it to four to six digits to limit false positives. The pattern is a regular expression to apply to log text; no STIX observable fits it. Where to look: web server logs, WAF, API gateway, identity logs, ticketing and form data, command-line logs. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Run marker the tooling stamps on request values and created objects. Search request logs, response bodies where they are kept, tickets and forms, and command lines. Published as zq<alphanumeric>; the published pattern narrows it to four to six digits to limit false positives. The pattern is a regular expression to apply to log text; no STIX observable fits it. Where to look: web server logs, WAF, API gateway, identity logs, ticketing and form data, command-line logs. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "malicious-activity"
    ],
@@ -2655,9 +4920,9 @@
    "id": "indicator--42808913-ea4c-40ad-9153-cd25633a4253",
    "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
    "created": "2026-12-27T00:00:00.000Z",
-   "modified": "2026-12-29T05:32:38.327Z",
+   "modified": "2026-12-31T00:00:06.676Z",
    "name": "rx-02: (?i)\\bi\\d{5}[a-z]{2}\\b",
-   "description": "Probe token of eight characters (i, five digits, two letters) used in stored cross-site-scripting payloads and upload-directory tests. Apply to request bodies and uploaded file names only. Elsewhere it is noise. The pattern is a regular expression to apply to log text; no STIX observable fits it. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: request bodies, uploaded file names, stored form and ticket text. Confidence low. Provenance: Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again in the evidence this release was checked against, which covers one of those investigations.",
+   "description": "Probe token of eight characters (i, five digits, two letters) used in stored cross-site-scripting payloads and upload-directory tests. Apply to request bodies and uploaded file names only. Elsewhere it is noise. The pattern is a regular expression to apply to log text; no STIX observable fits it. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: request bodies, uploaded file names, stored form and ticket text. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
    "indicator_types": [
     "anomalous-activity"
    ],
@@ -2774,6 +5039,144 @@
      "source_name": "mitre-attack",
      "external_id": "T1071.004",
      "url": "https://attack.mitre.org/techniques/T1071/004/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--0f636d92-51a2-4df8-9e86-917f0fe81ea1",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "rx-05: (?i)\\\\+windows\\\\+temp\\\\+([a-z0-9]{8})\\\\+\\1\\.dll",
+   "description": "A DLL in Windows Temp inside a folder of the same eight-character random name, as the campaign's MSBuild loaders were written. For file-creation, image-load and command-line logs. Legitimate .NET compilation (PowerShell Add-Type, inline MSBuild tasks) can write the same shape: read the parent process before calling a hit hostile. The pattern is a regular expression to apply to log text; no STIX observable fits it. Context tier: a shared service, a generic technique or a pattern prone to false positives. Alert and review; do not blanket-block. Where to look: file-creation events, EDR image-load events, command-line logs. Confidence low. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "(?i)\\\\+windows\\\\+temp\\\\+([a-z0-9]{8})\\\\+\\1\\.dll",
+   "pattern_type": "pcre",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "labels": [
+    "tier:context",
+    "action:hunt",
+    "type:log-regex",
+    "provenance:ni-reported"
+   ],
+   "confidence": 15,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "defense-evasion"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1127.001",
+     "url": "https://attack.mitre.org/techniques/T1127/001/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--7f4fdf49-8e52-4f17-aa6f-23adaf875643",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "rx-06: (?i)\\bi\\d{5,7}[a-z]?-(helper\\d*|jump|sshhelper|secrets-probe|docdb-probe)\\b",
+   "description": "Names the operator gave the servers and functions it created in a cloud account: i, five to seven digits, then helper, jump, sshhelper, secrets-probe or docdb-probe. Search cloud audit logs (instance, function and role creation) and the asset inventory. A hit is a resource to preserve and then remove. The pattern is a regular expression to apply to log text; no STIX observable fits it. Where to look: cloud audit logs, cloud asset inventory, EDR on cloud hosts. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "(?i)\\bi\\d{5,7}[a-z]?-(helper\\d*|jump|sshhelper|secrets-probe|docdb-probe)\\b",
+   "pattern_type": "pcre",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "labels": [
+    "tier:primary",
+    "action:hunt",
+    "type:log-regex",
+    "provenance:ni-reported"
+   ],
+   "confidence": 50,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "persistence"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "discovery"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1578.002",
+     "url": "https://attack.mitre.org/techniques/T1578/002/"
+    },
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1648",
+     "url": "https://attack.mitre.org/techniques/T1648/"
+    }
+   ],
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--2e44fdfe-3c93-4a73-a7a7-858d880564c7",
+   "created_by_ref": "identity--1c112602-5715-4afe-b659-a75e5ad29e40",
+   "created": "2026-12-30T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:06.676Z",
+   "name": "rx-07: (?i)\\bzz-canary-i\\d{5,8}-[0-9a-f]{8}\\b",
+   "description": "Role name the operator created in a cloud account: zz-canary-i, five to eight digits, a dash and eight hex digits. Search cloud audit logs for role creation and the IAM role list. The pattern is a regular expression to apply to log text; no STIX observable fits it. Where to look: cloud audit logs, cloud IAM role list. Confidence medium. Provenance: Seen by Network Intelligence in an investigation and taken from that investigation's findings (its report or TLP:CLEAR advisory). Not checked again with this repository's scanner against that case's evidence for this release.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "(?i)\\bzz-canary-i\\d{5,8}-[0-9a-f]{8}\\b",
+   "pattern_type": "pcre",
+   "valid_from": "2026-12-30T00:00:00.000Z",
+   "labels": [
+    "tier:primary",
+    "action:hunt",
+    "type:log-regex",
+    "provenance:ni-reported"
+   ],
+   "confidence": 50,
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "persistence"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "privilege-escalation"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1098.003",
+     "url": "https://attack.mitre.org/techniques/T1098/003/"
     }
    ],
    "object_marking_refs": [

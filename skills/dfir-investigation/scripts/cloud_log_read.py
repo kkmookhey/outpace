@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Profile cloud audit and load-balancer logs exported as JSON. Standard library only.
 
-Usage: python3 -I cloud_log_read.py <file or folder> [...] [--names] [--out table.csv]
+Usage: python3 -I cloud_log_read.py <file or folder> [...] [--names] [--out table.csv] [--json]
        python3 -I cloud_log_read.py --self-test
 
 Reads JSON lines (one record per line) and JSON documents that are an array of records or an object holding one
@@ -50,6 +50,9 @@ What these logs cannot show, and the profile says so where it applies:
 
 Time: a stamp with a zone or offset is converted to UTC. A stamp with none is shown as written and counted: its zone is
 unknown, so do not order it precisely against other sources.
+--json prints, in place of the report, one JSON object (schema outpace-result/1) for a program to read: execution
+(did it run, and the exit code), coverage (files, period, what was not read or is absent), observations (counts) and
+limits (what these records cannot show), kept apart. It names no principal, address or file.
 Exit code 0: every file and line read and every record recognized. 1: a file, folder or line could not be read, or no
 record was recognized. 3: everything was read but some records were of a kind this reader does not know, or carried no
 time zone (partial: read the NOT READ section). 2: usage. Read the coverage, not only the exit code.
@@ -57,7 +60,7 @@ time zone (partial: read the NOT READ section). 2: usage. Read the coverage, not
 import sys, os, re, json, ipaddress, argparse, datetime, tempfile, contextlib, io
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from logio import walk, parse_time, Cover, hid, open_text
+from logio import walk, parse_time, Cover, hid, open_text, result, not_read
 from mask import mask, mask_url, csv_writer
 
 MAX_DOC = 512 * 1024 ** 2          # a JSON document (not JSON lines) larger than this, decompressed, is not loaded
@@ -291,12 +294,26 @@ def main(argv):
     ap.add_argument('paths', nargs='*')
     ap.add_argument('--names', action='store_true', help='print principal and policy names instead of labels')
     ap.add_argument('--out', help='write one row per record to this CSV file')
+    ap.add_argument('--json', action='store_true', help='print a JSON summary (execution, observations, coverage) instead of the text report')
     ap.add_argument('--self-test', action='store_true')
     a = ap.parse_args(argv)
     if a.self_test:
         return self_test()
     if not a.paths:
+        if a.json:
+            print(json.dumps(result('cloud_log_read', 2), indent=2))
+            return 2
         ap.print_usage(); return 2
+    if not a.json:
+        return _profile(a)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc, summary = _profile(a, want=True)
+    print(json.dumps(result('cloud_log_read', rc, *summary), indent=2))
+    return rc
+
+
+def _profile(a, want=False):
     skipped = []
     files = walk(a.paths, skipped)
     bad, unknown, idp_seen = [(path, why, 1) for path, why in skipped], 0, 0
@@ -453,9 +470,36 @@ def main(argv):
             print('  %d records of a kind this reader does not know (other services, other clouds)' % unknown)
         if idp_seen:
             print('  %d of them look like identity-provider records (Entra, Okta, Google Workspace): read them with idp_log_read.py' % idp_seen)
-    if bad or not total:
-        return 1
-    return 3 if unknown or ZONELESS[0] else 0
+    rc = 1 if bad or not total else (3 if unknown or ZONELESS[0] else 0)
+    if not want:
+        return rc
+    coverage = {'files': len(files), 'records_recognized': total, 'records_not_recognized': unknown,
+                'records_without_time_zone': ZONELESS[0], 'identity_provider_records_seen': idp_seen,
+                'first_utc': cov.first.strftime('%Y-%m-%dT%H:%M:%S') if cov.first else None,
+                'last_utc': cov.last.strftime('%Y-%m-%dT%H:%M:%S') if cov.last else None,
+                'records_per_day': dict(cov.per_day()), 'not_read': not_read(bad)}
+    observations = {'records_by_kind': dict(kinds), 'record_types': {k: dict(v) for k, v in types.items()},
+                    'principals': len(pcount),
+                    'workload_identities_with_public_caller': len([p for p in pcount if pkind[p] in WORKLOAD and 'public' in pcallers[p]]),
+                    'method_families': {n: {'records': fam[n], 'by_principal_kind': dict(fam_by_kind[n])} for n, _ in FAMILIES if fam[n]},
+                    'status': {k: dict(v) for k, v in status.items()}}
+    if kinds['aws-trail']:
+        observations['aws_access_key_prefix'] = dict(keyprefix)
+    if kinds['gcp-lb']:
+        observations['load_balancer'] = {'status_detail': dict(detail), 'enforced': dict(enforced), 'preview': dict(preview),
+                                         'sample_rate': dict(samples)}
+    limits = []
+    if kinds['gcp-audit'] and not types['gcp-audit']['data access']:
+        limits.append('no Google Cloud data-access records: secret reads, token minting and object reads are not recorded; treat readable secrets as exposed')
+    if kinds['aws-trail'] and not types['aws-trail']['data']:
+        limits.append('no CloudTrail data events: object reads and function invocations are not recorded')
+    if kinds['azure-activity']:
+        limits.append('Azure Activity Log is the control plane only: Key Vault and storage reads are resource logs')
+    if kinds['gcp-lb'] and not samples:
+        limits.append('load-balancer sample rate not in the records: read it before counting')
+    if ZONELESS[0]:
+        limits.append('some stamps carry no time zone: do not order them precisely against other sources')
+    return rc, (coverage, observations, limits)
 
 
 def self_test():
@@ -506,7 +550,7 @@ def self_test():
             json.dump(trail, fh)
         table = os.path.join(d, 'out.csv')
         runs = []
-        for args in ([d], [d, '--out', table], [d, '--names']):
+        for args in ([d], [d, '--out', table], [d, '--names'], [d, '--json']):
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 rc = main(args)
@@ -514,8 +558,19 @@ def self_test():
         with open(table, encoding='utf-8') as fh:
             csv_text = fh.read()
         edge_rc, edge_out, walk_rc, walk_out, bomb_out = _edge_cases(d, trail['Records'][0], audit[0])
-    (rc, out), (_, _), (_, named) = runs
+    (rc, out), (_, _), (_, named), (jrc, jtext) = runs
+    try:
+        js = json.loads(jtext)
+    except ValueError:
+        js = {}
     checks = [
+        ('--json prints one JSON summary with execution, coverage and observations kept apart, and the same exit code',
+         js.get('schema') == 'outpace-result/1' and js.get('execution', {}).get('exit_code') == rc == jrc
+         and js.get('coverage', {}).get('records_recognized') == 9 and js['coverage']['not_read'][0]['count'] == 1
+         and js.get('observations', {}).get('records_by_kind', {}).get('aws-trail') == 2
+         and any('data-access' in x for x in js.get('limits', []))),
+        ('--json prints no principal, file name or address',
+         not any(s in jtext for s in (sa, user, 'edge-policy', '203.0.113', '198.51.100', 'arn:aws', 'audit.jsonl'))),
         ('all four kinds are recognized, an Entra record is pointed to the other reader',
          '9 records recognized, 1 not recognized' in out and 'azure-activity  2' in out and 'idp_log_read.py' in out),
         ('an Azure role assignment by an app identity is counted', 'IAM policy change           2' in out and 'app or managed identity' in out),

@@ -45,8 +45,9 @@ CONFIDENCE = {'high': 85, 'medium': 50, 'low': 15}        # the STIX 2.1 confide
 PROVENANCE = {
     'observed': 'Seen by Network Intelligence in an investigation, and found again in that case\'s evidence with this '
                 'repository\'s scanner when this release was checked.',
-    'ni-reported': 'Seen by Network Intelligence in an investigation and published in its TLP:CLEAR advisory. Not found again '
-                   'in the evidence this release was checked against, which covers one of those investigations.',
+    'ni-reported': 'Seen by Network Intelligence in an investigation and taken from that investigation\'s findings (its '
+                   'report or TLP:CLEAR advisory). Not checked again with this repository\'s scanner against that case\'s '
+                   'evidence for this release.',
     'public': 'Taken from public reporting only.'}
 TACTICS = ('reconnaissance', 'resource-development', 'initial-access', 'execution', 'persistence', 'privilege-escalation',
            'defense-evasion', 'credential-access', 'discovery', 'lateral-movement', 'collection', 'command-and-control',

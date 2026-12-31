@@ -2,6 +2,39 @@
 
 Versions are MAJOR.MINOR.PATCH. Each entry says what changed in the indicators and in the tools.
 
+## 1.2.0 (2026-12-30)
+
+Indicators from three more NI investigations, and changes that make the repository easier for agents to use, from an
+outside review of how Claude Code and Codex find and run it.
+
+- Indicators: 53 added, 116 in all (64 primary, 52 context).
+  - 2 primary addresses (`ip-18`, `ip-19`): a cloud host that sent campaign probes and pulled data, and the command
+    address an operator settled on after rotating proxies.
+  - 37 context addresses in three new groups, alert only: commercial VPN exits (`vpn-exit`, 17), a rotating residential
+    proxy pool used with stolen cloud keys (`residential-proxy`, 17) and addresses that probed alongside the campaign
+    (`probe-source`, 3).
+  - 11 SHA-256 hashes: nine MSBuild inline-task loader DLLs (`sha-07` to `sha-15`) and two inline C# web shells
+    (`sha-16`, `sha-17`).
+  - 3 log patterns: cloud servers and functions named i, digits and a role (`rx-06`) and a canary role name (`rx-07`),
+    both primary; a DLL in Windows Temp inside a folder of its own random name (`rx-05`), context, because legitimate
+    .NET compilation can write the same shape.
+  - All 56 addresses checked against the FBI FLASH and announcement on this activity on 2026-12-30: none of the new
+    ones is listed, and the existing entries are unchanged.
+  - The definition of `ni-reported` now says what it means for every such entry: taken from an NI investigation's
+    findings and not checked again with the scanner against that case's evidence for this release.
+- Codex: the README gives the tested install (`codex plugin marketplace add kkmookhey/outpace`, then
+  `codex plugin add outpace@outpace`) and a copy route into `.agents/skills` or `.claude/skills`.
+- `cite_check.py`: `(join: KEY)` on a report line makes every citation on it hold the key, so two true citations of
+  different records can no longer support one claim; a line that cites two sources without a key is listed, and
+  `--require-join` fails it. `--min-citations N` fails a report with too few citations. `--json`.
+- `cloud_log_read.py` and `idp_log_read.py`: `--json`, one schema (`outpace-result/1`) that keeps execution, coverage,
+  observations and limits apart, with the reader's own exit code.
+- Skills: each SKILL.md carries the same boundaries block, so the rules travel with a skill installed on its own, and
+  `check_release.py` fails if the copies drift from each other or from AGENTS.md. The investigation skill has a task
+  index, a rule that two records are one event only when they share an exact key, and keeps a claim's basis (observed,
+  reported, unknown) apart from its confidence. The report skill says what to do when it is installed without the
+  investigation skill.
+
 ## 1.1.1 (2026-12-30)
 
 Fixes from an outside review of 1.1.0 and an automated security review. No change to the indicators.

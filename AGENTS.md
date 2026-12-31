@@ -1,7 +1,9 @@
 # outpace for AI agents
 
 The entry point for any agent (Claude Code, Codex, Copilot, Gemini or another) using this repository on an incident.
-Read this file, then the skill for the task. The skills hold the method; this file holds the boundaries.
+Read this file, then the skill for the task. The skills hold the method; this file holds the boundaries, and each
+skill carries a short copy of them for when it is installed on its own. Install steps for Claude Code and Codex are in
+the README.
 
 ## Pick the skill
 
@@ -9,8 +11,8 @@ Read this file, then the skill for the task. The skills hold the method; this fi
 |---|---|---|
 | "Are we affected?", check logs for the indicators | `skills/ioc-hunt/SKILL.md` | `python3 -I hunt.py <paths>` (`--json` for a summary a program can read) |
 | Load the indicators into a firewall, DNS filter, SIEM or TIP | `skills/ioc-hunt/SKILL.md` | The files in `skills/ioc-hunt/indicators/` |
-| Investigate an incident from logs and exports | `skills/dfir-investigation/SKILL.md` | The log readers in `skills/dfir-investigation/scripts/`; `cloud_log_read.py` for cloud audit and load-balancer exports (Google Cloud, AWS, Azure), `idp_log_read.py` for Entra ID, Okta and Google Workspace |
-| Write, revise or review a report or briefing | `skills/dfir-report-writing/SKILL.md` | `python3 -I skills/dfir-report-writing/scripts/report_lint.py <report>`, then `python3 -I skills/dfir-investigation/scripts/cite_check.py <report> <sources>` |
+| Investigate an incident from logs and exports | `skills/dfir-investigation/SKILL.md` | The log readers in `skills/dfir-investigation/scripts/`; `cloud_log_read.py` for cloud audit and load-balancer exports (Google Cloud, AWS, Azure), `idp_log_read.py` for Entra ID, Okta and Google Workspace (both take `--json`) |
+| Write, revise or review a report or briefing | `skills/dfir-report-writing/SKILL.md` | `python3 -I skills/dfir-report-writing/scripts/report_lint.py <report>`, then `python3 -I skills/dfir-investigation/scripts/cite_check.py <report> <sources> --min-citations 1 --require-join` |
 | Plan how a team works with AI on a case | `docs/ai-assisted-investigation.md` | |
 
 ## Before you start
@@ -44,6 +46,10 @@ repository is not permission to access a customer environment or to act in one.
 - **Outcome of an attempt:** blocked, failed, answered, succeeded, not recorded. A status 200 is an answer, not a
   success.
 - **Confidence:** confirmed (records show it), probable (one link inferred), possible (consistent, not shown).
+- **Basis, kept apart from confidence:** observed in records held, reported (by the customer, a vendor or a tool, not
+  yet seen in records), or unknown. A reported claim is not confirmed until the record is seen.
+- **Join on a shared key.** Two records describe one event only when they share an exact ID. Matching amounts and
+  nearby times are an inference. Write the key on the report line as `(join: KEY)` so `cite_check.py` tests it.
 - **A hit is a lead; a clean result is not a clearance.** Say what was read, what was not, and the feed version.
 - **Scope every absolute:** "none", "all" and "no evidence" name a source, a set of systems and a period.
 - **Scope cannot exceed access.** A verified claim covers the systems you could read: "disabled in the 9 projects
@@ -51,6 +57,8 @@ repository is not permission to access a customer environment or to act in one.
 - **A security tool's view is a lead, not the record.** A posture or detection tool (Wiz, Prisma Cloud, Defender for
   Cloud, GuardDuty, Security Command Center) shows today's configuration and its own alerts. Cite the native log
   records, and say what the log could not show: no alert on a source that was off is not evidence of no event.
+- **Read the result, not only the exit code.** With `--json`, the readers and `cite_check.py` keep execution (did it
+  run), coverage (what it could see) and observations (what it saw) apart; a report with no citations checks nothing.
 - **A clean exit is not complete coverage.** Read each reader's coverage and NOT READ sections: folders left out,
   records of unknown kinds and stamps with no time zone are listed there.
 - **Before the first record held, the answer is "not available".** Identity-provider logs are kept for days or weeks;

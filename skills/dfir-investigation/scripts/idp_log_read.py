@@ -2,7 +2,7 @@
 """Profile identity-provider logs: Microsoft Entra sign-in and audit logs, the Okta System Log, Google Workspace
 activity reports. Standard library only.
 
-Usage: python3 -I idp_log_read.py <file or folder> [...] [--names] [--out table.csv]
+Usage: python3 -I idp_log_read.py <file or folder> [...] [--names] [--out table.csv] [--json]
        python3 -I idp_log_read.py --self-test
 
 Reads JSON lines and JSON documents (an array, or an object holding "value", "records" or "items"). Recognizes:
@@ -38,6 +38,9 @@ What these logs cannot show, and the profile says so where it applies:
   own external, NAT or egress address first.
 
 Time: a stamp with a zone or offset is converted to UTC; one with none is shown as written and counted.
+--json prints, in place of the report, one JSON object (schema outpace-result/1) for a program to read: execution
+(did it run, and the exit code), coverage (files, period, what was not read or is absent), observations (counts) and
+limits (what these records cannot show), kept apart. It names no principal, address or file.
 Exit code 0: every file and line read and every record recognized. 1: a file, folder or line could not be read, or no
 record was recognized. 3: everything was read but some records were of a kind this reader does not know, or carried no
 time zone (partial: read the NOT READ section). 2: usage. Read the coverage, not only the exit code.
@@ -45,7 +48,7 @@ time zone (partial: read the NOT READ section). 2: usage. Read the coverage, not
 import sys, os, re, json, argparse, tempfile, contextlib, io
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from logio import walk, Cover, hid
+from logio import walk, Cover, hid, result, not_read
 from mask import mask, csv_writer
 from cloud_log_read import records_of, caller_class, utc, get, ZONELESS
 
@@ -158,12 +161,26 @@ def main(argv):
     ap.add_argument('paths', nargs='*')
     ap.add_argument('--names', action='store_true', help='print principal names instead of labels')
     ap.add_argument('--out', help='write one row per record to this CSV file')
+    ap.add_argument('--json', action='store_true', help='print a JSON summary (execution, observations, coverage) instead of the text report')
     ap.add_argument('--self-test', action='store_true')
     a = ap.parse_args(argv)
     if a.self_test:
         return self_test()
     if not a.paths:
+        if a.json:
+            print(json.dumps(result('idp_log_read', 2), indent=2))
+            return 2
         ap.print_usage(); return 2
+    if not a.json:
+        return _profile(a)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc, summary = _profile(a, want=True)
+    print(json.dumps(result('idp_log_read', rc, *summary), indent=2))
+    return rc
+
+
+def _profile(a, want=False):
     skipped = []
     files = walk(a.paths, skipped)
     bad, unknown = [(path, why, 1) for path, why in skipped], 0
@@ -279,9 +296,31 @@ def main(argv):
             print('  %s: %s (%d)' % (os.path.basename(path), why, n))
         if unknown:
             print('  %d records of a kind this reader does not know (cloud audit logs go to cloud_log_read.py)' % unknown)
-    if bad or not total:
-        return 1
-    return 3 if unknown or ZONELESS[0] else 0
+    rc = 1 if bad or not total else (3 if unknown or ZONELESS[0] else 0)
+    if not want:
+        return rc
+    rows = [(p, s) for p, s in pstat.items() if p]
+    coverage = {'files': len(files), 'records_recognized': total, 'records_not_recognized': unknown,
+                'records_without_time_zone': ZONELESS[0],
+                'first_utc': cov.first.strftime('%Y-%m-%dT%H:%M:%S') if cov.first else None,
+                'last_utc': cov.last.strftime('%Y-%m-%dT%H:%M:%S') if cov.last else None,
+                'records_per_day': dict(cov.per_day()),
+                'first_record_by_kind': {k: t.strftime('%Y-%m-%dT%H:%M:%S') for k, t in firsts.items()},
+                'not_read': not_read(bad)}
+    if kinds['entra-signin']:
+        coverage['entra_signin_types_absent'] = [t for t in ('interactive user', 'non-interactive user', 'service principal', 'managed identity')
+                                                 if not types['entra-signin'][t]]
+    observations = {'records_by_kind': dict(kinds), 'signin_results': {k: dict(v) for k, v in results.items()},
+                    'failure_codes': dict(codes.most_common(8)), 'principals': len(rows),
+                    'non_human_signins_from_public_address': len([p for p, s in rows if pkind[p] in NON_HUMAN and s['pub']]),
+                    'users_succeeding_from_more_than_three_countries': len([p for p, s in rows if pkind[p] == 'user' and len(s['ok_countries']) > 3]),
+                    'intruder_audit_events': {n: {'records': fam[n], 'by_source': dict(fam_src[n])} for n, _ in FAMILIES if fam[n]}}
+    limits = ['%s: %s' % (k, RETENTION[k]) for k in ('entra-signin', 'entra-audit', 'okta', 'gws') if kinds[k]]
+    if coverage.get('entra_signin_types_absent'):
+        limits.append('Entra sign-in types not held (not exported, which is not the same as none): ' + ', '.join(coverage['entra_signin_types_absent']))
+    if ZONELESS[0]:
+        limits.append('some stamps carry no time zone: do not order them precisely against other sources')
+    return rc, (coverage, observations, limits)
 
 
 def self_test():
@@ -322,7 +361,7 @@ def self_test():
             fh.write('{"eventType": "user.session.start", "published": "2026-03-03T12:00:00Z", "actor": {"type": "User", "alternateId": "x@example.net"}}\n{oops\n')
         table = os.path.join(d, 'out.csv')
         runs = []
-        for args in ([d], [d, '--out', table], [d, '--names']):
+        for args in ([d], [d, '--out', table], [d, '--names'], [d, '--json']):
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 rc = main(args)
@@ -336,8 +375,18 @@ def self_test():
         with contextlib.redirect_stdout(buf):
             part_rc = main([part])
         part_out = buf.getvalue()
-    (rc, out), _, (_, named) = runs
+    (rc, out), _, (_, named), (jrc, jtext) = runs
+    try:
+        js = json.loads(jtext)
+    except ValueError:
+        js = {}
     checks = [
+        ('--json prints one JSON summary with execution, coverage and observations kept apart, and the same exit code',
+         js.get('schema') == 'outpace-result/1' and js.get('execution', {}).get('exit_code') == rc == jrc
+         and js.get('observations', {}).get('records_by_kind', {}).get('okta') == 3
+         and 'non-interactive user' in js.get('coverage', {}).get('entra_signin_types_absent', [])
+         and js['coverage']['not_read'][0]['count'] == 1),
+        ('--json prints no name, file name or address', not any(s in jtext for s in (alice, bob, sp, '203.0.113', '198.51.100', 'broken.jsonl'))),
         ('Entra (diagnostic and Graph), Okta and Workspace records are recognized',
          'entra-signin  4' in out and 'entra-audit   2' in out and 'okta          3' in out and 'gws           4' in out),
         ('a missing Entra sign-in type is named as not exported', re.search(r'non-interactive user +none held: not exported', out) is not None),
