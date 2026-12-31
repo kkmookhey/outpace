@@ -1,5 +1,15 @@
 # outpace for AI agents
 
+**What this is.** An incident response toolkit built from Network Intelligence's investigations of intrusions, including
+ones run by AI agents at machine speed. It has four parts: a feed of attacker indicators (addresses, domains, hashes,
+log patterns) with tier, action and confidence for each; an offline scanner that checks logs and exports for them; tested
+readers for Windows event, web server, WAF, load balancer, database, cloud and identity logs and for CSV or spreadsheet
+exports such as EDR timelines; and three skills that carry the method for hunting,
+investigating and reporting. **Use it** when someone asks whether they are affected, needs a suspected breach
+investigated from logs, or needs an incident report or briefing written or reviewed. **It does not** connect to
+anything, change any system, contain an attacker or decide what to tell a regulator: it reads evidence you are given
+and helps you state what it shows.
+
 The entry point for any agent (Claude Code, Codex, Copilot, Gemini or another) using this repository on an incident.
 Read this file, then the skill for the task. The skills hold the method; this file holds the boundaries, and each
 skill carries a short copy of them for when it is installed on its own. Install steps for Claude Code and Codex are in

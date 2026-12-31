@@ -1,6 +1,6 @@
 {
   "name": "outpace",
-  "description": "Check your logs for indicators of machine-speed (AI-orchestrated) intrusions, investigate an incident with a tested method and log readers, and write the report a CISO can act on.",
+  "description": "Incident response toolkit from Network Intelligence's investigations: three skills (ioc-hunt, dfir-investigation, dfir-report-writing), an offline log scanner and a feed of attacker indicators. Use it to check logs and exports for known intrusion indicators, to investigate a suspected breach from EDR, WAF, web, database, cloud and identity logs, and to write an incident report where every finding cites its evidence. Read-only, no network connections, Python standard library.",
   "version": "1.2.0",
   "author": {
     "name": "kkmookhey"
