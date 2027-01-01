@@ -52,7 +52,7 @@ Appendices: response actions and their status (reported, verified, contradicted)
 Reader: the security team, auditors and, later, the regulator.
 
 1. Summary
-2. Scope, evidence and limits: sources with what each cannot show; method; clocks; investigation cut-off; who operates the monitoring
+2. Scope, evidence and limits: the environment as reconstructed (diagram below); authorized activity declared for the period, who declared it and how it was separated from the attack; sources with what each cannot show; method; clocks; investigation cut-off; who operates the monitoring
 3. What happened: by phase or by front, in separate waves where the evidence supports them, then detection and response
 4. Timeline
 5. Findings: the table above. Where hosts were compromised, add findings per host from the asset matrix: process ancestry, persistence, privilege and identity, network
@@ -100,11 +100,15 @@ Reader: whoever collects the logs.
 2. Preserve first: what not to clean up, restart or overwrite
 3. What is held now, with coverage
 4. Evidence requested: ID, item, system, period, format, priority, and the question it would settle
-5. Systems in scope: the asset map as understood, for the customer to correct
+5. Systems in scope: the asset map and the environment diagram as understood, for the customer to correct
 6. Questions for the customer
 7. How to deliver
 
 Check each request against everything the team already holds, including what colleagues received, before it goes out.
+
+## Environment diagram
+
+The customer's environment as the investigation understands it, outside in: DNS and CDN, WAF, firewall, load balancer, web, application, database, identity, remote access, cloud accounts and the third parties that run any of them. Mark each element and link seen in records, told (by whom) or inferred, and show contradictions (a route that bypasses a control, a system nobody listed). Place each log source held on the layer that wrote it, with the client address that layer sees, so the reader can tell what each log could and could not show. Use roles, not names or addresses that need masking. Send it to the customer for correction early: it is often the first time anyone has drawn it.
 
 ## Attack path diagram
 

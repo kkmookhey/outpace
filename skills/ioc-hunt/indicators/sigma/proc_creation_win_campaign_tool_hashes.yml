@@ -1,12 +1,12 @@
 title: 'Process Started From A Machine-Speed Intrusion Tool By Hash'
 id: 97a3932a-c810-5cac-859e-5058d1ebb1e4
 status: experimental
-description: 'The SHA-256 of a tool seen in machine-speed intrusions: a stager payload, a loader, a DLL that deletes Windows Filtering Platform filters, a shellcode runner and two public privilege-escalation tools. A changed byte changes the hash, so no match does not mean the tool is absent. From the outpace indicator feed, version 1.2.0. Structure-checked only: test it in your own SIEM before use.'
+description: 'The SHA-256 of a tool seen in machine-speed intrusions: a stager payload, a loader, a DLL that deletes Windows Filtering Platform filters, a shellcode runner and two public privilege-escalation tools. A changed byte changes the hash, so no match does not mean the tool is absent. From the outpace indicator feed, version 1.3.0. Structure-checked only: test it in your own SIEM before use.'
 references:
   - 'https://github.com/kkmookhey/outpace'
 author: 'outpace'
 date: 2026-12-29
-modified: 2026-12-30
+modified: 2026-12-31
 tags:
   - attack.execution
 logsource:

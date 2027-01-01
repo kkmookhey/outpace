@@ -159,7 +159,13 @@ means a record shows the action; it does not mean the risk is closed." Customer 
 
 ## 12 Evidence and its limits
 
-The coverage figure (`figures.md`), then one bullet per gap that changes a conclusion: "No log shows all clients of the
+Start with the environment figure (`figures.md`, figure 6): the customer's systems outside in, each part marked seen in
+records, told or inferred, with each log source placed on the layer that wrote it. Then **Authorized activity**: what
+testing or scanning was declared for the period, by whom and when it was asked, and how it was set apart ("The scans
+from the provider's two addresses on 3 to 5 March match the declared test window, tool and targets and are excluded.
+Nothing else in the period was declared."). If nobody has been asked, say so; it is a point for the customer to confirm.
+
+Then the coverage figure (`figures.md`), then one bullet per gap that changes a conclusion: "No log shows all clients of the
 onboarding site, so nothing can be said about other addresses on that site." Then **Still needed, most useful first**,
 each item with the system, the period and the question it would settle.
 
@@ -177,7 +183,7 @@ commander's approval.
 ## 14 Points for you to confirm
 
 Numbered questions only the customer can answer, each specific enough to answer in a line: "Was any security testing
-authorised on 3 March, and from which addresses?" "Who requested the change to firewall rule 412?"
+authorized on 3 March, and from which addresses?" "Who requested the change to firewall rule 412?"
 
 ## 15 Questions and answers
 

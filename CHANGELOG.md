@@ -2,6 +2,28 @@
 
 Versions are MAJOR.MINOR.PATCH. Each entry says what changed in the indicators and in the tools.
 
+## 1.3.0 (2026-12-31)
+
+Two lessons from NI investigations: ask first whether the activity could be authorized, and show the customer's
+environment as the records show it, not only as the customer described it. No change to the indicators.
+
+- Investigation skill, intake: the first question is whether any of the activity could be authorized: penetration
+  tests, red teams, vulnerability and ASV scans, attack-surface monitoring, bug bounty, the SOC's or MDR's own scans,
+  posture tools, uptime monitors, vendor or developer testing and IT scripts, asked by name and of more than one
+  party. Activity is set aside only when source, time window, tool and targets all match what was declared; an address
+  match alone is not enough. Ask again when traffic looks like a scanner. Preservation does not wait for the answer.
+  It is the first of the first-pass questions and part of the coverage gate.
+- Investigation skill, environment: walk the request path outside in at intake (DNS and CDN, WAF, firewall, load
+  balancer, web, application, database, identity, remote access, cloud, third parties) and mark each element as told
+  by whom. Confirm it from the records (the client address each layer sees, forwarded-for hops, headers, host names,
+  NAT, inventories) and mark each element seen, told, inferred or contradicted. A contradiction, such as an origin
+  reachable without the CDN, is a finding.
+- Deliverables and report skill: the report's evidence section opens with an environment figure (solid seen, dashed
+  told, dotted inferred, each log source on the layer that wrote it) and an "Authorized activity" paragraph that says
+  what was declared, who was asked and how it was separated from the attack. The report skill now has six figures.
+- Two evaluation scenarios for the investigation skill: a WAF scanner nobody declared, and an environment the logs
+  contradict.
+
 ## 1.2.0 (2026-12-30)
 
 Indicators from three more NI investigations, and changes that make the repository easier for agents to use, from an

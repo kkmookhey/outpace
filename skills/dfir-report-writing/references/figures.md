@@ -1,4 +1,4 @@
-# The five figures
+# The six figures
 
 Each figure answers one question at a glance and carries a caption that says how to read it. Draw them from the facts
 file, never by hand-copying numbers, and check every number in a figure against the text after each revision: figures
@@ -64,6 +64,21 @@ One row per source, one column per day, shaded held / held in part / not held, w
 note at the end of each row says the main limit ("one address only; request bodies not logged").
 
 Caption: "Coverage by source and day. An empty stretch means 'not held', not 'nothing happened'."
+
+## Figure 6: the environment as we understand it
+
+Question: what does the customer's environment look like, and where does each log we hold sit in it?
+
+Left to right, the path a request takes: internet; DNS and CDN or DDoS service; WAF; firewall; load balancer or reverse
+proxy; web; application and API; database; with identity, remote access and cloud accounts beside the tiers they serve.
+Solid boxes and links are seen in records, dashed are told by the customer, dotted are inferred; mark a contradiction
+(a route that bypasses the WAF, a server nobody listed) in the outcome colour with a short note. Put a small tag on each
+layer for each log source held from it, with the client address that layer records ("sees the CDN's address, not the
+client's"). Draw it early and send it for correction: customers often see their own environment drawn for the first
+time here.
+
+Caption: "The environment as the records show it. Solid is seen in records, dashed is as described to us, dotted is
+inferred. Tags show where each log source sits."
 
 ## Drawing them
 

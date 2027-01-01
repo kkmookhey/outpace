@@ -1,12 +1,12 @@
 title: 'DNS Query For A Machine-Speed Intrusion Command And Control Domain'
 id: 5e435e94-e141-57a6-8fbd-fe5f2657cbf1
 status: experimental
-description: 'A DNS query for an attacker-controlled domain or any name under it. The domain is fronted by a content delivery network: block the name, not the addresses it resolves to. From the outpace indicator feed, version 1.2.0. Structure-checked only: test it in your own SIEM before use.'
+description: 'A DNS query for an attacker-controlled domain or any name under it. The domain is fronted by a content delivery network: block the name, not the addresses it resolves to. From the outpace indicator feed, version 1.3.0. Structure-checked only: test it in your own SIEM before use.'
 references:
   - 'https://github.com/kkmookhey/outpace'
 author: 'outpace'
 date: 2026-12-29
-modified: 2026-12-30
+modified: 2026-12-31
 tags:
   - attack.t1071.001
 logsource:

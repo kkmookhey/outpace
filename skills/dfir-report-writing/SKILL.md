@@ -47,7 +47,7 @@ In order:
 | 9 | Detailed account, stage by stage | A, B, C ... each with the same sub-heads: what happened, how much, how it worked, how we know, what blocked or failed, not known |
 | 10 | What left, by route | One row per route: size, the counting rule, what it was, exposure. Upper bounds, not record counts |
 | 11 | Where containment stands | Four columns: still happening, open, not known, done per records |
-| 12 | Evidence and its limits | Coverage by source and day, what each gap means, and what is still needed, most useful first, with the question each item settles |
+| 12 | Evidence and its limits | The environment as reconstructed, each part marked seen in records, told or inferred; the authorized activity declared and how it was set apart; coverage by source and day, what each gap means, and what is still needed, most useful first, with the question each item settles |
 | 13 | Indicators | Value, what it is, and its use: block, hunt, or watch only |
 | 14 | Points for you to confirm | Numbered questions only the customer can answer |
 | 15 | Questions and answers | The questions the executive will ask, each answered from the records |
@@ -97,8 +97,8 @@ test covered it; whether to notify.
 
 ## Figures
 
-Read `references/figures.md` before drawing. Five figures carry most reports: the path, the first 24 hours, what left
-by route, where containment stands, and evidence coverage by source and day. Every figure has a caption that says how
+Read `references/figures.md` before drawing. Six figures carry most reports: the path, the first 24 hours, what left
+by route, where containment stands, evidence coverage by source and day, and the environment as the records show it. Every figure has a caption that says how
 to read it ("A bar ending is the end of the record, not proof the activity stopped") and a legend for solid, dashed and
 empty.
 
@@ -138,6 +138,8 @@ checked.
 | "I'll tidy the wording after review." | Reviewers read what is sent. Lint and read it before. |
 | "A score makes the assurance clear: 10/10, 100% contained." | A score is not a claim anyone can check. Write the three closure lists, and scope each statement to its source and period. |
 | "Logging was off, so we can say the secret was not read." | Absence of a record is not absence of the read. Write "must be treated as exposed". |
+| "Nobody mentioned testing, so it is all the attacker." | Say who was asked, by name of test type, and when. Activity that looks like a scanner gets the question asked again before it is reported as an attack. |
+| "The customer described the network; I'll draw that." | Draw what the records show and mark what is only told. Where the two differ, that difference is often a finding. |
 
 ## Where these rules came from
 

@@ -1,6 +1,6 @@
 # Indicators of machine-speed (AI-orchestrated) intrusions
 
-Version 1.2.0, updated 2026-12-30. TLP:CLEAR. Source: Network Intelligence incident investigations.
+Version 1.3.0, updated 2026-12-31. TLP:CLEAR. Source: Network Intelligence incident investigations.
 
 This page and every file listed below are written by `tools/build_feed.py` from `indicators.json`. Edit that file only.
 
